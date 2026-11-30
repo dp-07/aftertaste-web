@@ -132,7 +132,7 @@ const heard = [
   }
 
   .layout {
-    row-gap: var(--s-32);
+    row-gap: var(--s-40);
     align-items: start;
   }
 
@@ -144,14 +144,14 @@ const heard = [
 
   .lead {
     font-size: var(--fs-lede);
-    line-height: 1.45;
+    line-height: var(--lh-lede);
   }
 
   .card {
     display: grid;
     gap: var(--s-20);
     max-inline-size: 34rem;
-    padding: clamp(1.25rem, 0.9rem + 1.6vw, 2rem);
+    padding: var(--pad-card);
     border-radius: var(--r-lg);
     background: var(--surface);
     box-shadow: var(--elevation);

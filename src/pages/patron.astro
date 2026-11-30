@@ -183,10 +183,10 @@ const size = count + QUIET * 2;
 <style>
   .patron {
     display: grid;
-    gap: var(--s-32);
+    gap: var(--s-40);
     max-inline-size: 40rem;
     margin-inline: auto;
-    padding-block-start: clamp(2rem, 1rem + 4vw, 4.5rem);
+    padding-block-start: var(--space-page-top);
   }
 
   .head {
@@ -207,7 +207,7 @@ const size = count + QUIET * 2;
   /* Three compact cards of the same width and style, stacked: text left, action right. */
   .options {
     display: grid;
-    gap: var(--s-12);
+    gap: var(--s-16);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -220,8 +220,8 @@ const size = count + QUIET * 2;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: 'info act';
     align-items: center;
-    gap: var(--s-12) var(--s-24);
-    padding: var(--s-16) var(--s-20);
+    gap: var(--s-16) var(--s-24);
+    padding: var(--s-20) var(--pad-card);
     border-radius: var(--r-lg);
     background: var(--surface);
     box-shadow: var(--elevation);

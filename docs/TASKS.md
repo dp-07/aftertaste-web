@@ -12,6 +12,12 @@ Target launch: **23 Nov 2026** (owner-stated).
 | Search a place or a craving, Menu and booking                | human decides                              | open                                      | Cut with the "More in Aftertaste" index; could return as one-line blocks on `/log`.                |
 | Real app screenshots                                         | human supplies                             | open                                      | `PhoneFrame` is unused since the hero shows the seal; a screenshot could return on a feature page. |
 
+## Spacing pass (2026-11-30)
+
+| Task                                              | Owner  | Status                                  | Notes                                                                   |
+| ------------------------------------------------- | ------ | --------------------------------------- | ----------------------------------------------------------------------- |
+| More breathing room (`task/web-spacing-20261130`) | Claude | **done on branch**, awaiting "approved" | Decisions 2026-11-30; scale in [DESIGN](DESIGN.md#space-radius-motion). |
+
 ## Open placeholders
 
 | Item                                                                  | Owner                                                     | Status                               | Notes                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |

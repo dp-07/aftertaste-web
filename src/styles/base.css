@@ -124,7 +124,7 @@ button {
 
 .t-lede {
   font-size: var(--fs-lede);
-  line-height: 1.45;
+  line-height: var(--lh-lede);
 }
 
 .t-body-sm {

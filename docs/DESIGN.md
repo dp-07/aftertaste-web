@@ -48,13 +48,15 @@ Each colour is one `light-dark(light, dark)` declaration. `:root` follows the sy
 
 ### Space, radius, motion
 
-| Group     | Tokens                                                                                                                                                                                 |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Space     | `--s-4` … `--s-40` (0.25–2.5 rem); fluid `--gutter` (20 → 48 px), `--space-section` (4.5 → 10 rem), `--space-block`; `--measure` 34 rem, `--page-max` 84 rem                           |
-| Radius    | `--r-sm` 8, `--r-md` 14, `--r-lg` 20, `--r-xl` 28, `--r-pill` 999 px; `--control-h` 52, `--touch` 44                                                                                   |
-| Motion    | `--dur-fast/base/slow` 120/200/320 ms; `--ease-out`, `--ease-enter`, `--ease-standard`, `--ease-press` (0.3, 1.3, 0.5, 1); `--press-scale` 0.97; `--stagger` 40 ms; `--enter-y` 8 px   |
-| Elevation | `--elevation`: one soft shadow in light; no shadow and a 1 px line in dark                                                                                                             |
-| Pattern   | `--pattern-opacity` 0.1: the app's `balanced` paper-pattern opacity (v1.10). Mirrored for parity; no site object carries the pattern since v1.12 retired the printed Today's pick card |
+**Spacing scale (2026-11-30).** Related things sit close, separate ideas far: 4-12 px inside a text group (label and value, title and line), 16-24 px between parts of one block (headline, text, buttons; card gaps), 32-48 px between blocks, `--space-section` between sections, `--space-block` from a section title to its content. Use a token for every layout gap, padding and margin. Only the internals of drawn objects (receipt paper, mini mock-ups, stamps, 2-6 px glyph gaps) may keep pixel values, because they mimic the app's objects. Card padding is `--pad-card` (20 → 32 px) or `--pad-card-sm` (16 px) for compact row cards. Body line-height is 1.6, small text 1.5, lede 1.5.
+
+| Group     | Tokens                                                                                                                                                                                                                                                                                                       |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Space     | Scale `--s-4` … `--s-96` (4 8 12 16 20 24 32 40 48 64 80 96 px); fluid `--gutter` (24 → 48 px), `--space-section` (5.5 → 10 rem), `--space-block` (3 → 5 rem), `--space-page-top`, `--space-head`, `--space-col`, `--pad-card`; `--lh-body` 1.6; `--header-h` 4 rem; `--measure` 34 rem, `--page-max` 84 rem |
+| Radius    | `--r-sm` 8, `--r-md` 14, `--r-lg` 20, `--r-xl` 28, `--r-pill` 999 px; `--control-h` 52, `--touch` 44                                                                                                                                                                                                         |
+| Motion    | `--dur-fast/base/slow` 120/200/320 ms; `--ease-out`, `--ease-enter`, `--ease-standard`, `--ease-press` (0.3, 1.3, 0.5, 1); `--press-scale` 0.97; `--stagger` 40 ms; `--enter-y` 8 px                                                                                                                         |
+| Elevation | `--elevation`: one soft shadow in light; no shadow and a 1 px line in dark                                                                                                                                                                                                                                   |
+| Pattern   | `--pattern-opacity` 0.1: the app's `balanced` paper-pattern opacity (v1.10). Mirrored for parity; no site object carries the pattern since v1.12 retired the printed Today's pick card                                                                                                                       |
 
 ## Contrast deviations from the app
 

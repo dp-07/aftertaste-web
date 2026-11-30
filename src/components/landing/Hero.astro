@@ -46,18 +46,18 @@ import HeroSeal from './HeroSeal.astro';
 
 <style>
   .hero {
-    padding-block: clamp(2rem, 1rem + 4vw, 5rem) clamp(1rem, 0.5rem + 2vw, 2rem);
+    padding-block: var(--space-page-top) var(--s-32);
   }
 
   .hero-grid {
-    row-gap: var(--s-32);
+    row-gap: var(--s-48);
     align-items: center;
   }
 
   .intro {
     display: grid;
     justify-items: start;
-    gap: var(--s-24);
+    gap: var(--space-head);
   }
 
   .kicker {
@@ -85,7 +85,7 @@ import HeroSeal from './HeroSeal.astro';
 
   h1 {
     display: grid;
-    gap: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+    gap: var(--space-head);
     margin: 0;
   }
 
@@ -118,14 +118,14 @@ import HeroSeal from './HeroSeal.astro';
     margin: 0;
     color: var(--muted);
     font-size: var(--fs-lede);
-    line-height: 1.45;
+    line-height: var(--lh-lede);
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--s-12);
+    gap: var(--s-16);
   }
 
   @media (width >= 64rem) {

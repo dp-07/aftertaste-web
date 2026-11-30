@@ -89,7 +89,7 @@ import Icon from '../ui/Icon.astro';
 
   .cards {
     display: grid;
-    gap: var(--s-12);
+    gap: var(--s-16);
     margin: var(--space-block) 0 0;
     padding: 0;
     list-style: none;
@@ -101,7 +101,7 @@ import Icon from '../ui/Icon.astro';
     align-items: center;
     gap: var(--s-16);
     block-size: 100%;
-    padding: var(--s-12);
+    padding: var(--pad-card-sm);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
     background: var(--surface);
@@ -311,12 +311,12 @@ import Icon from '../ui/Icon.astro';
   @media (width >= 64rem) {
     .cards {
       grid-template-columns: repeat(4, 1fr);
-      gap: var(--s-16);
+      gap: var(--s-24);
     }
     .card {
       grid-template-columns: 1fr;
       align-content: start;
-      padding: var(--s-16);
+      padding: var(--s-20);
     }
     .art {
       aspect-ratio: 4 / 3;

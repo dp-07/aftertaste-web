@@ -150,7 +150,7 @@ const topics = [
 
 <style>
   .support {
-    padding-block-start: clamp(2rem, 1rem + 4vw, 4.5rem);
+    padding-block-start: var(--space-page-top);
   }
 
   .head {
@@ -216,7 +216,7 @@ const topics = [
 
   .topics a {
     display: block;
-    padding-block: 6px;
+    padding-block: var(--s-8);
     color: var(--muted);
     font-size: var(--fs-body-sm);
     text-decoration: none;
@@ -267,7 +267,7 @@ const topics = [
   @media (width >= 64rem) {
     .layout {
       grid-template-columns: 15rem minmax(0, 44rem);
-      column-gap: clamp(3rem, 6vw, 7rem);
+      column-gap: var(--space-col);
     }
 
     .topics {

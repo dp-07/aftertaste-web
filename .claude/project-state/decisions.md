@@ -1,5 +1,11 @@
 # Decisions
 
+## 2026-11-30 — Spacing pass (`task/web-spacing-20261130`)
+
+- **Feedback: the site felt tight.** Fixed at the token level, no copy, layout, interaction or colour change. `--gutter` 20 → 24 px minimum; `--space-section` 4.5 → 5.5 rem minimum; `--space-block` 2.5 → 3 rem; `--lh-body` 1.5 → 1.6, `--lh-body-sm` 1.43 → 1.5, lede 1.45 → new `--lh-lede` 1.5; `--header-h` 3.75 → 4 rem. New scale steps `--s-48/64/80/96` and roles `--space-page-top`, `--space-head`, `--space-col`, `--pad-card(-sm)` replace repeated `clamp()` literals and 6 px paddings. Cards, hero, feature heads, patron options and the footer link list got larger internal gaps; the scale is in DESIGN.
+- **Budget kept.** Home at 375 px grew about 7% (limit 20%). Desktop pages grew 0-4% as they were already airy.
+- **Object internals left alone** (receipt paper, mini mock-ups, stamps): their pixel values mimic app objects.
+
 ## 2026-11-12 — Website v1 foundation
 
 - **Astro 7.4.4 + plain CSS, no UI framework.** Static pages with a few interactive moments; Astro components cover it with zero framework runtime.
