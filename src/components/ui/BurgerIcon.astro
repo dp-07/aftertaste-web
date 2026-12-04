@@ -1,8 +1,8 @@
 ---
 /**
  * The mobile menu button's icon: a burger drawn in the Feather style (24 grid,
- * 2 px round strokes, currentColor), so it sits with the site's other icons and
- * stays on theme. Top bun with seeds, a frilly leaf, a patty, the bottom bun.
+ * 1.8 px round strokes, currentColor), so it sits with the site icons and
+ * stays on theme. Three soft shapes: top bun, patty, bottom bun. Painted paprika by the header.
  * Decorative: the button carries the label.
  */
 interface Props {
@@ -19,15 +19,13 @@ const { size = 24, class: className } = Astro.props;
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
-  stroke-width="2"
+  stroke-width="1.8"
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"
   focusable="false"
 >
-  <path d="M4 10.5C4 6 7.6 3.5 12 3.5S20 6 20 10.5Z"></path>
-  <path d="M3.5 13.4c1.4-1.5 2.6 1.5 4 0s2.6 1.5 4 0 2.6 1.5 4 0 2.6 1.5 4 0"></path>
-  <path d="M4 16.7h16"></path>
-  <path d="M4.5 19.5h15v.4a1.6 1.6 0 0 1-1.6 1.6H6.1a1.6 1.6 0 0 1-1.6-1.6Z"></path>
-  <path d="M9.5 7.2h.01M14.5 7.2h.01M12 8.6h.01" stroke-width="1.6"></path>
+  <path d="M4.5 11C4.5 7 7.8 4.5 12 4.5S19.5 7 19.5 11Z"></path>
+  <path d="M4 15h16"></path>
+  <path d="M5.5 18.5h13a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2Z"></path>
 </svg>
