@@ -7,8 +7,8 @@ export const site = {
   name: 'Aftertaste',
   url: 'https://theaftertaste.app',
   locale: 'en-IN',
-  /** Website tagline since 2026-12-04. Was "Taste you don’t want to forget." (2026-11-24 to 2026-12-03). */
-  tagline: 'The taste you want to remember.',
+  /** Website tagline since 2026-12-04, no final full stop. Was "Taste you don’t want to forget." (2026-11-24 to 2026-12-03). */
+  tagline: 'The taste you want to remember',
   description:
     'Aftertaste is a private food diary for Android and iOS. Log the places you eat at and every dish you order, with a photo and a rating, and know what to order next time.',
   contactEmail: 'hello@theaftertaste.app',
