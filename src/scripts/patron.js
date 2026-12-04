@@ -53,6 +53,14 @@
         });
         document.body.appendChild(bondin);
       }
+      // Bondin has retired its embedded support checkout: its script now registers a stub without open().
+      // Never throw; fall back to the plain link.
+      if (typeof bondin.open !== 'function') {
+        bondin.remove();
+        bondin = null;
+        window.location.assign(link.href);
+        return;
+      }
       bondin.open();
     }
     if (window.customElements.get('bondin-support')) return show();
