@@ -45,7 +45,7 @@
           "file": "src/components/feature/NextUp.astro"
         }
       ],
-      "notes": "The site says both platforms are in private beta and 'still cooking'. The iOS wording is a human decision (decisions.md); do not change it from the app's state alone. Tagline synced 2026-11-26 to 'Taste you don't want to forget.' (site.ts, BaseLayout title, OG home render, webmanifest)."
+      "notes": "The site says both platforms are in private beta and 'still cooking'. The iOS wording is a human decision (decisions.md); do not change it from the app's state alone. Tagline synced 2026-11-26 to 'Taste you don't want to forget.'; changed on the website only, 2026-12-04, to 'The taste you want to remember.' (site.ts, BaseLayout title, OG home render, webmanifest). Human decision: do not revert it from the app's wording."
     },
     {
       "id": "log-place",

@@ -154,3 +154,9 @@ Owner feedback: one very long page, crammed, too many words, not intuitive. Bran
 - **Card order and label (owner, later 2026-11-28).** Order is Bondin, Buy Me a Coffee, UPI (UPI last). The Buy Me a Coffee button reads "Buy Me a Coffee" (no "Support with"); Bondin's reads "Support with Bondin".
 
 - **QR behind a toggle (owner, 2026-11-28).** On desktop and tablets the UPI QR opens from a "Show QR code" button (176 px, so it still scans), keeping all three cards the same height. `html.js` gates it: no JS means no toggle and a visible QR. The deep link and QR still come from `upiUrl()`.
+
+## 2026-12-04 — Tagline changed to "The taste you want to remember." (`task/web-tagline-20261204`)
+
+- **Change.** "Taste you don’t want to forget." → "The taste you want to remember." (owner request). Source of truth is `site.tagline` in `src/config/site.ts`; it feeds the hero h1, footer, home `<title>` (lower-cased, final period dropped: "Aftertaste: the taste you want to remember"), OG/Twitter alt text and JSON-LD. Hard-coded copies updated: `public/site.webmanifest`, the home/default OG render in `scripts/render-og.mjs` (images re-rendered with `npm run og`), `CLAUDE.md`, `docs/PRD.md`.
+- **Not rewritten.** Dated history (earlier sync reports, the 2026-11-26 and 2026-11-27 entries above, the recon table) and the app ledger `app-sync.json` (which records the app's own wording) keep the old text on purpose.
+- **Website only.** The app's Login/About may still use the old tagline; the next `sync-with-app` run should report that as a deliberate difference, not drift.
