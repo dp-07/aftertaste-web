@@ -8,7 +8,7 @@ requireDist();
 const problems = [];
 const headers = read(join(ROOT, 'public/_headers'));
 // One policy per rule block: the site-wide one and the /patron one (the only page with
-// third-party content, after a tap: Bondin's embed script and two checkout iframes).
+// third-party content, after a tap: the Buy Me a Coffee checkout iframe).
 const policies = [];
 {
   let pattern = '';
@@ -24,8 +24,7 @@ const patron = policies.find((p) => p.pattern === '/patron');
 if (policies.some((p) => p.pattern !== '/*' && p.pattern !== '/patron'))
   problems.push('only /* and /patron may set a Content-Security-Policy');
 const PATRON_HOSTS = {
-  'script-src': ['https://bondin.io'],
-  'frame-src': ['https://bondin.io', 'https://buymeacoffee.com'],
+  'frame-src': ['https://buymeacoffee.com'],
 };
 if (patron && !/^\s*!\s*Content-Security-Policy/m.test(headers.split(/^\/patron\s*$/m)[1] ?? ''))
   problems.push('/patron must detach (! Content-Security-Policy) the site-wide policy before setting its own');

@@ -1,0 +1,49 @@
+---
+/**
+ * The mobile menu button's icon: a burger whose top bun is the brand's red
+ * mushroom cap (cream spots, like the t in the wordmark), over a herb-green
+ * leaf, a brown patty and a bottom bun in the same red as the cap. Colours are
+ * the site's own tokens, so it follows light and dark. Decorative: the button
+ * carries the label.
+ */
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 26, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['burger', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path class="cap" d="M2.8 11C2.8 6 6.8 2.8 12 2.8s9.2 3.2 9.2 8.2Z"></path>
+  <circle class="spot" cx="8" cy="7.4" r="1.4"></circle>
+  <circle class="spot" cx="13.2" cy="5.9" r="1.2"></circle>
+  <circle class="spot" cx="16.9" cy="8.8" r="1.2"></circle>
+  <path
+    class="leaf"
+    d="M2.6 12.6h18.8c.4 0 .6.5.3.8-.9 1.1-2 1.3-3.2.6-1.1-.6-1.8-.6-2.9 0-1.1.6-1.8.6-2.9 0s-1.8-.6-2.9 0c-1.1.6-1.8.6-2.9 0-1.2.7-2.3.5-3.2-.6-.3-.3-.1-.8.3-.8Z"
+  ></path>
+  <rect class="patty" x="2.6" y="15.2" width="18.8" height="2.8" rx="1.4"></rect>
+  <path class="cap" d="M2.8 19.4h18.4v.4A2.4 2.4 0 0 1 18.8 22.2H5.2a2.4 2.4 0 0 1-2.4-2.4Z"></path>
+</svg>
+
+<style>
+  .cap {
+    fill: var(--primary);
+  }
+  .spot {
+    fill: light-dark(#fffdf8, #fff3e2);
+  }
+  .leaf {
+    fill: var(--herb);
+  }
+  .patty {
+    fill: var(--brown);
+  }
+</style>

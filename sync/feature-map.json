@@ -131,10 +131,7 @@
           "file": "src/components/brand/Stamp.astro"
         }
       ],
-      "claims": [
-        "close each visit with a stamp",
-        "see what you had, what it cost, whether you'd go back"
-      ]
+      "claims": ["close each visit with a stamp", "see what you had, what it cost, whether you'd go back"]
     },
     {
       "id": "want-to-try",
@@ -354,10 +351,7 @@
       "id": "every-meal",
       "app_feature": "Editorial: every meal gets the same page whatever it cost (price is per dish, any amount)",
       "status": "site-only",
-      "app_sources": [
-        "src/screens/AddDishScreen.tsx",
-        "src/utils/receipt.ts"
-      ],
+      "app_sources": ["src/screens/AddDishScreen.tsx", "src/utils/receipt.ts"],
       "website": [
         {
           "where": "/receipt #every-meal (₹40 cutting chai receipt, sample)",
@@ -399,9 +393,7 @@
         "src/screens/SearchScreen.tsx (matchDishes)"
       ],
       "website": [],
-      "claims": [
-        "type a dish and find it in your diary and in the diaries others share"
-      ],
+      "claims": ["type a dish and find it in your diary and in the diaries others share"],
       "evidence": "Merged: aa3f4d8 (57cb5cb).",
       "notes": "2026-11-27: not shown on the site (the \"More in Aftertaste\" index was cut in the web revamp). May return as a /log block."
     },
@@ -468,11 +460,7 @@
       "id": "faq-free-and-tip",
       "app_feature": "Free to use; the store build has an optional tip that unlocks nothing; the direct build links to Buy Me a Coffee / UPI",
       "status": "merged",
-      "app_sources": [
-        "src/config/supportStore.ts",
-        "src/config/supportDirect.ts",
-        "src/services/storeTips.ts"
-      ],
+      "app_sources": ["src/config/supportStore.ts", "src/config/supportDirect.ts", "src/services/storeTips.ts"],
       "website": [
         {
           "where": "FAQ on /support: Is Aftertaste free?",
@@ -485,10 +473,7 @@
       "id": "faq-sign-in",
       "app_feature": "Sign in with Google only",
       "status": "merged",
-      "app_sources": [
-        "src/screens/LoginScreen.tsx",
-        "src/screens/login/GoogleSignInButton.tsx"
-      ],
+      "app_sources": ["src/screens/LoginScreen.tsx", "src/screens/login/GoogleSignInButton.tsx"],
       "website": [
         {
           "where": "FAQ on /support: How do I sign in?",
@@ -582,12 +567,9 @@
     },
     {
       "id": "support-coffee",
-      "app_feature": "Support the app: UPI, Bondin and Buy Me a Coffee (direct build; Bondin is web-only so far)",
+      "app_feature": "Support the app: Buy Me a Coffee and UPI (direct build)",
       "status": "merged",
-      "app_sources": [
-        "src/config/supportDirect.ts (BMC_URL, UPI_ID)",
-        "src/screens/support/SupportScreen.tsx"
-      ],
+      "app_sources": ["src/config/supportDirect.ts (BMC_URL, UPI_ID)", "src/screens/support/SupportScreen.tsx"],
       "website": [
         {
           "where": "/patron page",
@@ -602,15 +584,13 @@
           "file": "src/config/site.ts"
         }
       ],
-      "notes": "Payments rule applies: never link /patron, buymeacoffee.com or upi:// from /privacy, /terms or /support; no pn= in UPI links. Bondin and Buy Me a Coffee open their checkouts only after a tap on /patron (tap-to-load; wider CSP on /patron only, see RULES Payments); never load either on page load. Changes beyond mirroring the config values are STOP."
+      "notes": "Payments rule applies: never link /patron, buymeacoffee.com or upi:// from /privacy, /terms or /support; no pn= in UPI links. Buy Me a Coffee opens its checkout only after a tap on /patron (tap-to-load; wider CSP on /patron only, see RULES Payments); never load it on page load. Bondin was removed 2026-12-05 (it retired support payments). Changes beyond mirroring the config values are STOP."
     },
     {
       "id": "beta-list",
       "app_feature": "None in the app: the website's own private-beta list (Pages Function + D1). The app's privacy policy section on the beta list is the wording source.",
       "status": "site-only",
-      "app_sources": [
-        "docs/legal/privacy-policy.md §13 (beta list)"
-      ],
+      "app_sources": ["docs/legal/privacy-policy.md §13 (beta list)"],
       "website": [
         {
           "where": "Home #join",
@@ -627,10 +607,7 @@
       "id": "legal-pages",
       "app_feature": "Privacy policy and Terms of Use (synced verbatim)",
       "status": "merged",
-      "app_sources": [
-        "docs/legal/privacy-policy.md",
-        "docs/legal/terms.md"
-      ],
+      "app_sources": ["docs/legal/privacy-policy.md", "docs/legal/terms.md"],
       "website": [
         {
           "where": "/privacy",
