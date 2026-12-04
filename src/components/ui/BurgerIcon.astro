@@ -1,9 +1,9 @@
 ---
 /**
- * The mobile menu button's icon: a burger drawn in the Feather style (24 grid,
- * 2 px round strokes, currentColor), so it sits with the site's other icons and
- * stays on theme. Top bun with seeds, a frilly leaf, a patty, the bottom bun.
- * Decorative: the button carries the label.
+ * The mobile menu button's icon: a solid burger silhouette in currentColor,
+ * built to be recognised at a glance: a tall domed top bun with seed cut-outs,
+ * a wavy leaf, a thick patty and a flat bottom bun, each separated by a clear
+ * gap. Decorative: the button carries the label.
  */
 interface Props {
   size?: number;
@@ -17,17 +17,15 @@ const { size = 24, class: className } = Astro.props;
   width={size}
   height={size}
   viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
+  fill="currentColor"
   aria-hidden="true"
   focusable="false"
 >
-  <path d="M4 10.5C4 6 7.6 3.5 12 3.5S20 6 20 10.5Z"></path>
-  <path d="M3.5 13.4c1.4-1.5 2.6 1.5 4 0s2.6 1.5 4 0 2.6 1.5 4 0 2.6 1.5 4 0"></path>
-  <path d="M4 16.7h16"></path>
-  <path d="M4.5 19.5h15v.4a1.6 1.6 0 0 1-1.6 1.6H6.1a1.6 1.6 0 0 1-1.6-1.6Z"></path>
-  <path d="M9.5 7.2h.01M14.5 7.2h.01M12 8.6h.01" stroke-width="1.6"></path>
+  <path
+    fill-rule="evenodd"
+    d="M3 10.2C3 5.8 7 2.8 12 2.8s9 3 9 7.4ZM8.4 5.4a1 .6 30 1 0 .01 0ZM12.6 4.6a1 .6 0 1 0 .01 0ZM15.6 6.9a1 .6 -30 1 0 .01 0ZM11 7.6a1 .6 20 1 0 .01 0Z"
+  ></path>
+  <path d="M2.6 12.2h18.8c.4 0 .6.5.3.8-.9 1.1-2 1.3-3.2 .6-1.1-.6-1.8-.6-2.9 0-1.1.6-1.8.6-2.9 0s-1.8-.6-2.9 0c-1.1.6-1.8.6-2.9 0-1.2.7-2.3.5-3.2-.6-.3-.3-.1-.8.3-.8Z"></path>
+  <rect x="2.6" y="14.9" width="18.8" height="3" rx="1.5"></rect>
+  <path d="M2.8 19.4h18.4v.4A2.4 2.4 0 0 1 18.8 22.2H5.2a2.4 2.4 0 0 1-2.4-2.4Z"></path>
 </svg>
