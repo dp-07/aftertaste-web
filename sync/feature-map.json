@@ -567,7 +567,7 @@
     },
     {
       "id": "support-coffee",
-      "app_feature": "Support the app: UPI, Bondin and Buy Me a Coffee (direct build; Bondin is web-only so far)",
+      "app_feature": "Support the app: Buy Me a Coffee and UPI (direct build)",
       "status": "merged",
       "app_sources": ["src/config/supportDirect.ts (BMC_URL, UPI_ID)", "src/screens/support/SupportScreen.tsx"],
       "website": [
@@ -584,7 +584,7 @@
           "file": "src/config/site.ts"
         }
       ],
-      "notes": "Payments rule applies: never link /patron, buymeacoffee.com or upi:// from /privacy, /terms or /support; no pn= in UPI links. Bondin and Buy Me a Coffee open their checkouts only after a tap on /patron (tap-to-load; wider CSP on /patron only, see RULES Payments); never load either on page load. Changes beyond mirroring the config values are STOP."
+      "notes": "Payments rule applies: never link /patron, buymeacoffee.com or upi:// from /privacy, /terms or /support; no pn= in UPI links. Buy Me a Coffee opens its checkout only after a tap on /patron (tap-to-load; wider CSP on /patron only, see RULES Payments); never load it on page load. Bondin was removed 2026-12-05 (it retired support payments). Changes beyond mirroring the config values are STOP."
     },
     {
       "id": "beta-list",

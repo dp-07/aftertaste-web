@@ -162,3 +162,8 @@ Owner feedback: one very long page, crammed, too many words, not intuitive. Bran
 - **Website only.** The app's Login/About may still use the old tagline; the next `sync-with-app` run should report that as a deliberate difference, not drift.
 
 - **No final full stop (owner, later 2026-12-04, `task/web-tagline-nostop-20261204`).** The tagline is now "The taste you want to remember" everywhere it is shown (hero h1, footer, OG image, alt text). The web manifest description reads "The taste you want to remember: a private food diary for Android and iOS." so the sentence still breaks cleanly. The title builder's trailing-period strip in `BaseLayout.astro` is now a no-op and is left in place.
+
+## 2026-12-05 — Bondin removed from `/patron` and everywhere on the live site (owner request)
+
+- Bondin retired support payments: its embed script now registers a stub `<bondin-support>` with no `open()` (console error `bondin.open is not a function`) and `https://bondin.io/dp_paras07/support` answers HTTP 410 "Support payments retired".
+- Removed the card, its copy, `bondin*` keys in `src/config/site.ts`, the loader in `src/scripts/patron.js` (hash refreshed), `https://bondin.io` in `script-src` / `frame-src` / `payment=` in `public/_headers`, and the allowlist entry in `scripts/check-csp.mjs`. `/patron` now has two cards (Buy Me a Coffee, UPI). Earlier decisions and reports that mention Bondin are history and are left as written.
