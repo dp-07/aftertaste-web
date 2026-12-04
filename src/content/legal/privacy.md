@@ -2,9 +2,9 @@
 # Synced by `npm run sync:legal` from the app repo. Do not edit here: edit docs/legal/privacy-policy.md in the app repo and re-sync.
 title: "Aftertaste Privacy Policy"
 source: "docs/legal/privacy-policy.md"
-sourceCommit: "c4d9e818710609825b3b26ea977c14881fb800a4"
-sourceUpdated: "2026-11-24"
-syncedAt: "2026-11-26"
+sourceCommit: "73c6f7a3b77f7204ba72cfe032a87535233982f4"
+sourceUpdated: "2026-12-03"
+syncedAt: "2026-12-04"
 ---
 <!-- draft-notes
 DRAFT for the human to review. Not legal advice. Resolve any open placeholder before publishing.
@@ -94,7 +94,7 @@ Your diary belongs to your account only; nobody else can add to it.
 
 ## 8. AI taste report (optional) {#ai-taste-report}
 
-The taste report is off until you turn it on (Profile, Your taste report). It is a monthly look at how you eat: your go-to dishes, your rhythm, your best-value bite. Aftertaste's own code calculates every number in it from your diary. An AI model only writes the short lines of text around those numbers.
+The taste report is off until you turn it on (Profile, Your taste report). It is a look at how you have eaten over the last 30 days: your go-to dishes, your rhythm, your best-value bite. While it is on, it updates itself once a week if you logged something new, and you can also refresh it yourself up to three times a month. Aftertaste's own code calculates every number in it from your diary. An AI model only writes the short lines of text around those numbers.
 
 **What is sent to the AI.** Two things, and nothing else:
 
