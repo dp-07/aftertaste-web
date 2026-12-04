@@ -131,7 +131,10 @@
           "file": "src/components/brand/Stamp.astro"
         }
       ],
-      "claims": ["close each visit with a stamp", "see what you had, what it cost, whether you'd go back"]
+      "claims": [
+        "close each visit with a stamp",
+        "see what you had, what it cost, whether you'd go back"
+      ]
     },
     {
       "id": "want-to-try",
@@ -318,7 +321,7 @@
     },
     {
       "id": "receipt",
-      "app_feature": "Visit receipt: dishes, ratings, total, overall verdict, LOGGED stamp (top-right beside the wordmark since v1.12), footer 'UNTIL THE NEXT BITE'; shared as an image",
+      "app_feature": "Visit receipt (v1.13): cream paper, dish blocks with Taste and Value dots, price and MUST-TRY tag, visit note as a quote, TOTAL PAID, OVERALL stars with a verdict tag and score, LOGGED stamp top-right, footer 'UNTIL NEXT BITE'; shared as an image",
       "status": "merged",
       "app_sources": [
         "src/screens/VisitReceiptScreen.tsx",
@@ -345,13 +348,16 @@
         "share as an image",
         "dishes, ratings, total, overall verdict, LOGGED stamp"
       ],
-      "evidence": "Image share merged: cb677c6. The app's feature-status notes the image share needs a native rebuild to ship; confirm before the launch. v1.12 layout (stamp in the header row, -8 deg, footer) mirrored in Receipt.astro 2026-11-26 from 402bb4c."
+      "evidence": "Image share merged: cb677c6. The app's feature-status notes the image share needs a native rebuild to ship; confirm before the launch. v1.12 layout (stamp in the header row, -8 deg, footer) mirrored in Receipt.astro 2026-11-26 from 402bb4c. 2026-12-05: Receipt.astro rebuilt to the v1.13 ReceiptCard (7fc7f92). Deviations: no DINER row (a user's name), no doodle print, quote in upright Prata (the site has no italic face)."
     },
     {
       "id": "every-meal",
       "app_feature": "Editorial: every meal gets the same page whatever it cost (price is per dish, any amount)",
       "status": "site-only",
-      "app_sources": ["src/screens/AddDishScreen.tsx", "src/utils/receipt.ts"],
+      "app_sources": [
+        "src/screens/AddDishScreen.tsx",
+        "src/utils/receipt.ts"
+      ],
       "website": [
         {
           "where": "/receipt #every-meal (₹40 cutting chai receipt, sample)",
@@ -393,7 +399,9 @@
         "src/screens/SearchScreen.tsx (matchDishes)"
       ],
       "website": [],
-      "claims": ["type a dish and find it in your diary and in the diaries others share"],
+      "claims": [
+        "type a dish and find it in your diary and in the diaries others share"
+      ],
       "evidence": "Merged: aa3f4d8 (57cb5cb).",
       "notes": "2026-11-27: not shown on the site (the \"More in Aftertaste\" index was cut in the web revamp). May return as a /log block."
     },
@@ -407,7 +415,7 @@
     },
     {
       "id": "taste-report",
-      "app_feature": "AI taste report (optional, off until turned on in Profile): a monthly look at how you eat; app code computes the numbers, an AI model (Anthropic Claude API) writes the lines around them",
+      "app_feature": "AI taste report (optional, off until turned on in Profile): a look at the last 30 days, refreshed weekly while on; app code computes the numbers, an AI model (Anthropic Claude API) writes the lines around them",
       "status": "merged",
       "app_sources": [
         "docs/legal/privacy-policy.md section 8 (#ai-taste-report) @ c4d9e81",
@@ -429,14 +437,14 @@
         }
       ],
       "claims": [
-        "a monthly look at how you eat; off until you turn it on",
+        "a look at how you've eaten over the last 30 days; off until you turn it on",
         "app code calculates every number; an AI model writes the short lines",
         "sent: dish names and calculated statistics (places as placeholders)",
         "never sent: notes, photos, place names, addresses, cities, map positions, device location, visit dates, name, email, account ID, other people",
         "Anthropic via the Claude API as service provider; not used for training by default; limited retention under its API policy",
         "latest report kept until replaced, feature turned off or account deleted; turning off deletes the report and dish labels straight away"
       ],
-      "notes": "Synced 2026-11-26 with the human's approval. Every claim is quoted from the policy; do not add claims. The menu's 'Your taste report' tag is NOT mentioned (no released build carrying it is recorded). The policy says 'monthly look' and also 'refreshes once a week'; the site says monthly only. The weekly cron is not scheduled yet (app feature-status)."
+      "notes": "Synced 2026-11-26 with the human's approval. Every claim is quoted from the policy; do not add claims. The menu's 'Your taste report' tag is NOT mentioned (no released build carrying it is recorded). The policy says 'monthly look' and also 'refreshes once a week'; the site says monthly only. The weekly cron is not scheduled yet (app feature-status). 2026-12-05: 'monthly' replaced by 'over the last 30 days' on the site (policy s8 @ 73c6f7a). The weekly refresh and three-refresh limit are in the policy but still not stated on the page."
     },
     {
       "id": "privacy-promises",
@@ -460,7 +468,11 @@
       "id": "faq-free-and-tip",
       "app_feature": "Free to use; the store build has an optional tip that unlocks nothing; the direct build links to Buy Me a Coffee / UPI",
       "status": "merged",
-      "app_sources": ["src/config/supportStore.ts", "src/config/supportDirect.ts", "src/services/storeTips.ts"],
+      "app_sources": [
+        "src/config/supportStore.ts",
+        "src/config/supportDirect.ts",
+        "src/services/storeTips.ts"
+      ],
       "website": [
         {
           "where": "FAQ on /support: Is Aftertaste free?",
@@ -473,7 +485,10 @@
       "id": "faq-sign-in",
       "app_feature": "Sign in with Google only",
       "status": "merged",
-      "app_sources": ["src/screens/LoginScreen.tsx", "src/screens/login/GoogleSignInButton.tsx"],
+      "app_sources": [
+        "src/screens/LoginScreen.tsx",
+        "src/screens/login/GoogleSignInButton.tsx"
+      ],
       "website": [
         {
           "where": "FAQ on /support: How do I sign in?",
@@ -569,7 +584,10 @@
       "id": "support-coffee",
       "app_feature": "Support the app: UPI, Bondin and Buy Me a Coffee (direct build; Bondin is web-only so far)",
       "status": "merged",
-      "app_sources": ["src/config/supportDirect.ts (BMC_URL, UPI_ID)", "src/screens/support/SupportScreen.tsx"],
+      "app_sources": [
+        "src/config/supportDirect.ts (BMC_URL, UPI_ID)",
+        "src/screens/support/SupportScreen.tsx"
+      ],
       "website": [
         {
           "where": "/patron page",
@@ -590,7 +608,9 @@
       "id": "beta-list",
       "app_feature": "None in the app: the website's own private-beta list (Pages Function + D1). The app's privacy policy section on the beta list is the wording source.",
       "status": "site-only",
-      "app_sources": ["docs/legal/privacy-policy.md §13 (beta list)"],
+      "app_sources": [
+        "docs/legal/privacy-policy.md §13 (beta list)"
+      ],
       "website": [
         {
           "where": "Home #join",
@@ -607,7 +627,10 @@
       "id": "legal-pages",
       "app_feature": "Privacy policy and Terms of Use (synced verbatim)",
       "status": "merged",
-      "app_sources": ["docs/legal/privacy-policy.md", "docs/legal/terms.md"],
+      "app_sources": [
+        "docs/legal/privacy-policy.md",
+        "docs/legal/terms.md"
+      ],
       "website": [
         {
           "where": "/privacy",
@@ -621,11 +644,7 @@
       "notes": "Synced by npm run sync:legal only; never hand-edited. The ledger holds the source commits."
     }
   ],
-  "last_verified": {
-    "date": "2026-11-26",
-    "app_work_branch_head": "d6360ba9741d25378e80f3ff3bb3fa5463547bd9",
-    "method": "Changed features (Today's pick, Home add-place entry, receipt, tagline) checked against the app's code and SPEC v1.12 (read-only); unchanged features not re-audited."
-  },
+  "last_verified": "2026-12-05",
   "website_revamp": {
     "date": "2026-11-27",
     "branch": "task/web-revamp-20261127",

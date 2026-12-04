@@ -16,7 +16,11 @@ export const features: Feature[] = [
   { href: '/log', label: 'Log a place', line: 'Places, dishes, photos and the spots near you.' },
   { href: '/today', label: 'Today’s pick', line: 'One place a day, picked from your own lists.' },
   { href: '/receipt', label: 'The receipt', line: 'Any visit, printed and ready to share.' },
-  { href: '/taste-report', label: 'Taste report', line: 'A monthly look at how you eat. Off until you turn it on.' },
+  {
+    href: '/taste-report',
+    label: 'Taste report',
+    line: 'A look at how you’ve eaten over the last 30 days. Off until you turn it on.',
+  },
 ];
 
 /** The feature after `href`, wrapping round. */
