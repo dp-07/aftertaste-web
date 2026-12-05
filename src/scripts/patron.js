@@ -8,8 +8,6 @@
   var qrWrap = document.querySelector('[data-qr-wrap]');
   var qrBtn = document.querySelector('[data-qr-toggle]');
   var qrPanel = document.querySelector('[data-qr-panel]');
-  var bondin = null;
-  var bondinLoading = false;
   var timer;
 
   // The thank-you stamp: shown (and pressed, unless reduced motion) after a support option is used.
@@ -39,36 +37,6 @@
     sheet.addEventListener('close', thank);
   }
 
-  // Bondin: its script is loaded only now, then its modal checkout opens from our own button.
-  function openBondin(link) {
-    function show() {
-      bondinLoading = false;
-      if (!bondin) {
-        bondin = document.createElement('bondin-support');
-        bondin.setAttribute('username', link.getAttribute('data-bondin-user'));
-        bondin.hidden = true;
-        bondin.addEventListener('bondin:close', function () {
-          link.focus();
-          thank();
-        });
-        document.body.appendChild(bondin);
-      }
-      bondin.open();
-    }
-    if (window.customElements.get('bondin-support')) return show();
-    if (bondinLoading) return;
-    bondinLoading = true;
-    var script = document.createElement('script');
-    script.src = link.getAttribute('data-bondin-script');
-    script.async = true;
-    script.onload = show;
-    script.onerror = function () {
-      bondinLoading = false;
-      window.location.assign(link.href); // the plain link is the fallback
-    };
-    document.head.appendChild(script);
-  }
-
   function onTap(link) {
     return function (e) {
       var plain = e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
@@ -76,9 +44,6 @@
       if (!plain && kind === 'bmc' && sheet && typeof sheet.showModal === 'function') {
         e.preventDefault();
         openSheet();
-      } else if (!plain && kind === 'bondin' && window.customElements) {
-        e.preventDefault();
-        openBondin(link);
       } else {
         thank();
       }

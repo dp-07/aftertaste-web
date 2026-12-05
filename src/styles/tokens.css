@@ -53,6 +53,17 @@
   --paper-meta: #5e5548;
   --paper-rule: #b9ae9f;
   --stamp-logged: #c2412d;
+  /* The visit receipt's cream paper (app v1.13, ReceiptPapers.cream), the same in both themes. */
+  --receipt-paper: #f6eedd;
+  --receipt-ink: #2a2019;
+  --receipt-meta: #62564a;
+  --receipt-rule: #b8a993;
+  --receipt-stamp: #a8432f;
+  --receipt-dot-empty: #a99a84;
+  --receipt-quote: #4c6b2f;
+  --receipt-low: #a8432f;
+  --receipt-mid: #8a6410;
+  --receipt-high: #4c6b2f;
   --icon-cream: #fbf3e6;
 
   /* Food glyphs: light files vs -dark files. */

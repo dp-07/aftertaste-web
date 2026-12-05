@@ -27,9 +27,9 @@ import Receipt from '../components/brand/Receipt.astro';
       area="Dehradun"
       date="12 Nov 2026"
       dishes={[
-        { name: 'Jhol momo', rating: 5 },
-        { name: 'Thukpa', rating: 4 },
-        { name: 'Ginger lemon tea', rating: 4 },
+        { name: 'Jhol momo', rating: 5, value: 4, price: '₹180', mustTry: true },
+        { name: 'Thukpa', rating: 4, value: 4, price: '₹220' },
+        { name: 'Ginger lemon tea', rating: 4, value: 5, price: '₹80' },
       ]}
       notes="Ask for the spicy chutney."
       total="₹480"
@@ -48,7 +48,7 @@ import Receipt from '../components/brand/Receipt.astro';
         placeName="Clock Tower Tea Stall"
         area="Dehradun"
         date="14 Nov 2026"
-        dishes={[{ name: 'Cutting chai', rating: 5 }]}
+        dishes={[{ name: 'Cutting chai', rating: 5, value: 5, price: '₹40' }]}
         total="₹40"
         overall={5}
         pressStamp

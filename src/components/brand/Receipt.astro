@@ -1,12 +1,16 @@
 ---
 /**
- * The visit receipt (brand pack README §8, brand.json `receipt`): 330 px of
- * paper (#FFFDF8 in both themes; it is a physical object), DM Mono rows,
- * dashed rules, a zigzag bottom edge, a barcode and the LOGGED stamp. App UI
- * v1.12: the stamp sits top-right in the header row beside the wordmark and
- * "TASTE DIARY" (in flow, so it never covers text), at −8°, smaller; the footer
- * reads "UNTIL THE NEXT BITE". Text is real text in reading order; rules, barcode
- * and edge are hidden from assistive tech; the stamp is announced as "Logged <date>".
+ * The visit receipt, as the app prints it (App UI v1.13): the cream paper
+ * (#F6EEDD, ink #2A2019: a physical object, so it is the same in both themes),
+ * the wordmark with the LOGGED stamp top-right, the place in Prata with a mono
+ * AREA · DATE line, one block per dish (name and price, then Taste and Value as
+ * five printed dots, and a MUST-TRY tag when set), the visit note as an italic
+ * quote, TOTAL PAID, OVERALL as stars with an outlined verdict tag and the
+ * score, a barcode and "UNTIL NEXT BITE". Dishes show a Value row and a price
+ * only when given, like the app (no placeholders). The DINER row is left out:
+ * it is the user's own name, and the sample has none. Text is real text in
+ * reading order; rules, dots, barcode and edge are hidden from assistive tech;
+ * the stamp is announced as "Logged <date>".
  */
 import Wordmark from './Wordmark.astro';
 import Stamp from './Stamp.astro';
@@ -15,6 +19,11 @@ export interface ReceiptDish {
   name: string;
   /** Taste rating, 1–5. */
   rating: number;
+  /** Value rating, 1–5 (optional). */
+  value?: number;
+  /** Price label, e.g. "₹180" (optional). */
+  price?: string;
+  mustTry?: boolean;
 }
 
 interface Props {
@@ -22,6 +31,7 @@ interface Props {
   area?: string;
   date: string;
   dishes: ReceiptDish[];
+  /** The visit note, shown as a quote. */
   notes?: string;
   total?: string;
   overall: number;
@@ -45,7 +55,18 @@ const {
   class: className,
 } = Astro.props;
 
-const rating = (n: number) => `${n}/5`;
+// The app's verdict tag under the overall stars (receiptVerdictTag): text by rating, ink tone by band.
+const verdicts: Record<number, { text: string; tone: 'low' | 'mid' | 'high' }> = {
+  1: { text: 'NOT BITING AGAIN', tone: 'low' },
+  2: { text: 'KINDA MID', tone: 'low' },
+  3: { text: 'SOLID, NO RIZZ', tone: 'mid' },
+  4: { text: 'LOWKEY GOOD', tone: 'high' },
+  5: { text: 'NO NOTES', tone: 'high' },
+};
+const verdict = verdicts[Math.min(5, Math.max(1, Math.round(overall)))]!;
+const subline = (area ? `${area} · ${date}` : date).toUpperCase();
+const dots = [1, 2, 3, 4, 5];
+const starPath = 'M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z';
 
 // Decorative barcode: deterministic bar widths from the seed (FNV-1a + xorshift).
 let h = 0x811c9dc5;
@@ -70,67 +91,91 @@ const zigzag = `M0 0 ${Array.from({ length: 33 }, (_, i) => `L${i * 10 + 5} ${i 
 <figure class:list={['receipt', className]} aria-label={`Sample receipt from ${placeName}`}>
   <div class="paper">
     <div class="head">
-      <div class="head-text">
-        <Wordmark simple class="rc-mark" />
-        <p class="meta">TASTE DIARY</p>
-      </div>
+      <Wordmark simple class="rc-mark" />
       <Stamp variant="logged" date={date} press={pressStamp} class="rc-stamp" />
     </div>
     <hr />
-    <div>
+    <div class="block">
       <p class="place">{placeName}</p>
-      <p class="row sub">{area ? `${area} · ${date}` : date}</p>
+      <p class="meta">{subline}</p>
     </div>
     <hr />
-    <table>
-      <thead>
-        <tr>
-          <th scope="col" class="meta">
-            DISH
-          </th>
-          <th scope="col" class="meta">
-            RATING
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {dishes.map((d) => (
-          <tr class="row">
-            <td>{d.name}</td>
-            <td>{rating(d.rating)}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    {dishes.map((d) => (
+      <div class="dish">
+        <p class="dish-line">
+          <span class="dish-name">{d.name}</span>
+          {d.price && <span>{d.price}</span>}
+        </p>
+        <p class="dish-meta">
+          <span class="visually-hidden">
+            Taste {d.rating} of 5{d.value ? `, value ${d.value} of 5` : ''}
+          </span>
+          <span class="dotrow" aria-hidden="true">
+            <span class="meta dot-label">Taste</span>
+            <span class="dots">
+              {dots.map((n) => (
+                <i class:list={['dot', { on: n <= d.rating }]}></i>
+              ))}
+            </span>
+            {d.value && (
+              <>
+                <span class="meta dot-label gap">Value</span>
+                <span class="dots">
+                  {dots.map((n) => (
+                    <i class:list={['dot', { on: n <= d.value! }]}></i>
+                  ))}
+                </span>
+              </>
+            )}
+          </span>
+          {d.mustTry && <span class="tag must">MUST-TRY</span>}
+        </p>
+      </div>
+    ))}
     {notes && (
       <>
         <hr />
-        <div>
-          <p class="meta">NOTES</p>
-          <p class="row">{notes}</p>
-        </div>
+        <blockquote class="quote">
+          <span class="qmark" aria-hidden="true">
+            “
+          </span>
+          {notes}
+          <span class="qmark" aria-hidden="true">
+            ”
+          </span>
+        </blockquote>
       </>
     )}
     <hr />
-    <dl>
-      {total && (
-        <div class="row line">
-          <dt>TOTAL</dt>
-          <dd>{total}</dd>
-        </div>
-      )}
-      <div class="overall line">
-        <dt>OVERALL</dt>
-        <dd>{rating(overall)}</dd>
+    {total && (
+      <p class="line meta">
+        <span>TOTAL PAID</span>
+        <span>{total}</span>
+      </p>
+    )}
+    <div class="overall" role="group" aria-label={`Overall ${overall} out of 5, ${verdict.text.toLowerCase()}`}>
+      <div class="o-left" aria-hidden="true">
+        <span class="meta">OVERALL</span>
+        <span class="stars">
+          {dots.map((n) => (
+            <svg viewBox="0 0 24 24" class:list={['star', { on: n <= overall }]} focusable="false">
+              <path d={starPath} />
+            </svg>
+          ))}
+        </span>
+        <span class:list={['tag', 'verdict', verdict.tone]}>{verdict.text}</span>
       </div>
-    </dl>
+      <span class="score" aria-hidden="true">
+        {overall}/5
+      </span>
+    </div>
     <hr />
     <svg class="barcode" viewBox={`0 0 ${span} 28`} aria-hidden="true" focusable="false">
       {bars.map((b) => (
         <rect x={b.x} y="0" width={b.w} height="28" />
       ))}
     </svg>
-    <p class="meta thanks">UNTIL THE NEXT BITE</p>
+    <p class="meta thanks">UNTIL NEXT BITE</p>
   </div>
   <svg class="edge" viewBox="0 0 330 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path d={zigzag}></path>
@@ -151,16 +196,16 @@ const zigzag = `M0 0 ${Array.from({ length: 33 }, (_, i) => `L${i * 10 + 5} ${i 
     min-inline-size: 0;
     container-type: inline-size;
     margin: 0;
-    color: var(--paper-ink);
+    color: var(--receipt-ink);
     filter: drop-shadow(0 1px 1px rgb(31 27 22 / 0.08)) drop-shadow(0 10px 18px rgb(31 27 22 / 0.12));
   }
 
   .paper {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 26px 24px 18px;
-    background-color: var(--paper);
+    gap: 8px;
+    padding: 24px 22px 16px;
+    background-color: var(--receipt-paper);
     /* Paper grain: a faint fractal-noise tile. */
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .37 0 0 0 0 .33 0 0 0 0 .28 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
@@ -172,20 +217,15 @@ const zigzag = `M0 0 ${Array.from({ length: 33 }, (_, i) => `L${i * 10 + 5} ${i 
     gap: 8px;
   }
 
-  .head-text {
-    display: grid;
-    justify-items: start;
-    gap: 6px;
+  /* Like the app: the wordmark shrinks (18 px minimum) so it and the stamp always fit side by side.
+     144px = the paper's side padding (44) plus the stamp's slot (100). */
+  .head :global(.rc-mark) {
+    font-size: clamp(18px, calc((100cqw - 144px) / 4.9), 30px);
     min-inline-size: 0;
   }
 
-  /* Like the app: the wordmark shrinks (18 px minimum) so it and the stamp always fit side by side.
-     148px = the paper's side padding (48) plus the stamp's slot (100). */
-  .head :global(.rc-mark) {
-    font-size: clamp(18px, calc((100cqw - 148px) / 4.9), 30px);
-  }
-
-  p {
+  p,
+  blockquote {
     margin: 0;
   }
 
@@ -194,60 +234,116 @@ const zigzag = `M0 0 ${Array.from({ length: 33 }, (_, i) => `L${i * 10 + 5} ${i 
     font-size: 10px;
     line-height: 14px;
     letter-spacing: 0.15em;
-    color: var(--paper-meta);
+    color: var(--receipt-meta);
   }
 
-  .row,
-  td {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    line-height: 16px;
+  .block {
+    display: grid;
+    gap: 2px;
   }
 
   .place {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 18px;
-  }
-
-  .sub {
-    color: var(--paper-meta);
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 26px;
   }
 
   hr {
     block-size: 1px;
     margin: 0;
     border: 0;
-    background: repeating-linear-gradient(90deg, var(--paper-rule) 0 4px, transparent 4px 7px);
+    background: repeating-linear-gradient(90deg, var(--receipt-rule) 0 4px, transparent 4px 7px);
   }
 
-  table {
-    inline-size: 100%;
-    border-collapse: collapse;
-  }
-
-  th {
-    padding: 0 0 4px;
-    font-weight: 400;
-    text-align: start;
-  }
-
-  th:last-child,
-  td:last-child {
-    text-align: end;
-    white-space: nowrap;
-    padding-inline-start: 12px;
-  }
-
-  td {
-    padding: 1px 0;
-  }
-
-  dl {
+  .dish {
     display: grid;
-    gap: 4px;
-    margin: 0;
+    gap: 2px;
+  }
+
+  .dish-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .dish-name {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .dish-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dotrow {
+    display: flex;
+    align-items: center;
+  }
+
+  .dot-label {
+    letter-spacing: 0;
+    margin-inline-end: 4px;
+  }
+
+  .dot-label.gap {
+    margin-inline-start: 10px;
+  }
+
+  .dots {
+    display: flex;
+    gap: 2px;
+  }
+
+  .dot {
+    box-sizing: border-box;
+    inline-size: 5px;
+    block-size: 5px;
+    border-radius: 50%;
+    border: 1px solid var(--receipt-dot-empty);
+  }
+
+  .dot.on {
+    border-color: var(--receipt-stamp);
+    background: var(--receipt-stamp);
+  }
+
+  .tag {
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin-inline-start: auto;
+    padding: 0 5px;
+    border: 1.2px solid currentColor;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    line-height: 13px;
+    letter-spacing: 0.13em;
+    transform: rotate(-4deg);
+  }
+
+  .must {
+    color: var(--receipt-stamp);
+  }
+
+  .quote {
+    /* The app sets the note in Playfair Display Italic; the site has no italic face (Prata has none, and a
+       synthetic slant is off-brand), so the note is upright Prata. Deliberate website deviation. */
+    font-family: var(--font-display);
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--receipt-quote);
+  }
+
+  .qmark {
+    font-size: 1.3em;
+    line-height: 0;
+    color: var(--receipt-stamp);
   }
 
   .line {
@@ -256,22 +352,65 @@ const zigzag = `M0 0 ${Array.from({ length: 33 }, (_, i) => `L${i * 10 + 5} ${i 
     gap: 12px;
   }
 
-  dd {
-    margin: 0;
+  .overall {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
   }
 
-  .overall {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 15px;
-    line-height: 20px;
+  .o-left {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    min-inline-size: 0;
+  }
+
+  .stars {
+    display: flex;
+    gap: 1px;
+  }
+
+  .star {
+    inline-size: 15px;
+    block-size: 15px;
+    fill: var(--receipt-dot-empty);
+  }
+
+  .star.on {
+    fill: var(--receipt-stamp);
+  }
+
+  .verdict {
+    margin-inline-start: 0;
+    padding: 1px 6px;
+    border-width: 1.5px;
+    transform: rotate(-2deg);
+  }
+
+  .verdict.low {
+    color: var(--receipt-low);
+  }
+
+  .verdict.mid {
+    color: var(--receipt-mid);
+  }
+
+  .verdict.high {
+    color: var(--receipt-high);
+  }
+
+  .score {
+    font-family: var(--font-display);
+    font-size: 44px;
+    line-height: 50px;
   }
 
   .barcode {
     inline-size: auto;
     block-size: 28px;
     margin-inline: auto;
-    fill: var(--paper-ink);
+    fill: var(--receipt-ink);
   }
 
   .thanks {
@@ -282,7 +421,7 @@ const zigzag = `M0 0 ${Array.from({ length: 33 }, (_, i) => `L${i * 10 + 5} ${i 
     display: block;
     inline-size: 100%;
     block-size: 10px;
-    fill: var(--paper);
+    fill: var(--receipt-paper);
   }
 
   .head :global(.rc-stamp) {
