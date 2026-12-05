@@ -17,6 +17,7 @@ import { features } from '../config/features';
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const current = (href: string) => (path === href ? 'page' : undefined);
 const onFeature = features.some((f) => f.href === path);
+import BurgerIcon from './ui/BurgerIcon.astro';
 ---
 
 <header class="site-header">
@@ -60,10 +61,9 @@ const onFeature = features.some((f) => f.href === path);
     </div>
 
     <details class="menu narrow" data-menu>
-      <summary class="nav-link menu-btn">
-        <Icon name="menu" size={20} class="i-open" />
+      <summary class="nav-link menu-btn" aria-label="Menu">
+        <BurgerIcon size={26} class="i-open" />
         <Icon name="x" size={20} class="i-close" />
-        Menu
       </summary>
       <nav class="sheet" aria-label="Main menu">
         <p class="t-label sheet-head">Features</p>
@@ -256,7 +256,7 @@ const onFeature = features.some((f) => f.href === path);
 
   /* Narrow: one Menu button and a full-width sheet under the header. */
   .menu-btn {
-    color: var(--text);
+    color: var(--primary);
   }
 
   .menu-btn :global(.i-close),
