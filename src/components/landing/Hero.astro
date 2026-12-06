@@ -84,6 +84,13 @@ import HeroSeal from './HeroSeal.astro';
     }
   }
 
+  /* From 40rem the whole eyebrow stays on one line in either font. */
+  @media (width >= 40rem) {
+    .kicker {
+      white-space: nowrap;
+    }
+  }
+
   h1 {
     display: grid;
     gap: clamp(1rem, 0.6rem + 1.6vw, 2rem);
