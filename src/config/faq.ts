@@ -21,7 +21,7 @@ export const supportFaq: FaqItem[] = [
   },
   {
     q: 'Is Aftertaste free?',
-    a: ['Yes, it is free to use. The Play Store version will have an optional tip. It unlocks nothing.'],
+    a: ['Yes, it is free to use. A Play Store version is planned, with an optional in-app tip. It unlocks nothing.'],
   },
   {
     q: 'Is there an iPhone app?',

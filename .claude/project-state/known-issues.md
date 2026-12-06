@@ -16,6 +16,5 @@
 - **Policy wording (2026-11-26):** the app's privacy policy §8 says both "a monthly look" and that the report "refreshes once a week", and the weekly refresh is not scheduled yet (app feature-status: cron not run). The site says "monthly" only. Fix the wording in the app repo later, then re-sync.
 - **Privacy policy still says "for iOS and Android" (2026-12-06):** synced verbatim, so the site and the policy disagree on platform order and on iOS status. Reword in the app repo, then `npm run sync:legal`.
 - **No named maker on the site (2026-12-06):** the owner's brief asked for "made by Paras"; RULES and `check:no-name` forbid the first name outside the legal pages, so the "Who makes Aftertaste" block says "made in India" and "we". Naming needs a RULES decision and a gate change.
-- **One Play Store mention left:** the `/support` FAQ "Is Aftertaste free?" says "The Play Store version will have an optional tip" (true of the app; now also in FAQPage JSON-LD).
 - **Guides use replicas, not screenshots:** no real app screenshots exist yet; the replicas are labelled as samples.
 - **Rich Results Test and Schema Markup Validator not run** (need the live URL). Run them on the deploy preview.

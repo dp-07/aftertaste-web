@@ -90,7 +90,7 @@ No `aggregateRating`, no `review`, no `Person`. `FAQPage` is on `/support` (8 qu
       "name": "Is Aftertaste free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, it is free to use. The Play Store version will have an optional tip. It unlocks nothing."
+        "text": "Yes, it is free to use. A Play Store version is planned, with an optional in-app tip. It unlocks nothing."
       }
     },
     {

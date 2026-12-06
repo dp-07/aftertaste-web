@@ -179,3 +179,4 @@ Owner feedback: one very long page, crammed, too many words, not intuitive. Bran
 - **Two home h2s:** "Three small habits." became "A food diary in three small habits."; "Have a look around." became "Dish ratings, receipts, a daily pick."
 - **Crawl hygiene:** `/sitemap.xml` 301s to `/sitemap-index.xml`; `robots.txt` adds `Disallow: /api/`. The sitemap file stays `sitemap-index.xml` (what `robots.txt` references); submit that one in Search Console.
 - **Search Console** is a human task: `docs/search-console-setup.md`. No script or tag goes on the site.
+- **Owner follow-up, same day:** the anonymous "we, made in India" founder wording stays (no name). The `/support` FAQ "Is Aftertaste free?" now reads "Yes, it is free to use. A Play Store version is planned, with an optional in-app tip. It unlocks nothing."; the FAQPage JSON-LD is built from the same list, so it matches.
