@@ -56,6 +56,8 @@ const meters = [
 
 <style>
   .dish-card {
+    /* Never wider than its column (a head visual shrink-wraps its content). */
+    max-inline-size: 100%;
     display: flex;
     gap: var(--s-12);
     padding: var(--s-12);
@@ -104,6 +106,7 @@ const meters = [
   }
   .price-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--s-8);

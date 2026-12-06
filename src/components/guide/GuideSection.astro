@@ -57,6 +57,8 @@ const hasVisual = Astro.slots.has('visual');
 
   .visual {
     display: grid;
+    /* A definite column, so a replica's max-inline-size: 100% can cap it at 320 px. */
+    grid-template-columns: minmax(0, 1fr);
     justify-items: start;
     min-inline-size: 0;
   }
