@@ -37,7 +37,7 @@ export const softwareApplicationLd = () => ({
   applicationCategory: 'LifestyleApplication',
   inLanguage: 'en-IN',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  author: { '@id': organizationId },
+  author: { '@type': 'Organization', name: site.name, url: site.url },
 });
 
 /** The answer as the visitor reads it, links reduced to their text. */

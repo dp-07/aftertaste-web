@@ -15,7 +15,7 @@
   "features": [
     {
       "id": "platforms-and-status",
-      "app_feature": "App identity, platforms and launch status (private beta, Android and iOS, no download yet)",
+      "app_feature": "App identity, platforms and launch status (private beta; the site says Android first, iOS later; no download yet)",
       "status": "beta",
       "app_sources": [
         "app.config.js (name, platforms)",
@@ -29,23 +29,31 @@
           "file": "src/components/landing/Hero.astro"
         },
         {
-          "where": "Site description, tagline, store URLs (null until launch)",
+          "where": "Site description, descriptor, tagline, store URLs (null until launch)",
           "file": "src/config/site.ts"
         },
         {
-          "where": "JSON-LD MobileApplication (operatingSystem)",
-          "file": "src/pages/index.astro"
+          "where": "JSON-LD Organization and SoftwareApplication (operatingSystem Android, free Offer, no ratings)",
+          "file": "src/lib/schema.ts"
         },
         {
-          "where": "FAQ on /support: Can I use it now? / When can I get it? / Is there an iPhone app?",
-          "file": "src/components/support/Faq.astro"
+          "where": "Join form line \"For Android, iOS coming later\"",
+          "file": "src/components/landing/JoinBeta.astro"
         },
         {
-          "where": "Feature page end: \"Aftertaste is in private beta on Android and iOS.\"",
+          "where": "FAQ on /support: Can I use it now? / When can I get it? / Is there an iPhone app? (also the FAQPage JSON-LD)",
+          "file": "src/config/faq.ts"
+        },
+        {
+          "where": "Feature page end: \"Aftertaste is in private beta for Android. iOS is coming later.\"",
           "file": "src/components/feature/NextUp.astro"
+        },
+        {
+          "where": "Home OG card label and web manifest description",
+          "file": "scripts/render-og.mjs"
         }
       ],
-      "notes": "The site says both platforms are in private beta and 'still cooking'. The iOS wording is a human decision (decisions.md); do not change it from the app's state alone. Tagline synced 2026-11-26 to 'Taste you don't want to forget.'; changed on the website only, 2026-12-04, to 'The taste you want to remember' (no final full stop) (site.ts, BaseLayout title, OG home render, webmanifest). Human decision: do not revert it from the app's wording."
+      "notes": "The site says both platforms are in private beta and 'still cooking'. The iOS wording is a human decision (decisions.md); do not change it from the app's state alone. Tagline synced 2026-11-26 to 'Taste you don't want to forget.'; changed on the website only, 2026-12-04, to 'The taste you want to remember' (no final full stop) (site.ts, BaseLayout title, OG home render, webmanifest). Human decision: do not revert it from the app's wording. 2026-12-06 (owner, task/web-seo-20261206): wording is now 'Android first, iOS later' everywhere on the site (hero, join form, FAQ, next-up, manifest, OG home card, site description, JSON-LD operatingSystem 'Android'). The synced privacy policy still says 'for iOS and Android' (verbatim; reword in the app repo, then re-sync). Title descriptor 'Aftertaste food diary' added (site.descriptor)."
     },
     {
       "id": "log-place",
@@ -619,6 +627,79 @@
         }
       ],
       "notes": "Synced by npm run sync:legal only; never hand-edited. The ledger holds the source commits."
+    },
+    {
+      "id": "seo-guides",
+      "app_feature": "None in the app: three search-intent guides written for the website (remember what you ordered; a food diary without calories; a restaurant journal for India). Every claim in them maps to another feature id below.",
+      "status": "site-only",
+      "app_sources": [],
+      "website": [
+        {
+          "where": "/remember-what-you-ordered",
+          "file": "src/pages/remember-what-you-ordered.astro"
+        },
+        {
+          "where": "/food-diary-no-calories",
+          "file": "src/pages/food-diary-no-calories.astro"
+        },
+        {
+          "where": "/restaurant-journal-india",
+          "file": "src/pages/restaurant-journal-india.astro"
+        },
+        {
+          "where": "Section and end-of-guide components",
+          "file": "src/components/guide/GuideSection.astro"
+        },
+        {
+          "where": "Footer Guides group",
+          "file": "src/components/SiteFooter.astro"
+        }
+      ],
+      "claims": [
+        "relies on: log-place, rate-dish, visit-verdict-stamp, receipt, every-meal, gallery, todays-pick, what-should-we-eat, want-to-try, from-friends, near-you, location-use, taste-report, privacy-promises, faq-sign-in, faq-free-and-tip, platforms-and-status",
+        "no calorie, macro or nutrition feature exists in the app (checked read-only in the app repo, 2026-12-06)",
+        "place categories Café, Restaurant, Dhaba, Bakery and a way to type in any place; dish price starts in INR and each dish can use another currency (app src/constants/categories.ts, currencies.ts, AddDishScreen; read-only check 2026-12-06)",
+        "dish tags Spicy, Sweet, Must-try, Overrated, Overpriced, Value, Shareable and a veg, non-veg or vegan mark (app src/constants/tags.ts, dietaryTypes.ts)"
+      ],
+      "notes": "Fact-to-source list for each guide: .claude/project-state/seo-report-20261206.md. If any mapped feature changes or is removed, re-check the guide sentences that rely on it. The guides make no claim about city coverage, iOS, store availability, ratings or users."
+    },
+    {
+      "id": "faq-blocks-feature-pages",
+      "app_feature": "None in the app: 3 to 4 question FAQ at the end of /log, /today, /receipt and /taste-report, plus FAQPage JSON-LD built from the same items. Answers restate claims of log-place, rate-dish, location-use, diary-sharing, todays-pick, want-to-try, receipt, every-meal, taste-report.",
+      "status": "site-only",
+      "app_sources": [],
+      "website": [
+        {
+          "where": "FAQ block (const faq) and FAQPage JSON-LD",
+          "file": "src/pages/log.astro"
+        },
+        {
+          "where": "FAQ block",
+          "file": "src/pages/today.astro"
+        },
+        {
+          "where": "FAQ block",
+          "file": "src/pages/receipt.astro"
+        },
+        {
+          "where": "FAQ block (answers quoted from the page's data blocks, privacy policy section 8)",
+          "file": "src/pages/taste-report.astro"
+        }
+      ],
+      "notes": "Add nothing a page or the policy does not already say. Taste report answers must stay equal to the four data blocks above them."
+    },
+    {
+      "id": "founder-block",
+      "app_feature": "None in the app: 'Who makes Aftertaste' on /support (made in India, why it exists, private beta for Android, contact email). No personal name (RULES).",
+      "status": "site-only",
+      "app_sources": [],
+      "website": [
+        {
+          "where": "/support#about, linked from the footer",
+          "file": "src/pages/support.astro"
+        }
+      ],
+      "notes": "'Independently run' echoes the terms intro. No credentials or numbers are claimed."
     }
   ],
   "last_verified": "2026-12-05",
@@ -626,5 +707,10 @@
     "date": "2026-11-27",
     "branch": "task/web-revamp-20261127",
     "note": "Every section moved to the page map in docs/PRD.md; no new claims. Taste report facts map to policy §8 (app-sync-report-20261126-legal.md)."
+  },
+  "seo_pass": {
+    "date": "2026-12-06",
+    "branch": "task/web-seo-20261206",
+    "note": "Website-only change (no app sync): platform wording, descriptor titles, JSON-LD, three guides, FAQ blocks, founder block. See seo-report-20261206.md."
   }
 }

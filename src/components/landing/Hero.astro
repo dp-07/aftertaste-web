@@ -71,14 +71,15 @@ import HeroSeal from './HeroSeal.astro';
   }
 
   /* The eyebrow must not rewrap when DM Sans 500 replaces its fallback (not
-     preloaded), or the hero shifts. On narrow screens "still cooking" always
-     takes the second line. */
+     preloaded), or the hero shifts. On narrow screens every segment takes its
+     own line (three lines in either font; "Android first, iOS later" is too
+     long to share a line with "Private beta" at 375 px). */
   .seg {
     white-space: nowrap;
   }
 
   @media (width < 40rem) {
-    .seg:last-child {
+    .seg {
       display: block;
     }
   }

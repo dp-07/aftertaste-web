@@ -167,6 +167,13 @@
       "task_branch": "task/sync-app-20261205",
       "app_commit": "7fc7f92ab99f6e16ecbcb73e20e72abc1884694b",
       "report": ".claude/project-state/app-sync-report-20261205.md"
+    },
+    {
+      "date": "2026-12-06",
+      "kind": "website-only SEO pass (no app sync): platform wording 'Android first, iOS later', descriptor titles, JSON-LD, guides, FAQ blocks; feature-map gains seo-guides, faq-blocks-feature-pages, founder-block",
+      "task_branch": "task/web-seo-20261206",
+      "app_commit": "7fc7f92ab99f6e16ecbcb73e20e72abc1884694b",
+      "report": ".claude/project-state/app-sync-report-20261206.md"
     }
   ]
 }

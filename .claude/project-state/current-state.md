@@ -1,5 +1,7 @@
 # Current state (2026-11-13)
 
+- **2026-12-06:** SEO pass on `task/web-seo-20261206` (pushed, not merged): descriptor titles ("Aftertaste food diary"), JSON-LD (Organization, SoftwareApplication, FAQPage), platform wording "Android first, iOS later", three guides, FAQ blocks, "Who makes Aftertaste" on `/support`. Search Console is a human task (`docs/search-console-setup.md`). Report: `seo-report-20261206.md`.
+
 - **2026-11-27:** web revamp on `task/web-revamp-20261127` (pushed, not merged): home cut from 18,326 to about 3,900 px at 375 px; new pages `/log`, `/today`, `/receipt`, `/taste-report`. See `active-work.md`.
 
 - **Site:** static Astro site for https://theaftertaste.app (contact `hello@theaftertaste.app`), deployed by Cloudflare Pages from `main`, plus one Pages Function (`functions/api/beta.ts`) for the private-beta list in Cloudflare D1. Aftertaste is a native app for Android and iOS, both in private beta (iOS parked); the site says "still cooking" and offers no download. Target launch 23 Nov 2026 (owner-stated).

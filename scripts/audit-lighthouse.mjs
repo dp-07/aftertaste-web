@@ -16,7 +16,7 @@ if (!existsSync(CHROME)) {
 }
 const PAGES = (
   process.argv.find((a) => a.startsWith('--pages='))?.split('=')[1] ??
-  '/,/log,/today,/receipt,/taste-report,/privacy,/terms,/support,/patron'
+  '/,/log,/today,/receipt,/taste-report,/remember-what-you-ordered,/food-diary-no-calories,/restaurant-journal-india,/privacy,/terms,/support,/patron'
 ).split(',');
 const OUT = join(ROOT, 'reports/lighthouse');
 mkdirSync(OUT, { recursive: true });
