@@ -18,8 +18,11 @@
 /help                /support                 301
 /delete-account      /support#delete-account  301
 /todays-pick         /today                   301
-/receipts           /receipt                 301
+/receipts            /receipt                 301
 /faq                 /support#questions       301
 /coffee              /patron                  301
 /coffee/             /patron                  301
 /patron/             /patron                  301
+
+# Crawlers and Search Console often try /sitemap.xml first; the real file is the index.
+/sitemap.xml         /sitemap-index.xml       301
