@@ -5,16 +5,43 @@
  * rate-dish, gallery, location-use).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { faqPageLd } from '../lib/schema';
+import type { FaqItem } from '../lib/schema';
 import FeatureHead from '../components/feature/FeatureHead.astro';
 import Block from '../components/feature/Block.astro';
 import NextUp from '../components/feature/NextUp.astro';
+import Faq from '../components/support/Faq.astro';
 import PlaceList from '../components/app/PlaceList.astro';
 import DishCard from '../components/app/DishCard.astro';
 import GalleryMock from '../components/app/GalleryMock.astro';
+
+const faq: FaqItem[] = [
+  {
+    q: 'Can I add a place that is not in search?',
+    a: ['Yes. Type it in yourself, then log your dishes as usual. Every visit stays under that place.'],
+  },
+  {
+    q: 'What can I rate on a dish?',
+    a: ['Taste and value, each out of 5. You can also add the price, a photo and a note for future you.'],
+  },
+  {
+    q: 'Is my location saved?',
+    a: [
+      'No. Aftertaste asks for location only while the app is in use, and only the first time you search for a place. It is held in the app’s memory, not saved in our database or logs. If you say no, search still works.',
+    ],
+  },
+  {
+    q: 'Can anyone see my diary?',
+    a: ['Not unless you switch on sharing in Profile. Even then, your notes stay private.'],
+  },
+];
 ---
 
 <BaseLayout
   coffeeLink
+  titleSuffix={site.descriptor}
+  jsonLd={[faqPageLd(faq)]}
   title="Log a place"
   description="Log every café, dhaba and bakery you eat at, rate each dish for taste and value, and keep every food photo, month by month."
 >
@@ -87,6 +114,7 @@ import GalleryMock from '../components/app/GalleryMock.astro';
     />
   </Block>
 
+  <Faq items={faq} id="faq" title="Questions" />
   <NextUp current="/log" />
 </BaseLayout>
 

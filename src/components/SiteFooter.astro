@@ -8,6 +8,11 @@ interface Props {
 
 const { coffeeLink = false } = Astro.props;
 const year = new Date().getFullYear();
+const guides = [
+  { href: '/remember-what-you-ordered', label: 'Remember what you ordered' },
+  { href: '/food-diary-no-calories', label: 'A food diary without calories' },
+  { href: '/restaurant-journal-india', label: 'A restaurant journal for India' },
+];
 ---
 
 <footer class="site-footer">
@@ -16,37 +21,58 @@ const year = new Date().getFullYear();
       <Wordmark variant="stacked" class="mark" />
       <p class="tagline">{site.tagline}</p>
     </div>
-    <nav aria-label="Footer" class="links">
-      <ul>
-        <li>
-          <a class="ink-link" href="/privacy">
-            Privacy policy
-          </a>
-        </li>
-        <li>
-          <a class="ink-link" href="/terms">
-            Terms of use
-          </a>
-        </li>
-        <li>
-          <a class="ink-link" href="/support">
-            Support
-          </a>
-        </li>
-        {coffeeLink && (
+    <div class="groups">
+      <nav aria-label="Footer" class="links">
+        <ul>
           <li>
-            <a class="ink-link" href="/patron">
-              Buy us a coffee
+            <a class="ink-link" href="/privacy">
+              Privacy policy
             </a>
           </li>
-        )}
-        <li>
-          <a class="ink-link" href={mailto()}>
-            {site.contactEmail}
-          </a>
-        </li>
-      </ul>
-    </nav>
+          <li>
+            <a class="ink-link" href="/terms">
+              Terms of use
+            </a>
+          </li>
+          <li>
+            <a class="ink-link" href="/support">
+              Support
+            </a>
+          </li>
+          <li>
+            <a class="ink-link" href="/support#about">
+              Who makes Aftertaste
+            </a>
+          </li>
+          {coffeeLink && (
+            <li>
+              <a class="ink-link" href="/patron">
+                Buy us a coffee
+              </a>
+            </li>
+          )}
+          <li>
+            <a class="ink-link" href={mailto()}>
+              {site.contactEmail}
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-guides" class="links">
+        <p id="footer-guides" class="t-label muted group-title">
+          Guides
+        </p>
+        <ul>
+          {guides.map((g) => (
+            <li>
+              <a class="ink-link" href={g.href}>
+                {g.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
     <p class="colophon t-mono">
       Made in India · Private beta ·{' '}
       <span class="nowrap">
@@ -78,6 +104,15 @@ const year = new Date().getFullYear();
     color: var(--muted);
   }
 
+  .groups {
+    display: grid;
+    gap: var(--s-32);
+  }
+
+  .group-title {
+    margin: 0 0 var(--s-8);
+  }
+
   .links ul {
     display: grid;
     gap: var(--s-8);
@@ -100,6 +135,14 @@ const year = new Date().getFullYear();
     padding-block-start: var(--s-20);
     border-block-start: 1px solid var(--line);
     color: var(--muted);
+  }
+
+  @media (width >= 40rem) {
+    .groups {
+      grid-template-columns: repeat(2, auto);
+      column-gap: var(--s-40);
+      align-items: start;
+    }
   }
 
   @media (width >= 48rem) {

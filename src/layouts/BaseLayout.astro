@@ -20,8 +20,10 @@ import { site } from '../config/site';
 export type OgKind = 'home' | 'legal' | 'support' | 'default';
 
 interface Props {
-  /** Page title without the site name (omit on the home page). */
+  /** Page title without the brand suffix (omit on the home page). */
   title?: string;
+  /** What follows "·" in the title. Feature pages and guides pass `site.descriptor`; the rest use the site name. */
+  titleSuffix?: string;
   description: string;
   og?: OgKind;
   noindex?: boolean;
@@ -31,8 +33,16 @@ interface Props {
   coffeeLink?: boolean;
 }
 
-const { title, description, og = 'default', noindex = false, jsonLd = [], coffeeLink = false } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: ${site.tagline.toLowerCase().replace(/\.$/, '')}`;
+const {
+  title,
+  titleSuffix = site.name,
+  description,
+  og = 'default',
+  noindex = false,
+  jsonLd = [],
+  coffeeLink = false,
+} = Astro.props;
+const fullTitle = title ? `${title} · ${titleSuffix}` : `${site.descriptor}: ${site.tagline.toLowerCase()}`;
 const pathname = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const canonical = new URL(pathname === '/' ? '/' : pathname.replace(/\/$/, ''), site.url).href;
 const ogImage = new URL(`/og/${og}.png`, site.url).href;

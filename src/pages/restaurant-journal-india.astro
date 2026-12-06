@@ -1,0 +1,180 @@
+---
+/**
+ * Guide: a restaurant journal for India (2026-12-06). Facts come from the
+ * feature pages, /support#location and sync/feature-map.json (log-place,
+ * near-you, rate-dish, gallery, receipt, every-meal, want-to-try, from-friends,
+ * todays-pick, location-use, taste-report); the app's categories (Café,
+ * Restaurant, Dhaba, Bakery) and its rupee default were checked read-only in
+ * the app repo. The fact-to-source list is in
+ * .claude/project-state/seo-report-20261206.md. No ratings, testimonials or
+ * stats; no store or iOS availability claims; no coverage claims for a city.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeatureHead from '../components/feature/FeatureHead.astro';
+import GuideSection from '../components/guide/GuideSection.astro';
+import GuideEnd from '../components/guide/GuideEnd.astro';
+import Faq from '../components/support/Faq.astro';
+import DishCard from '../components/app/DishCard.astro';
+import PlaceList from '../components/app/PlaceList.astro';
+import FriendRow from '../components/app/FriendRow.astro';
+import WishlistRow from '../components/app/WishlistRow.astro';
+import InkLink from '../components/ui/InkLink.astro';
+import { site } from '../config/site';
+import { faqPageLd } from '../lib/schema';
+import type { FaqItem } from '../lib/schema';
+
+const faq: FaqItem[] = [
+  {
+    q: 'What kinds of places can I log?',
+    a: ['Cafés, restaurants, dhabas and bakeries, or any other place you type in yourself.'],
+  },
+  {
+    q: 'Can I log a small stall that isn’t in search?',
+    a: ['Yes. Type it in yourself, then add your dishes and ratings as usual.'],
+  },
+  {
+    q: 'Are prices in rupees?',
+    a: ['They start in rupees (₹), and you can pick another currency for a dish.'],
+  },
+  {
+    q: 'Can I use it outside India?',
+    a: [
+      'Prices start in rupees but each dish can use another currency. Search uses Google Places, and you can always type a place in yourself.',
+    ],
+  },
+  {
+    q: 'Is my location saved?',
+    a: [
+      'No. Aftertaste asks for location only while the app is in use, and only the first time you search for a place. It is held in the app’s memory, not saved in our database or logs. If you say no, search still works.',
+    ],
+  },
+  {
+    q: 'Can I use Aftertaste now?',
+    a: [
+      'It’s in private beta for Android, with iOS coming later. ',
+      { text: 'Join the beta', href: '/#join' },
+      ' and we’ll invite you as we open up.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  coffeeLink
+  title="A restaurant journal for India"
+  titleSuffix={site.descriptor}
+  description="A private restaurant journal for cafés, dhabas and bakeries, with prices in ₹ and a Near you list. Keep every place you have eaten and every dish worth ordering again."
+  jsonLd={[faqPageLd(faq)]}
+>
+  <FeatureHead
+    crumb="Guide"
+    crumbHref={null}
+    title="A restaurant journal for cafés, dhabas and bakeries."
+    line="A place to keep every spot you have eaten at and every dish worth ordering again, with prices in ₹."
+  >
+    <PlaceList
+      slot="visual"
+      label="Example Near you list"
+      heading="Near you"
+      items={[
+        { name: 'Hill Road Momos', meta: 'Restaurant · 120 m' },
+        { name: 'Little Ladoo Bakery', meta: 'Bakery · 260 m', chip: 'On your list' },
+        { name: 'Banyan Tree Dhaba', meta: 'Dhaba · 540 m' },
+      ]}
+    />
+  </FeatureHead>
+
+  <GuideSection id="not-only-restaurants" title="Not only restaurants">
+    <p>
+      A lot of the food worth remembering is not in a restaurant. It is the chai stall near the clock tower, the dhaba
+      you stop at on a long drive, the bakery with the cinnamon rolls you keep going back for. A restaurant journal that
+      only knows restaurants misses most of them.
+    </p>
+    <p>
+      Aftertaste lets you log a café, restaurant, dhaba or bakery, and if a place does not fit, you can type it in
+      yourself. Each place keeps every visit, so the dhaba you have been to six times is one page, not six scattered
+      notes.
+    </p>
+  </GuideSection>
+
+  <GuideSection id="near-you" title="Places near you, already listed">
+    <p>
+      Tap Log a place and the spots around you are already waiting, with distances. Search a name if you want something
+      further away. Search and the Near you list use Google Places, so the places in your city are usually there. If one
+      is not, type it in yourself.
+    </p>
+    <p>
+      Location is used only while the app is in use, and only when you search for a place. It is held in the app’s
+      memory, not saved in our database or logs, and if you say no, search still works. There is more on
+      <InkLink href="/log#near-you">Near you</InkLink>.
+    </p>
+  </GuideSection>
+
+  <GuideSection id="prices" title="Prices in ₹">
+    <p>
+      Every dish has a price, and the price starts in rupees, so ₹180 for a jhol momo is simply ₹180. If you are
+      travelling, you can pick another currency for a dish.
+    </p>
+    <p>
+      Writing down what you paid keeps the “was it worth it” question honest. You record the price, then rate the value
+      out of 5 next to the taste, and next time you know which ₹40 chai and which ₹400 dinner earned their place. See{' '}
+      <InkLink href="/log#rate">how rating a dish works</InkLink>.
+    </p>
+    <DishCard slot="visual" name="Jhol momo" taste={5} value={4} price="₹180" diet="nonVeg" mustTry kind="noodle" />
+  </GuideSection>
+
+  <GuideSection id="all-your-meals" title="Everything you ate, in one place">
+    <p>
+      Your dish photos go into the Gallery, month by month, and On this day throws back what you ate on this date in
+      earlier months or years. Open any place and you can see what you had, what it cost and whether you would go back.
+      That is handy for the city you live in, and for the next one you visit.
+    </p>
+    <p>
+      Any visit can also become a receipt, shared as an image, and a ₹40 cutting chai gets the same paper as a big
+      dinner. See <InkLink href="/receipt">the receipt</InkLink>.
+    </p>
+  </GuideSection>
+
+  <GuideSection id="friends" title="Friends’ tips, without the noise">
+    <p>
+      Good tips usually come from friends. Save a place you keep hearing about to your Want to try list, from search or
+      from a friend’s diary. When you have been, it moves to Tried. If friends share their diaries, you can see where
+      they ate and their must-try dish, read-only.
+    </p>
+    <p>
+      Your own diary stays private unless you switch on sharing, and your notes, favourites and Want to try list stay
+      private even then. When you cannot decide, <InkLink href="/today">Today’s pick and Pick for me</InkLink> draw on
+      those lists.
+    </p>
+    <ul class="rows" slot="visual" aria-label="Example Want to try and From friends rows">
+      <WishlistRow name="Little Ladoo Bakery" meta="Bakery · 800 m" source="From Ronnie’s diary" kind="cinnamon" />
+      <FriendRow friend="Meera" place="Banyan Tree Dhaba" rating={4} when="3 days ago" tone="mustard" />
+    </ul>
+  </GuideSection>
+
+  <GuideSection id="looking-back" title="Looking back after a few weeks">
+    <p>
+      Once you have logged a few weeks of meals, the optional <InkLink href="/taste-report">taste report</InkLink> looks
+      back over your last 30 days: your go-to dishes, your rhythm, your best-value bite. It is off until you turn it on.
+    </p>
+    <p>
+      Aftertaste is in private beta for Android, with iOS coming later, and there is no download yet. If you would like
+      a seat, <InkLink href="/#join">join the beta</InkLink>.
+    </p>
+  </GuideSection>
+
+  <Faq items={faq} id="faq" title="Questions" />
+  <GuideEnd current="/restaurant-journal-india" />
+</BaseLayout>
+
+<style>
+  .rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-8);
+    inline-size: min(100%, 28rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

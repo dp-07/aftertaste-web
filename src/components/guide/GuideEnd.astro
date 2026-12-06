@@ -1,0 +1,92 @@
+---
+/**
+ * The end of a guide (2026-12-06), after its FAQ: the beta call to action and
+ * links to the feature pages and the other guides.
+ */
+import { site } from '../../config/site';
+import Button from '../ui/Button.astro';
+import InkLink from '../ui/InkLink.astro';
+
+interface Props {
+  /** The guide's own path, left out of "More guides". */
+  current: string;
+}
+const { current } = Astro.props;
+const guides = [
+  { href: '/remember-what-you-ordered', label: 'Remember what you ordered' },
+  { href: '/food-diary-no-calories', label: 'A food diary without calories' },
+  { href: '/restaurant-journal-india', label: 'A restaurant journal for India' },
+].filter((g) => g.href !== current);
+---
+
+<section class="end" aria-labelledby="end-title">
+  <div class="wrap">
+    <div class="row">
+      <div class="more">
+        <h2 id="end-title" class="t-title">
+          Keep looking around
+        </h2>
+        <ul>
+          <li>
+            <InkLink href="/log">Log a place and rate a dish</InkLink>
+          </li>
+          <li>
+            <InkLink href="/receipt">The receipt</InkLink>
+          </li>
+          <li>
+            <InkLink href="/taste-report">Your taste report</InkLink>
+          </li>
+          {guides.map((g) => (
+            <li>
+              <InkLink href={g.href}>{g.label}</InkLink>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="cta">
+        <p class="t-title">Want in?</p>
+        <p class="muted">Aftertaste is in private beta for Android. iOS is coming later.</p>
+        <Button href={site.betaAnchor}>Join the beta</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .end {
+    padding-block: var(--space-section) 0;
+  }
+
+  .row {
+    display: grid;
+    gap: var(--s-40);
+    padding-block-start: var(--space-block);
+    border-block-start: 1px solid var(--line-strong);
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  ul {
+    display: grid;
+    gap: var(--s-8);
+    margin: var(--s-16) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cta {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-12);
+  }
+
+  @media (width >= 48rem) {
+    .row {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--s-40);
+    }
+  }
+</style>
