@@ -18,7 +18,7 @@ Durable lessons so future sessions do not repeat mistakes. Each entry: what happ
 
 - **What happened:** (2026-11-14) the longer eyebrow "Private beta · Android and iOS · still cooking" made mobile CLS on `/` flaky (0.016, once 0.19); Lighthouse blamed the hero `h1`, then the eyebrow's own segment.
 - **Why:** the label weight (DM Sans 500) is not preloaded. The eyebrow first renders in the metric-matched fallback, which is wider for this weight (259 vs 236 px), so it can wrap at a different place than DM Sans and the line count or positions change on swap. Whether it shows depends on font timing.
-- **What to do:** the eyebrow is three `white-space: nowrap` segments separated by `{' '}`, and below 40rem the last one ("still cooking") is `display: block`, so it is always exactly two lines there, in either font. Keep the explicit spaces: without them the text runs together and cannot wrap (the page overflowed to 352 px at 320). After changing hero copy, run `npm run audit:lighthouse -- --pages=/` more than once.
+- **What to do:** the eyebrow is three `white-space: nowrap` segments separated by `{' '}`, and below 40rem every segment is `display: block`, so it is always exactly three lines there, in either font (since 2026-12-06 the middle one reads "Android first, iOS later", too long to share a line with "Private beta"; before that only "still cooking" was a block and the eyebrow was two lines). Keep the explicit spaces: without them the text runs together and cannot wrap (the page overflowed to 352 px at 320). After changing hero copy, run `npm run audit:lighthouse -- --pages=/` more than once.
 
 ## Layout at 320 px
 

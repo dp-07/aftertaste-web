@@ -1,0 +1,171 @@
+---
+/**
+ * Guide: remember what you ordered (2026-12-06). Facts come from the feature
+ * pages and sync/feature-map.json (log-place, rate-dish, receipt, gallery,
+ * todays-pick, what-should-we-eat, want-to-try, taste-report, privacy-promises,
+ * faq-sign-in); the fact-to-source list is in
+ * .claude/project-state/seo-report-20261206.md. No ratings, testimonials or
+ * stats; no store or iOS availability claims.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeatureHead from '../components/feature/FeatureHead.astro';
+import GuideSection from '../components/guide/GuideSection.astro';
+import GuideEnd from '../components/guide/GuideEnd.astro';
+import Faq from '../components/support/Faq.astro';
+import DishCard from '../components/app/DishCard.astro';
+import PlaceList from '../components/app/PlaceList.astro';
+import Receipt from '../components/brand/Receipt.astro';
+import InkLink from '../components/ui/InkLink.astro';
+import { site } from '../config/site';
+import { faqPageLd } from '../lib/schema';
+import type { FaqItem } from '../lib/schema';
+
+const faq: FaqItem[] = [
+  {
+    q: 'How do I remember what I ordered at a restaurant?',
+    a: [
+      'Log the place and each dish as you eat: a photo, taste and value ratings out of 5, the price and a note. Aftertaste keeps every visit under the place, so you can open it later and see what you had.',
+    ],
+  },
+  {
+    q: 'Can I mark the dish that is worth ordering again?',
+    a: ['Yes. Rate its taste and its value, and tag it a must-try so it stands out from the rest of the table.'],
+  },
+  {
+    q: 'Is my food diary private?',
+    a: [
+      'Yes. Your diary is visible only to you until you switch on sharing, and your notes, favourites and Want to try list stay private even then.',
+    ],
+  },
+  {
+    q: 'Can I use Aftertaste now?',
+    a: [
+      'It’s in private beta for Android, with iOS coming later, and it is free to use. ',
+      { text: 'Join the beta', href: '/#join' },
+      ' and we’ll invite you as we open up.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  coffeeLink
+  title="Remember what you ordered"
+  titleSuffix={site.descriptor}
+  description="Forgot which dish was the good one? Aftertaste is a private food diary that keeps what you ordered at each place, with a photo, a rating and the price."
+  jsonLd={[faqPageLd(faq)]}
+>
+  <FeatureHead
+    crumb="Guide"
+    crumbHref={null}
+    title="Remember what you ordered, and where."
+    line="A good dish is easy to forget. Aftertaste keeps the place, the dish, the price and how it tasted, so next time you know what to order."
+  >
+    <DishCard
+      slot="visual"
+      nameTag="p"
+      name="Jhol momo"
+      taste={5}
+      value={4}
+      price="₹180"
+      diet="nonVeg"
+      mustTry
+      kind="noodle"
+    />
+  </FeatureHead>
+
+  <GuideSection id="forgetting" title="Good dishes are easy to lose">
+    <p>
+      Most of us have done this. You eat somewhere and one dish is so good that you tell the whole table to try it. You
+      promise yourself you will order it again. A month later you are back at the counter, or scrolling a map, and you
+      can’t remember what it was called. Was it the jhol momo or the thukpa?
+    </p>
+    <p>
+      A photo in your camera roll doesn’t solve it. It sits among two thousand others, with no name, no price and no
+      note on whether it was worth it. A message to yourself doesn’t either, because you wrote it once and never found
+      it again. What helps is one place that remembers a dish the way you do: where it was, what it cost, how it tasted.
+    </p>
+  </GuideSection>
+
+  <GuideSection id="what-it-keeps" title="What Aftertaste keeps for you">
+    <p>
+      Aftertaste is a private food diary built for exactly that. You log the place, and every visit stays under it. You
+      can search for a café, restaurant, dhaba or bakery, pick one from the places near you, or type it in yourself.
+      There is more on <InkLink href="/log">logging a place</InkLink>.
+    </p>
+    <p>
+      Then you add what you ate. Snap the dish, rate its taste and its value out of 5, add the price, and leave a note
+      for future you, like “ask for the spicy chutney”. The two ratings are separate because a dish can taste great and
+      still cost too much, and next time you will want to know both.
+    </p>
+    <PlaceList
+      slot="visual"
+      label="Example: searching for a place"
+      query="hill road"
+      items={[
+        { name: 'Hill Road Momos', meta: 'Restaurant · 450 m' },
+        { name: 'Hill Road Bakehouse', meta: 'Bakery · 1.1 km' },
+      ]}
+    />
+  </GuideSection>
+
+  <GuideSection id="at-the-table" title="Log it while the plate is still warm">
+    <p>
+      Do it at the table, or later on the way home. Pick the place, snap the dish, give it its two ratings, add the
+      price. When you close the visit, you give the whole meal a verdict and Aftertaste stamps it.
+    </p>
+    <p>
+      Any visit can then become a receipt: the dishes, your ratings, the total and the verdict, stamped LOGGED and ready
+      to share as an image. It works for a ₹40 cutting chai as well as for a birthday dinner. See{' '}
+      <InkLink href="/receipt">the receipt</InkLink>.
+    </p>
+    <Receipt
+      slot="visual"
+      placeName="Hill Road Momos"
+      area="Dehradun"
+      date="12 Nov 2026"
+      dishes={[
+        { name: 'Jhol momo', rating: 5, value: 4, price: '₹180', mustTry: true },
+        { name: 'Thukpa', rating: 4, value: 4, price: '₹220' },
+      ]}
+      notes="Ask for the spicy chutney."
+      total="₹400"
+      overall={5}
+    />
+  </GuideSection>
+
+  <GuideSection id="finding-it-again" title="Finding the dish again">
+    <p>
+      The diary matters most when you are hungry. Open a place and you can see what you had, what it cost and whether
+      you would go back. The Gallery keeps every dish photo in one mosaic, month by month, and On this day shows what
+      you ate on this date in earlier months or years.
+    </p>
+    <p>
+      If you haven’t decided where to eat, Today’s pick offers one place a day from your own lists: a spot from your
+      Want to try list, a place you would go back to, or a friend’s favourite. Pick for me answers the group chat
+      question in one tap. Both are on <InkLink href="/today">the Today’s pick page</InkLink>.
+    </p>
+    <p>
+      After a while you may want the bigger picture. The optional <InkLink href="/taste-report">taste report</InkLink>{' '}
+      looks back over your last 30 days. It is off until you turn it on.
+    </p>
+  </GuideSection>
+
+  <GuideSection id="private" title="Private, because it’s your taste">
+    <p>
+      Your diary is just for you until you turn on sharing, and your notes, favourites and Want to try list stay private
+      even then. The details are in the <InkLink href="/privacy">privacy policy</InkLink>.
+    </p>
+  </GuideSection>
+
+  <GuideSection id="right-now" title="Where Aftertaste is right now">
+    <p>
+      Aftertaste is in private beta for Android, with iOS coming later, and there is no download yet. We are letting
+      people in a few at a time. If you would like a seat, <InkLink href="/#join">join the beta</InkLink> and we will
+      write when there is room.
+    </p>
+  </GuideSection>
+
+  <Faq items={faq} id="faq" title="Questions" />
+  <GuideEnd current="/remember-what-you-ordered" />
+</BaseLayout>

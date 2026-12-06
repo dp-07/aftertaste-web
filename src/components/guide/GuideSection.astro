@@ -1,0 +1,74 @@
+---
+/**
+ * One section of a guide (2026-12-06): an h2 and a few short paragraphs of
+ * plain prose, with an optional replica beside it (slot "visual"). Unlike the
+ * feature pages' Block, the copy column is wide enough for real paragraphs.
+ */
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+const hasVisual = Astro.slots.has('visual');
+---
+
+<section {id} class:list={['guide-section', { 'has-visual': hasVisual }]} aria-labelledby={`${id}-title`}>
+  <div class="wrap grid-12 grid">
+    <div class="prose reveal">
+      <h2 id={`${id}-title`} class="t-title">
+        {title}
+      </h2>
+      <slot />
+    </div>
+    {hasVisual && (
+      <div class="visual reveal">
+        <slot name="visual" />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .guide-section {
+    padding-block-start: var(--space-section);
+    scroll-margin-block-start: var(--s-16);
+  }
+
+  .grid {
+    row-gap: var(--s-24);
+    align-items: start;
+  }
+
+  .prose {
+    display: grid;
+    gap: var(--s-16);
+    max-inline-size: 38rem;
+  }
+
+  .prose :global(p),
+  h2 {
+    margin: 0;
+  }
+
+  .prose :global(p) {
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .visual {
+    display: grid;
+    /* A definite column, so a replica's max-inline-size: 100% can cap it at 320 px. */
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    min-inline-size: 0;
+  }
+
+  @media (width >= 64rem) {
+    .prose {
+      grid-column: 1 / span 6;
+    }
+    .has-visual .visual {
+      grid-column: 8 / -1;
+    }
+  }
+</style>

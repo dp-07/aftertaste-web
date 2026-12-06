@@ -15,8 +15,10 @@ interface Props {
   diet: 'veg' | 'nonVeg';
   mustTry?: boolean;
   kind?: 'mushroom' | 'sprout' | 'noodle' | 'cinnamon';
+  /** The name's tag. A card right under a page's h1 passes 'p' so no heading level is skipped. */
+  nameTag?: 'h3' | 'p';
 }
-const { name, taste, value, price, diet, mustTry = false, kind = 'noodle' } = Astro.props;
+const { name, taste, value, price, diet, mustTry = false, kind = 'noodle', nameTag: Name = 'h3' } = Astro.props;
 const meters = [
   { label: 'Taste', n: taste },
   { label: 'Value', n: value },
@@ -26,7 +28,7 @@ const meters = [
 <article class="dish-card">
   <Thumb kind={kind} class="dish-photo" />
   <div class="body">
-    <h3 class="t-card-title">{name}</h3>
+    <Name class="t-card-title">{name}</Name>
     <dl class="meters">
       {meters.map((m) => (
         <div class="meter">
@@ -54,6 +56,8 @@ const meters = [
 
 <style>
   .dish-card {
+    /* Never wider than its column (a head visual shrink-wraps its content). */
+    max-inline-size: 100%;
     display: flex;
     gap: var(--s-12);
     padding: var(--s-12);
@@ -102,6 +106,7 @@ const meters = [
   }
   .price-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--s-8);

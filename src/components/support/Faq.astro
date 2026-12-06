@@ -1,89 +1,40 @@
 ---
 /**
- * Short questions and answers (moved from the home page to /support in the web
- * revamp, 2026-11-27). Keeps the #questions anchor.
+ * Questions and answers as an accordion. Moved from the home page to /support
+ * in the web revamp (2026-11-27), where it keeps the #questions anchor; since
+ * 2026-12-06 it also closes each feature page and guide (id "faq"). The same
+ * items feed the page's FAQPage JSON-LD, so pass the list you serialise.
  */
+import type { FaqItem } from '../../lib/schema';
 import Icon from '../ui/Icon.astro';
 import InkLink from '../ui/InkLink.astro';
+
+interface Props {
+  items: FaqItem[];
+  id?: string;
+  title?: string;
+}
+const { items, id = 'questions', title = 'Good to know' } = Astro.props;
 ---
 
-<section id="questions" class="faq" aria-labelledby="faq-title">
+<section id={id} class="faq" aria-labelledby={`${id}-title`}>
   <div class="wrap">
     <div class="grid-12 layout">
-      <h2 id="faq-title" class="t-title">
-        Good to know
+      <h2 id={`${id}-title`} class="t-title">
+        {title}
       </h2>
       <div class="list">
-        <details>
-          <summary>
-            <span>Can I use it now?</span>
-            <Icon name="plus" size={20} class="mark" />
-          </summary>
-          <p>
-            It’s in private beta. <InkLink href="/#join">Join the list</InkLink> and we’ll invite you as we open up.
-          </p>
-        </details>
-        <details>
-          <summary>
-            <span>When can I get it?</span>
-            <Icon name="plus" size={20} class="mark" />
-          </summary>
-          <p>
-            We’re letting people in a few at a time while we finish cooking, and we’ll put Aftertaste on Google Play and
-            the App Store after that. <InkLink href="/#join">Save your seat</InkLink> and we’ll tell you first.
-          </p>
-        </details>
-        <details>
-          <summary>
-            <span>Is Aftertaste free?</span>
-            <Icon name="plus" size={20} class="mark" />
-          </summary>
-          <p>Yes, it is free to use. The Play Store version will have an optional tip. It unlocks nothing.</p>
-        </details>
-        <details>
-          <summary>
-            <span>Is there an iPhone app?</span>
-            <Icon name="plus" size={20} class="mark" />
-          </summary>
-          <p>Yes. Aftertaste is coming to both Android and iOS; both are still cooking.</p>
-        </details>
-        <details>
-          <summary>
-            <span>How do I sign in?</span>
-            <Icon name="plus" size={20} class="mark" />
-          </summary>
-          <p>With your Google account. There is no password to remember and no other way to sign in.</p>
-        </details>
-        <details>
-          <summary>
-            <span>Can my friends see my diary?</span>
-            <Icon name="plus" size={20} class="mark" />
-          </summary>
-          <p>
-            Only if you switch on sharing, and even then never your notes, favourites or Want to try list.{' '}
-            <InkLink href="#what-friends-see">See exactly what is shared</InkLink>.
-          </p>
-        </details>
-        <details>
-          <summary>
-            <span>Who can see my booking details?</span>
-            <Icon name="plus" size={20} class="mark" />
-          </summary>
-          <p>
-            Only you. The phone number, booking link and QR you save for a place stay private, even when your diary is
-            shared.
-          </p>
-        </details>
-        <details>
-          <summary>
-            <span>How do I delete my account?</span>
-            <Icon name="plus" size={20} class="mark" />
-          </summary>
-          <p>
-            In the app: Profile, Settings, Delete account.{' '}
-            <InkLink href="#delete-account">Other ways and what gets deleted</InkLink>.
-          </p>
-        </details>
+        {items.map((item) => (
+          <details>
+            <summary>
+              <span>{item.q}</span>
+              <Icon name="plus" size={20} class="mark" />
+            </summary>
+            <p>
+              {item.a.map((seg) => (typeof seg === 'string' ? seg : <InkLink href={seg.href}>{seg.text}</InkLink>))}
+            </p>
+          </details>
+        ))}
       </div>
     </div>
   </div>

@@ -7,9 +7,13 @@
  * Add nothing the policy does not say.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { faqPageLd } from '../lib/schema';
+import type { FaqItem } from '../lib/schema';
 import FeatureHead from '../components/feature/FeatureHead.astro';
 import Block from '../components/feature/Block.astro';
 import NextUp from '../components/feature/NextUp.astro';
+import Faq from '../components/support/Faq.astro';
 import TasteReportMock from '../components/app/TasteReportMock.astro';
 import InkLink from '../components/ui/InkLink.astro';
 
@@ -31,10 +35,35 @@ const facts = [
     text: 'Your latest report, until a newer one replaces it, you turn the feature off or you delete your account. Turn it off in Profile and your current report and dish labels are deleted straight away.',
   },
 ];
+
+const faq: FaqItem[] = [
+  {
+    q: 'Is the taste report on by default?',
+    a: ['No. It is off until you turn it on in Profile.'],
+  },
+  {
+    q: 'What is sent to the AI?',
+    a: [
+      'The names of your dishes, so each can be labelled with a cuisine, a dish type and flavours, plus statistics we calculate from your diary. Your places show up in those only as placeholders like “place 1”.',
+    ],
+  },
+  {
+    q: 'What is never sent?',
+    a: [
+      'Your notes, photos, place names, addresses, cities, map positions, your device’s location, visit dates, your name, email address or account ID, and anything about other people.',
+    ],
+  },
+  {
+    q: 'Can I delete my report?',
+    a: ['Yes. Turn it off in Profile and your current report and dish labels are deleted straight away.'],
+  },
+];
 ---
 
 <BaseLayout
   coffeeLink
+  titleSuffix={site.descriptor}
+  jsonLd={[faqPageLd(faq)]}
   title="Your taste report"
   description="An optional look at how you’ve eaten over the last 30 days, off until you turn it on. What is sent to the AI, what never is, and what we keep."
 >
@@ -71,6 +100,7 @@ const facts = [
     </div>
   </section>
 
+  <Faq items={faq} id="faq" title="Questions" />
   <NextUp current="/taste-report" />
 </BaseLayout>
 

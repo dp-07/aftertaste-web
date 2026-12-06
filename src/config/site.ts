@@ -9,12 +9,14 @@ export const site = {
   locale: 'en-IN',
   /** Website tagline since 2026-12-04, no final full stop. Was "Taste you don’t want to forget." (2026-11-24 to 2026-12-03). */
   tagline: 'The taste you want to remember',
+  /** Brand descriptor (2026-12-06): the home title and the feature-page title suffix. og:site_name stays `name`. */
+  descriptor: 'Aftertaste food diary',
   description:
-    'Aftertaste is a private food diary for Android and iOS. Log the places you eat at and every dish you order, with a photo and a rating, and know what to order next time.',
+    'Aftertaste is a private food diary for Android, iOS coming later. Log every place and dish you eat, with a photo and a rating, and know what to order next time.',
   contactEmail: 'hello@theaftertaste.app',
   /**
    * Store listing URLs, one per platform (Aftertaste is a native app for
-   * Android and iOS, both in private beta). While null, no store badge shows
+   * Android in private beta, iOS coming later). While null, no store badge shows
    * and every call to action points at the beta form. Set each at launch to
    * bring its badge into the hero (with the store's official artwork, see
    * docs/DEV-GUIDE.md "Add the store badges and listing URLs").

@@ -11,7 +11,7 @@ The hard rules for this repo. They are the source of truth; `CLAUDE.md` links he
 
 ## Privacy and third parties
 
-- **No personal name on the site, except the legal name in the legal documents where required** ("Paras D Prasad" on `/privacy` and `/terms`, synced from the app repo). Everywhere else (pages, components, banner, footer, JSON-LD, OG images, meta, the beta-list addendum) the responsible party is "Aftertaste" and copy says "we" and "us". JSON-LD has an `Organization` "Aftertaste" and never a `Person`; the `MobileApplication` lists `operatingSystem: "Android, iOS"`. `npm run check:no-name` fails if the owner's first name appears in `dist/` outside the legal pages, and warns on the legal pages if it is not in the exact legal form. Keep that gate as it is; do not make it stricter.
+- **No personal name on the site, except the legal name in the legal documents where required** ("Paras D Prasad" on `/privacy` and `/terms`, synced from the app repo). Everywhere else (pages, components, banner, footer, JSON-LD, OG images, meta, the beta-list addendum) the responsible party is "Aftertaste" and copy says "we" and "us". JSON-LD has an `Organization` "Aftertaste" and never a `Person`; the home page's `SoftwareApplication` lists `operatingSystem: "Android"` (decision 2026-12-06) and has **no `aggregateRating` and no `review`**: there are none, and fabricating them breaks Google's rules. The "Who makes Aftertaste" block on `/support` says "we" and "made in India", with no name. `npm run check:no-name` fails if the owner's first name appears in `dist/` outside the legal pages, and warns on the legal pages if it is not in the exact legal form. Keep that gate as it is; do not make it stricter.
 
 - No analytics, cookies, trackers or third-party requests. **One exception (2026-11-28): `/patron`, after a tap** (see Payments). Fonts and assets are self-hosted. Astro telemetry is off in the npm scripts.
 - **First-party only.** Anything that collects data runs on our own Cloudflare Pages Function and D1 database. No form services, no captcha or bot-check scripts, no email-marketing embeds. The beta form posts only to `/api/beta` (`form-action 'self'`, `connect-src 'self'`).
@@ -65,7 +65,7 @@ The page was `/coffee` until 2026-11-28; `/coffee` 301s to `/patron`.
 - No emoji, no stock-photo language, no hype. Feature names are the app's own (Want to try, Tried, What should we eat?, Pick for me).
 - Demo places and friends are invented examples, and the demo says so.
 - Legal text is quoted from the app repo as written (no smart quotes, no edits). Fix wording in the app repo and re-sync.
-- Status copy is honest about platforms and status: Aftertaste is a native app for **Android and iOS**, both still cooking. Never say "Android only". While `site.playStoreUrl` / `site.appStoreUrl` are null, nothing may imply the app can be downloaded ("Private beta · still cooking", "Join the beta").
+- Status copy is honest about platforms and status (owner, 2026-12-06): Aftertaste is in private beta for **Android, with iOS coming later**. Write "Android first, iOS later" or "for Android, iOS coming later", or name no platform. Never say "Android only", and never imply iOS or a store listing exists. While `site.playStoreUrl` / `site.appStoreUrl` are null, nothing may imply the app can be downloaded ("Private beta · still cooking", "Join the beta").
 - Sample content (demo places, diary placeholders, sample receipts, the taste report) is labelled as sample on the page.
 
 ## Design

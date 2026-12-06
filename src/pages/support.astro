@@ -8,6 +8,8 @@ import Icon from '../components/ui/Icon.astro';
 import InkLink from '../components/ui/InkLink.astro';
 import Faq from '../components/support/Faq.astro';
 import { mailto, site } from '../config/site';
+import { supportFaq } from '../config/faq';
+import { faqPageLd } from '../lib/schema';
 
 const topics = [
   { id: 'delete-account', title: 'Deleting your account' },
@@ -21,6 +23,7 @@ const topics = [
   title="Support"
   description="Get help with Aftertaste: delete your account, see what friends can see, how location is used, and export your data."
   og="support"
+  jsonLd={[faqPageLd(supportFaq)]}
 >
   <div class="wrap support">
     <header class="head">
@@ -145,7 +148,25 @@ const topics = [
       </div>
     </div>
   </div>
-  <Faq />
+  <Faq items={supportFaq} />
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-body">
+        <h2 id="about-title" class="t-title">
+          Who makes Aftertaste
+        </h2>
+        <p>
+          Aftertaste is a small, independently run app, made in India. It exists because we kept forgetting the dishes
+          worth ordering again: the momo that was perfect, the bakery roll we meant to go back for. So we made a private
+          place to keep them.
+        </p>
+        <p>
+          It’s in private beta for Android, with iOS coming later. Write to us any time at{' '}
+          <InkLink href={mailto('Hello Aftertaste')}>{site.contactEmail}</InkLink>.
+        </p>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -197,6 +218,28 @@ const topics = [
   .email :global(.icon) {
     flex: none;
     color: var(--primary);
+  }
+
+  .about {
+    padding-block-start: var(--space-section);
+  }
+
+  .about-body {
+    display: grid;
+    gap: var(--s-16);
+    max-inline-size: 44rem;
+    padding-block-start: var(--s-24);
+    border-block-start: 1px solid var(--line-strong);
+  }
+
+  .about-body h2,
+  .about-body p {
+    margin: 0;
+  }
+
+  .about-body p {
+    color: var(--muted);
+    line-height: 1.65;
   }
 
   .layout {

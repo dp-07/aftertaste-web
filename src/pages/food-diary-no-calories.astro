@@ -1,0 +1,173 @@
+---
+/**
+ * Guide: a food diary without calorie counting (2026-12-06). Facts come from
+ * the feature pages and sync/feature-map.json (rate-dish, gallery, receipt,
+ * every-meal, taste-report, privacy-promises); the app has no calorie, macro
+ * or nutrition feature (checked read-only in the app repo). The fact-to-source
+ * list is in .claude/project-state/seo-report-20261206.md. No health claims,
+ * ratings, testimonials or stats; no store or iOS availability claims.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeatureHead from '../components/feature/FeatureHead.astro';
+import GuideSection from '../components/guide/GuideSection.astro';
+import GuideEnd from '../components/guide/GuideEnd.astro';
+import Faq from '../components/support/Faq.astro';
+import DishCard from '../components/app/DishCard.astro';
+import GalleryMock from '../components/app/GalleryMock.astro';
+import Receipt from '../components/brand/Receipt.astro';
+import InkLink from '../components/ui/InkLink.astro';
+import { site } from '../config/site';
+import { faqPageLd } from '../lib/schema';
+import type { FaqItem } from '../lib/schema';
+
+const faq: FaqItem[] = [
+  {
+    q: 'Does Aftertaste count calories?',
+    a: [
+      'No. There is no calorie, macro or nutrition tracking. It keeps places, dishes, photos, taste and value ratings, prices and notes.',
+    ],
+  },
+  {
+    q: 'Is it a diet or health app?',
+    a: [
+      'No. It is a food diary for remembering what you ate and how it tasted. If you track food for health reasons, a calorie tracker is the right tool for that.',
+    ],
+  },
+  {
+    q: 'What do I write down for each dish?',
+    a: [
+      'A photo, a taste rating and a value rating out of 5, the price and a note. You can also mark it veg, non-veg or vegan and add quick tags.',
+    ],
+  },
+  {
+    q: 'Can I mark veg, non-veg or vegan dishes?',
+    a: ['Yes. Every dish carries a veg, non-veg or vegan mark.'],
+  },
+  {
+    q: 'Is the taste report a calorie summary?',
+    a: [
+      'No. It is an optional look at how you have eaten over the last 30 days: your go-to dishes, your rhythm, your best-value bite. It is off until you turn it on.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  coffeeLink
+  title="A food diary without calories"
+  titleSuffix={site.descriptor}
+  description="A food diary for the taste of things, not the numbers. Aftertaste keeps the places you eat, the dishes you loved and what they cost, with no calorie counting."
+  jsonLd={[faqPageLd(faq)]}
+>
+  <FeatureHead
+    crumb="Guide"
+    crumbHref={null}
+    title="A food diary that doesn’t count calories."
+    line="Some food diaries measure what you eat. Aftertaste keeps what it tasted like, so you can find the good bits again."
+  >
+    <DishCard
+      slot="visual"
+      nameTag="p"
+      name="Cinnamon roll"
+      taste={5}
+      value={4}
+      price="₹120"
+      diet="veg"
+      mustTry
+      kind="cinnamon"
+    />
+  </FeatureHead>
+
+  <GuideSection id="two-kinds" title="Two kinds of food diary">
+    <p>
+      Some people write down food to measure it: calories, protein, portions. That is a real need, and there are good
+      apps for it. Aftertaste is not one of them. It has no calorie counter, no macros and no nutrition database.
+    </p>
+    <p>
+      Aftertaste is for the other reason to write food down: so you remember it. Which café had the cinnamon roll you
+      still think about? What did the momo cost? Was the dhaba worth the drive? Those questions are not about numbers on
+      a label. They are about taste, and taste is easy to forget.
+    </p>
+  </GuideSection>
+
+  <GuideSection id="what-you-write" title="What you write down instead">
+    <p>
+      You log the place, and every visit stays under it. For each dish you add a photo, a taste rating out of 5, a value
+      rating out of 5, the price and a note to your future self. Each dish also carries a veg, non-veg or vegan mark,
+      and you can add quick tags such as spicy, sweet, shareable, overpriced or must-try. Here is how{' '}
+      <InkLink href="/log">logging a place and rating a dish</InkLink> works.
+    </p>
+    <p>
+      That is the whole diary. Nothing asks you to weigh anything or hit a target, and nothing turns a meal into a score
+      for your body. A dish gets two scores, and both are about the dish.
+    </p>
+  </GuideSection>
+
+  <GuideSection id="taste-and-value" title="Taste and value, side by side">
+    <p>
+      The two ratings do different jobs. Taste is how good it was. Value is whether it was worth what you paid. A ₹40
+      cutting chai can be a 5 on both. A fancy dessert can be a 5 on taste and a 2 on value, which is useful to know
+      before you order it a second time. Over a few months, your own ratings show you where the good-value bites are.
+    </p>
+  </GuideSection>
+
+  <GuideSection id="looking-back" title="Looking back, no scoreboard">
+    <p>
+      The Gallery keeps every dish photo in one mosaic, month by month. On this day shows what you ate on this date in
+      earlier months or years. It is a diary you will want to open, not one you have to feed.
+    </p>
+    <p>
+      If you want a summary, the optional <InkLink href="/taste-report">taste report</InkLink> looks at how you have
+      eaten over the last 30 days: your go-to dishes, your rhythm, your best-value bite. Our code works out every number
+      from your diary, and an AI model writes the short lines around them. The numbers are about your dishes, not your
+      body. It is off until you turn it on, and your notes, photos and place names are never sent to the AI.
+    </p>
+    <GalleryMock
+      slot="visual"
+      label="Example Gallery (sample photos)"
+      onThisDay={[
+        { kind: 'noodle', when: '1 year ago', dish: 'Jhol momo' },
+        { kind: 'cinnamon', when: '3 months ago', dish: 'Cinnamon roll' },
+      ]}
+      month="October"
+      count={14}
+      tiles={[
+        { kind: 'noodle', tall: true },
+        { kind: 'sprout' },
+        { kind: 'cinnamon', wide: true, mustTry: true },
+        { kind: 'mushroom' },
+      ]}
+    />
+  </GuideSection>
+
+  <GuideSection id="every-meal" title="Every meal counts">
+    <p>
+      A diary for tastes does not care how big a meal was or what it cost. Any visit can become a receipt with the
+      dishes, your ratings, the total and a verdict, stamped LOGGED and shared as an image. A ₹40 cutting chai gets the
+      same paper and the same stamp as the birthday dinner. See <InkLink href="/receipt">the receipt</InkLink>.
+    </p>
+    <Receipt
+      slot="visual"
+      placeName="Clock Tower Tea Stall"
+      area="Dehradun"
+      date="14 Nov 2026"
+      dishes={[{ name: 'Cutting chai', rating: 5, value: 5, price: '₹40' }]}
+      total="₹40"
+      overall={5}
+    />
+  </GuideSection>
+
+  <GuideSection id="private" title="Yours alone">
+    <p>
+      Food can be personal. Your diary is only for you until you switch on sharing, and your notes, favourites and Want
+      to try list stay private even then. There are no ads, no trackers and no cookies.
+    </p>
+    <p>
+      Aftertaste is in private beta for Android, with iOS coming later. If you would like a seat,{' '}
+      <InkLink href="/#join">join the beta</InkLink>.
+    </p>
+  </GuideSection>
+
+  <Faq items={faq} id="faq" title="Questions" />
+  <GuideEnd current="/food-diary-no-calories" />
+</BaseLayout>

@@ -9,6 +9,9 @@
 /today/              /today                   301
 /receipt/            /receipt                 301
 /taste-report/       /taste-report            301
+/remember-what-you-ordered/  /remember-what-you-ordered  301
+/food-diary-no-calories/     /food-diary-no-calories     301
+/restaurant-journal-india/   /restaurant-journal-india   301
 
 # Friendly aliases.
 /privacy-policy      /privacy                 301
@@ -18,8 +21,11 @@
 /help                /support                 301
 /delete-account      /support#delete-account  301
 /todays-pick         /today                   301
-/receipts           /receipt                 301
+/receipts            /receipt                 301
 /faq                 /support#questions       301
 /coffee              /patron                  301
 /coffee/             /patron                  301
 /patron/             /patron                  301
+
+# Crawlers and Search Console often try /sitemap.xml first; the real file is the index.
+/sitemap.xml         /sitemap-index.xml       301

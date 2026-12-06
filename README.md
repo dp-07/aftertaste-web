@@ -1,6 +1,6 @@
 # theaftertaste.app
 
-The website for **Aftertaste**, a private food diary, a native app for Android and iOS (both in private beta): “Your personal food memory”.
+The website for **Aftertaste**, a private food diary, a native app in private beta for Android, with iOS coming later: “Your personal food memory”.
 
 A static [Astro](https://astro.build) site with plain CSS, deployed by Cloudflare Pages from `main`, plus one Pages Function for the private-beta list (stored in Cloudflare D1). No analytics, cookies or third-party requests: fonts and assets are self-hosted, and the beta form is first-party.
 
