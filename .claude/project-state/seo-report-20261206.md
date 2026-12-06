@@ -226,4 +226,13 @@ Source keys: **FM** = `sync/feature-map.json` claim for that feature id; **Page*
 
 ## Gates and audits
 
-(Filled in below after the final run.)
+Run on the final build (`779a329`).
+
+- `npm run gates`: all 13 pass (build, astro check, ESLint, Prettier, html-validate, links, SEO, CSP, JS budget, contrast, payment links, no app code, no personal name). `npm run test:beta` not run: the beta form and function were not touched.
+- axe (`npm run audit:a11y`, now including the three guides): **0 violations on all 13 pages × light and dark × 375 and 1440 px (52 of 52)**; keyboard checks pass.
+- Lighthouse (`npm run audit:lighthouse`, home and the three guides, mobile and desktop): **100 / 100 / 100 / 100 everywhere, CLS 0.000, TBT 0**. Mobile LCP 0.90 s on `/`, 1.66 s on the guides.
+- Screenshots at 320 and 1440 px (light) of `/`, `/log`, the three guides and `/support`: no horizontal overflow, reviewed by eye.
+
+Problems found and fixed on the way: Lighthouse `heading-order` on two guides (a dish card's h3 straight after the h1; `DishCard` now takes `nameTag`); CLS 0.011 on `/restaurant-journal-india` (a label chip's font swap; the head now uses the search replica); CLS 0.001 on `/` from the longer hero eyebrow (eyebrow kept on one line from 40rem, three block lines below it, seal tag list at a fixed width); 30 px overflow at 320 px from the sample receipt in two guides; link spaces lost before inline links. The `MEMORY.md` entry on the hero eyebrow is updated.
+
+Not done (needs the live site): Google Rich Results Test and Schema Markup Validator, and the Cloudflare preview checks.
