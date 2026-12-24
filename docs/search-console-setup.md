@@ -18,7 +18,7 @@ Do this **after the SEO branch is live on `main`**, so the new pages exist when 
 
 1. In the property, open **Sitemaps** in the left menu.
 2. Under "Add a new sitemap" enter `sitemap-index.xml` and press **Submit**. (This is the file `robots.txt` points to. `/sitemap.xml` also works: it 301s to it.)
-3. Status should read **Success** and list 12 discovered pages: home, `/log`, `/today`, `/receipt`, `/taste-report`, the three guides, `/support`, `/privacy`, `/terms`, `/patron`. The 404 page is deliberately not in it.
+3. Status should read **Success** and list 13 discovered pages: home, `/log`, `/today`, `/receipt`, `/taste-report`, the three guides, `/support`, `/privacy`, `/terms`, `/content-guidelines`, `/patron`. The 404 page is deliberately not in it.
 
 ## 3. Request indexing
 

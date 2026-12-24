@@ -1,5 +1,7 @@
 # Current state (2026-11-13)
 
+- **2026-12-24:** legal refresh on `task/legal-guidelines` (committed, not pushed): privacy and terms re-synced @ `16fc606` / `5b30305`, new `/content-guidelines` @ `16fc606` (0 TODOs, no Draft banner), effective date is the only date shown. See `active-work.md`.
+
 - **2026-12-06:** SEO pass on `task/web-seo-20261206` (pushed, not merged): descriptor titles ("Aftertaste food diary"), JSON-LD (Organization, SoftwareApplication, FAQPage), platform wording "Android first, iOS later", three guides, FAQ blocks, "Who makes Aftertaste" on `/support`. Search Console is a human task (`docs/search-console-setup.md`). Report: `seo-report-20261206.md`.
 
 - **2026-11-27:** web revamp on `task/web-revamp-20261127` (pushed, not merged): home cut from 18,326 to about 3,900 px at 375 px; new pages `/log`, `/today`, `/receipt`, `/taste-report`. See `active-work.md`.

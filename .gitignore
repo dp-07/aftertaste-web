@@ -9,3 +9,4 @@ reports/
 .wrangler/
 .dev.vars
 exports/
+.claude/settings.local.json

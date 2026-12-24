@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 const srv = spawn(process.execPath, ['scripts/serve-dist.mjs', '4871']);
 await new Promise((r) => srv.stdout.once('data', r));
 const b = await chromium.launch({ channel: 'chrome' });
-for (const path of ['/', '/privacy', '/terms', '/support', '/404']) {
+for (const path of ['/', '/privacy', '/terms', '/content-guidelines', '/support', '/404']) {
   const p = await b.newPage();
   await p.goto('http://localhost:4871' + path, { waitUntil: 'networkidle' });
   const hits = await p.evaluate(() => {

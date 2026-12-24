@@ -2,9 +2,9 @@
 # Synced by `npm run sync:legal` from the app repo. Do not edit here: edit docs/legal/terms.md in the app repo and re-sync.
 title: "Aftertaste Terms of Use"
 source: "docs/legal/terms.md"
-sourceCommit: "04039aab6096274797d22c5e7237d69cbd827b6a"
-sourceUpdated: "2026-11-13"
-syncedAt: "2026-12-04"
+sourceCommit: "5b30305c59faae671be86f47e09772215a338b7a"
+sourceUpdated: "2026-12-24"
+syncedAt: "2026-12-24"
 ---
 <!-- draft-notes
 DRAFT for the human to review. Not legal advice. Resolve any open placeholder before publishing.
@@ -12,7 +12,7 @@ DRAFT for the human to review. Not legal advice. Resolve any open placeholder be
 
 # Aftertaste Terms of Use
 
-**Effective date:** 23 November 2026
+**Effective date:** 24 December 2026
 
 These terms are between you and Paras D Prasad, an individual in India ("we", "us") for the Aftertaste app. By signing in and using Aftertaste you agree to them. If you do not agree, please do not use the app. Our [Privacy Policy](https://theaftertaste.app/privacy) explains how we handle your data.
 
@@ -22,7 +22,7 @@ Aftertaste is a small, independently run food diary. We provide it as it is, and
 
 ## 2. Your account
 
-You sign in with Google. You must be at least 13 years old (or older if the law where you live requires it). You are responsible for what happens under your account. Tell us if you think someone else has access to it.
+You sign in with Google. You must be 18 or older to use Aftertaste (or older, if the age of adulthood where you live is higher). Before you sign in, the app asks you to confirm your age and that you agree to these terms and the Content Guidelines. You are responsible for what happens under your account. Tell us if you think someone else has access to it.
 
 ## 3. Your content
 

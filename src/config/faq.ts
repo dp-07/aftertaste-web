@@ -48,7 +48,7 @@ export const supportFaq: FaqItem[] = [
   {
     q: 'How do I delete my account?',
     a: [
-      'In the app: Profile, Settings, Delete account. ',
+      'In the app: Profile, Settings, Danger zone, Delete account, then type “Delete my account” to confirm. ',
       { text: 'Other ways and what gets deleted', href: '#delete-account' },
       '.',
     ],

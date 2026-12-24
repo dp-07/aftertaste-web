@@ -4,14 +4,14 @@
   "app": {
     "repo_path_env": "APP_REPO_PATH",
     "checkout_branch": "work-branch",
-    "work_branch_head": "7fc7f92ab99f6e16ecbcb73e20e72abc1884694b",
-    "note": "On 2026-12-05 the app checkout was clean on work-branch at 7fc7f92 (App UI v1.13 + fix pass, weekly taste report, receipt nudge merged)."
+    "work_branch_head": "c16bfd667520a90b3b14271c11e65358ffdfccb7",
+    "note": "On 2026-12-24 the app checkout was clean (docs/legal) on work-branch at c16bfd6."
   },
   "last_synced": "7fc7f92ab99f6e16ecbcb73e20e72abc1884694b",
-  "last_checked": "2026-12-05",
+  "last_checked": "2026-12-24",
   "last_synced_date": "2026-12-05",
   "spec_version": "1.13",
-  "last_report": ".claude/project-state/app-sync-report-20261205.md",
+  "last_report": ".claude/project-state/app-sync-report-20261224-legal.md",
   "feature_map": "sync/feature-map.json",
   "proposal_branch": null,
   "areas": {
@@ -76,15 +76,15 @@
       "note": "2026-11-26: Today's pick (v1.12 sheet), Home add-place entry (mushroom menu), receipt layout and tagline synced (report: app-sync-report-20261126.md). The AI taste report is NOT synced (STOP)."
     },
     "legal": {
-      "synced_commit": "73c6f7a3b77f7204ba72cfe032a87535233982f4",
+      "synced_commit": "16fc6064a332ab2af11e882af59200a91a604bd0",
       "basis": "audited",
-      "app_source": "docs/legal/privacy-policy.md @ 73c6f7a, docs/legal/terms.md @ 04039aa",
-      "website_file": "src/content/legal/privacy.md, terms.md",
-      "terms_synced_commit": "04039aab6096274797d22c5e7237d69cbd827b6a",
-      "note": "Matches the sourceCommit stamps. At 57cb5cb the app policy is unchanged but behind the app (menu photos shared, booking private, fuller export): STOP proposals in app-sync-report-20261117.md §3. 2026-11-26: app policy still at c4d9e81, so the STOP stands. 2026-12-05: verbatim re-sync to 73c6f7a (section 8: last 30 days, weekly refresh, three manual refreshes a month).",
+      "app_source": "docs/legal/privacy-policy.md @ 16fc606, docs/legal/terms.md @ 5b30305, docs/legal/content-guidelines.md @ 16fc606",
+      "website_file": "src/content/legal/privacy.md, terms.md, content-guidelines.md",
+      "note": "Matches the sourceCommit stamps. At 57cb5cb the app policy is unchanged but behind the app (menu photos shared, booking private, fuller export): STOP proposals in app-sync-report-20261117.md §3. 2026-11-26: app policy still at c4d9e81, so the STOP stands. 2026-12-05: verbatim re-sync to 73c6f7a (section 8: last 30 days, weekly refresh, three manual refreshes a month). 2026-12-24: verbatim re-sync of privacy (effective 24 Dec 2026: 18+, Digested for everyone, AI lines only with the taste report), terms (18+, typed-phrase deletion) and the new content-guidelines (effective 23 Dec 2026), all from c16bfd6. LegalPage no longer shows 'Last updated' or the version: only the text's Effective date. Task branch task/legal-guidelines.",
       "checksums_sha256": {
-        "web/src/content/legal/privacy.md": "60492044427876a2d3b3230baf62f1fbd885b5f485bfbe995b121c443272f3ed",
-        "web/src/content/legal/terms.md": "78bee00a7007e9ab89a8ee1062af5823cd3b27ee0dfabe010ea25c483e48c3f1"
+        "web/src/content/legal/privacy.md": "739681ee741e50f47af6bec9e2c5996c36674f98e4a3ed37bc062da4a2e878c3",
+        "web/src/content/legal/terms.md": "f92af94738dbefc4cdb8a4fa864dfc7bd1d21e51153cff4e11274333a2b601af",
+        "web/src/content/legal/content-guidelines.md": "3674a747518f1f77d7b9f5035d802904ace7a9f0e704b579d59aabd34bb568d2"
       }
     },
     "support_payments_config": {
@@ -174,6 +174,13 @@
       "task_branch": "task/web-seo-20261206",
       "app_commit": "7fc7f92ab99f6e16ecbcb73e20e72abc1884694b",
       "report": ".claude/project-state/app-sync-report-20261206.md"
+    },
+    {
+      "date": "2026-12-24",
+      "kind": "legal re-sync (privacy, terms) + new /content-guidelines page; deletion steps, taste-report/Digested place-name wording corrected on the site; sync skill now requires 'approved' before merge or push",
+      "task_branch": "task/legal-guidelines",
+      "app_commit": "c16bfd667520a90b3b14271c11e65358ffdfccb7",
+      "report": ".claude/project-state/app-sync-report-20261224-legal.md"
     }
   ]
 }

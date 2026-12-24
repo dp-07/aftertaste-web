@@ -22,6 +22,7 @@ const PAGES = [
   '/restaurant-journal-india',
   '/privacy',
   '/terms',
+  '/content-guidelines',
   '/support',
   '/patron',
   '/404',

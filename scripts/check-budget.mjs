@@ -8,7 +8,7 @@ import { DIST, attrs, htmlFiles, pagePath, read, report, requireDist } from './l
 
 requireDist();
 const LANDING_MAX = 30 * 1024;
-const NO_JS = new Set(['/privacy', '/terms', '/support', '/404']);
+const NO_JS = new Set(['/privacy', '/terms', '/content-guidelines', '/support', '/404']);
 const problems = [];
 const summary = [];
 
