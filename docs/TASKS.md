@@ -83,7 +83,7 @@ Synced from the app repo @ `04039aa` (2026-11-13): **0 TODOs** in both documents
 - [ ] Landing in Chrome: light and dark, System follows the phone setting, theme toggle persists after reload.
 - [ ] Hero, "What should we eat?" demo and receipt animation work; with "Remove animations" on, everything is static and complete.
 - [ ] No horizontal scroll; text readable; taps comfortable.
-- [ ] `/privacy`, `/terms`, `/support`, a bad URL (404) look right; `/privacy#delete-your-data` and `/support#delete-account` land on the right section.
+- [ ] `/privacy`, `/terms`, `/content-guidelines`, `/support`, a bad URL (404) look right; `/privacy#delete-your-data` and `/support#delete-account` land on the right section.
 - [ ] Link previews (OG image) look right when shared in a chat.
 
 ### Google Play listing (human)

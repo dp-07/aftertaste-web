@@ -80,11 +80,11 @@ The first run downloads Wrangler (about 100 MB, cached by npx afterwards).
 
 ### Audits (need Chrome and a build)
 
-| Script                     | What it does                                                                                                                                                    |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run audit:screens`    | Screenshots into `reports/screens/`. Options: `--pages=/,/privacy` `--widths=375,768,1440` `--themes=light,dark` `--reduced`. Also logs console and CSP errors. |
-| `npm run audit:a11y`       | axe-core (WCAG 2.x A/AA) on `/`, `/privacy`, `/terms`, `/support`, `/404`, light and dark, at 375 and 1440 px, plus keyboard checks.                            |
-| `npm run audit:lighthouse` | Lighthouse 13.6.0 via `npx`, mobile and desktop, into `reports/lighthouse/`. Option: `--pages=/,/privacy`. Needs network on first run to fetch Lighthouse.      |
+| Script                     | What it does                                                                                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run audit:screens`    | Screenshots into `reports/screens/`. Options: `--pages=/,/privacy` `--widths=375,768,1440` `--themes=light,dark` `--reduced`. Also logs console and CSP errors.           |
+| `npm run audit:a11y`       | axe-core (WCAG 2.x A/AA) on every page (incl. `/privacy`, `/terms`, `/content-guidelines`, `/support`, `/404`), light and dark, at 375 and 1440 px, plus keyboard checks. |
+| `npm run audit:lighthouse` | Lighthouse 13.6.0 via `npx`, mobile and desktop, into `reports/lighthouse/`. Option: `--pages=/,/privacy`. Needs network on first run to fetch Lighthouse.                |
 
 `reports/` is git-ignored.
 

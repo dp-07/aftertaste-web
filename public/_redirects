@@ -4,6 +4,7 @@
 # Clean URLs: pages are served without a trailing slash (Pages strips .html).
 /privacy/            /privacy                 301
 /terms/              /terms                   301
+/content-guidelines/ /content-guidelines      301
 /support/            /support                 301
 /log/                /log                     301
 /today/              /today                   301

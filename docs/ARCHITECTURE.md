@@ -40,7 +40,7 @@ src/
   layouts/BaseLayout.astro
   lib/schema.ts         JSON-LD builders: Organization, SoftwareApplication, FAQPage
   lib/remark-legal.mjs  remark plugin for the legal pages
-  pages/                index, log, today, receipt, taste-report, the three guides, privacy, terms, support, patron, 404
+  pages/                index, log, today, receipt, taste-report, the three guides, privacy, terms, content-guidelines, support, patron, 404
   scripts/              theme.js (inline: theme, beta banner, header menus); modules: landing.ts (stamps,
                         printers, Pick for me, beta form), seal.ts, pick.ts, count-up.ts, moved-anchors.ts
   styles/               tokens.css, fonts.css, base.css, brand.css
@@ -59,11 +59,11 @@ wrangler.toml           Pages config: output dir, compatibility date, the D1 bin
 
 ## Legal sync pipeline
 
-The app repo is the source of truth for `docs/legal/privacy-policy.md` and `docs/legal/terms.md`.
+The app repo is the source of truth for `docs/legal/privacy-policy.md`, `docs/legal/terms.md` and `docs/legal/content-guidelines.md`.
 
-1. `APP_REPO_PATH=/path/to/app npm run sync:legal` ([scripts/sync-legal.mjs](../scripts/sync-legal.mjs)) reads those two files (read-only) and writes `src/content/legal/privacy.md` and `terms.md`.
+1. `APP_REPO_PATH=/path/to/app npm run sync:legal` ([scripts/sync-legal.mjs](../scripts/sync-legal.mjs)) reads those three files (read-only) and writes `src/content/legal/privacy.md`, `terms.md` and `content-guidelines.md`.
 2. **Link rewriting:** links to the site's earlier domain (`theaftertaste.in`, with or without `www`/scheme) are rewritten to `https://theaftertaste.app`. The count is recorded as `siteLinksRewritten` and the script warns so the source can be fixed. Wording is never changed, and the contact email is not rewritten (it is policy text).
-3. **Source commit stamp:** frontmatter records `source`, `sourceCommit` (full SHA of the last commit touching that file), `sourceUpdated`, `syncedAt`, and `sourceDirty: true` if the app copy had uncommitted changes. The schema is in [content.config.ts](../src/content.config.ts). `LegalPage.astro` shows "Last updated" and "Version" from it.
+3. **Source commit stamp:** frontmatter records `source`, `sourceCommit` (full SHA of the last commit touching that file), `sourceUpdated`, `syncedAt`, and `sourceDirty: true` if the app copy had uncommitted changes. The schema is in [content.config.ts](../src/content.config.ts). `LegalPage.astro` shows no "Last updated" or version (it disagreed with the text): the only date on a legal page is the "Effective date" line in the document itself, and the build fails if a synced file has none. "See also" links to the other two documents.
 4. At build, [remark-legal.mjs](../src/lib/remark-legal.mjs) drops the internal `<!-- draft-notes … -->` comment and the H1, turns a trailing `{#id}` on a heading into its anchor (so `/privacy#delete-your-data` is stable), and wraps each `[TODO: …]` in a highlighted "To do" note while logging `[legal-todo]` build warnings. A "Draft" banner shows while TODOs remain.
 5. `smartypants` is off so quotes match the source.
 
