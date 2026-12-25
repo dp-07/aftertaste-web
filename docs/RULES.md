@@ -11,7 +11,7 @@ The hard rules for this repo. They are the source of truth; `CLAUDE.md` links he
 
 ## Privacy and third parties
 
-- **No personal name on the site, except the legal name in the legal documents where required** ("Paras D Prasad" on `/privacy` and `/terms`, synced from the app repo). Everywhere else (pages, components, banner, footer, JSON-LD, OG images, meta, the beta-list addendum) the responsible party is "Aftertaste" and copy says "we" and "us". JSON-LD has an `Organization` "Aftertaste" and never a `Person`; the `MobileApplication` lists `operatingSystem: "Android, iOS"`. `npm run check:no-name` fails if the owner's first name appears in `dist/` outside the legal pages, and warns on the legal pages if it is not in the exact legal form. Keep that gate as it is; do not make it stricter.
+- **No personal name on the site, except the legal name in the legal documents where required** ("Paras D Prasad" on `/privacy` and `/terms`, synced from the app repo). Everywhere else (pages, components, banner, footer, JSON-LD, OG images, meta, the beta-list addendum) the responsible party is "Aftertaste" and copy says "we" and "us". JSON-LD has an `Organization` "Aftertaste" and never a `Person`; the home page's `SoftwareApplication` lists `operatingSystem: "Android"` (decision 2026-12-06) and has **no `aggregateRating` and no `review`**: there are none, and fabricating them breaks Google's rules. The "Who makes Aftertaste" block on `/support` says "we" and "made in India", with no name. `npm run check:no-name` fails if the owner's first name appears in `dist/` outside the legal pages, and warns on the legal pages if it is not in the exact legal form. Keep that gate as it is; do not make it stricter.
 
 - No analytics, cookies, trackers or third-party requests. **One exception (2026-11-28): `/patron`, after a tap** (see Payments). Fonts and assets are self-hosted. Astro telemetry is off in the npm scripts.
 - **First-party only.** Anything that collects data runs on our own Cloudflare Pages Function and D1 database. No form services, no captcha or bot-check scripts, no email-marketing embeds. The beta form posts only to `/api/beta` (`form-action 'self'`, `connect-src 'self'`).
@@ -24,7 +24,7 @@ The hard rules for this repo. They are the source of truth; `CLAUDE.md` links he
 
 The page was `/coffee` until 2026-11-28; `/coffee` 301s to `/patron`.
 
-- The support page `/patron` (Buy Me a Coffee and UPI) is **never linked from `/privacy`, `/terms` or `/support`**, and those three pages (footer included) contain no `buymeacoffee.com` link and no `upi://` link. The app links to these pages, and Google Play's payment policy must not see off-store payment prompts there. They use the footer variant without the "Buy us a coffee" link (`BaseLayout` `coffeeLink` is off by default; only the landing page, 404 and the footer's other users opt in). `npm run check:payments` (a gate) fails otherwise.
+- The support page `/patron` (Buy Me a Coffee and UPI) is **never linked from `/privacy`, `/terms`, `/content-guidelines` or `/support`**, and those four pages (footer included) contain no `buymeacoffee.com` link and no `upi://` link. The app links to these pages, and Google Play's payment policy must not see off-store payment prompts there. They use the footer variant without the "Buy us a coffee" link (`BaseLayout` `coffeeLink` is off by default; only the landing page, 404 and the footer's other users opt in). `npm run check:payments` (a gate) fails otherwise.
 - UPI links never carry a payee name (`pn=`) or an amount: the UPI app shows the bank-verified name and asks for the amount. The gate fails on `pn=` in any `upi://` link in `dist/`. Only the UPI ID value is copied from the app repo (into `site.upiId`), never the payee name.
 - The UPI QR is generated at build time (inline SVG); never use or copy the app's QR image.
 - **The one exception to "no third-party scripts or embeds" (owner decision, 2026-11-28): `/patron`, only after a tap.** Nothing third-party loads with the page. Tapping "Buy Me a Coffee" opens `https://buymeacoffee.com/widget/page/<id>` in our own native `<dialog>` (the page its widget builds, without its script, bubble or cookie). It is a real `rel="noopener"` link first, the no-JS and failure fallback, with no logo or brand colours. Bondin was removed on 2026-12-05 (it retired support payments); do not add it back. Only `/patron` gets the wider CSP and Permissions-Policy (`public/_headers`: `frame-src https://buymeacoffee.com`, `payment=` delegated to that origin; `style-src` stays `'self'`, `connect-src` stays `'self'`, never `unsafe-inline`). `check:csp` fails if any other host or page is added. Do not load this iframe on page load, and do not use `widget.prod.min.js` (it needs DOMContentLoaded, draws a bubble and writes a cookie).
@@ -41,7 +41,7 @@ The page was `/coffee` until 2026-11-28; `/coffee` 301s to `/patron`.
 ## JS budget
 
 - Landing page: ≤ 30 KB gzipped JS (module scripts plus the inline theme script). It is ~2.4 KB today.
-- `/privacy`, `/terms`, `/support`, `/404`: no script files at all (only the inline theme script).
+- `/privacy`, `/terms`, `/content-guidelines`, `/support`, `/404`: no script files at all (only the inline theme script).
 - No UI framework and no animation library. `npm run check:budget` enforces it.
 
 ## Dependencies
@@ -65,7 +65,7 @@ The page was `/coffee` until 2026-11-28; `/coffee` 301s to `/patron`.
 - No emoji, no stock-photo language, no hype. Feature names are the app's own (Want to try, Tried, What should we eat?, Pick for me).
 - Demo places and friends are invented examples, and the demo says so.
 - Legal text is quoted from the app repo as written (no smart quotes, no edits). Fix wording in the app repo and re-sync.
-- Status copy is honest about platforms and status: Aftertaste is a native app for **Android and iOS**, both still cooking. Never say "Android only". While `site.playStoreUrl` / `site.appStoreUrl` are null, nothing may imply the app can be downloaded ("Private beta · still cooking", "Join the beta").
+- Status copy is honest about platforms and status (owner, 2026-12-06): Aftertaste is in private beta for **Android, with iOS coming later**. Write "Android first, iOS later" or "for Android, iOS coming later", or name no platform. Never say "Android only", and never imply iOS or a store listing exists. While `site.playStoreUrl` / `site.appStoreUrl` are null, nothing may imply the app can be downloaded ("Private beta · still cooking", "Join the beta").
 - Sample content (demo places, diary placeholders, sample receipts, the taste report) is labelled as sample on the page.
 
 ## Design

@@ -80,6 +80,8 @@ const tags = [
   .tags {
     grid-row: 1;
     grid-column: 1;
+    /* Full width, so the list's box does not resize when the label font swaps in. */
+    justify-self: stretch;
     display: flex;
     flex-direction: column-reverse;
     justify-content: flex-start;

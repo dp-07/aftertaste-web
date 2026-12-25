@@ -15,6 +15,7 @@ if (!app || !existsSync(join(app, 'docs/legal'))) {
 const FILES = [
   { from: 'docs/legal/privacy-policy.md', to: 'privacy.md' },
   { from: 'docs/legal/terms.md', to: 'terms.md' },
+  { from: 'docs/legal/content-guidelines.md', to: 'content-guidelines.md' },
 ];
 const git = (...args) => execFileSync('git', ['-C', app, ...args], { encoding: 'utf8' }).trim();
 const OUT = join(ROOT, 'src/content/legal');

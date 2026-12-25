@@ -80,11 +80,11 @@ The first run downloads Wrangler (about 100 MB, cached by npx afterwards).
 
 ### Audits (need Chrome and a build)
 
-| Script                     | What it does                                                                                                                                                    |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run audit:screens`    | Screenshots into `reports/screens/`. Options: `--pages=/,/privacy` `--widths=375,768,1440` `--themes=light,dark` `--reduced`. Also logs console and CSP errors. |
-| `npm run audit:a11y`       | axe-core (WCAG 2.x A/AA) on `/`, `/privacy`, `/terms`, `/support`, `/404`, light and dark, at 375 and 1440 px, plus keyboard checks.                            |
-| `npm run audit:lighthouse` | Lighthouse 13.6.0 via `npx`, mobile and desktop, into `reports/lighthouse/`. Option: `--pages=/,/privacy`. Needs network on first run to fetch Lighthouse.      |
+| Script                     | What it does                                                                                                                                                              |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run audit:screens`    | Screenshots into `reports/screens/`. Options: `--pages=/,/privacy` `--widths=375,768,1440` `--themes=light,dark` `--reduced`. Also logs console and CSP errors.           |
+| `npm run audit:a11y`       | axe-core (WCAG 2.x A/AA) on every page (incl. `/privacy`, `/terms`, `/content-guidelines`, `/support`, `/404`), light and dark, at 375 and 1440 px, plus keyboard checks. |
+| `npm run audit:lighthouse` | Lighthouse 13.6.0 via `npx`, mobile and desktop, into `reports/lighthouse/`. Option: `--pages=/,/privacy`. Needs network on first run to fetch Lighthouse.                |
 
 `reports/` is git-ignored.
 
@@ -131,11 +131,11 @@ Both start their own `serve-dist` server on a random port, so other servers do n
 
 ### Add the store badges and listing URLs
 
-Aftertaste is a native app for Android and iOS. During the beta the hero shows no store badge at all.
+Aftertaste is a native app for Android, with iOS coming later. During the beta the hero shows no store badge at all.
 
 1. In [src/config/site.ts](../src/config/site.ts) set `playStoreUrl` (`https://play.google.com/store/apps/details?id=…`) and/or `appStoreUrl` (`https://apps.apple.com/app/…`) as each store goes live. [Hero.astro](../src/components/landing/Hero.astro) renders a [StoreBadge](../src/components/ui/StoreBadge.astro) for each URL that is set.
 2. Replace the text plate in `StoreBadge.astro` with each store's **official** artwork (Google's "Get it on Google Play", Apple's "Download on the App Store"), following their badge guidelines; add under `src/assets/`, render with `astro:assets`. Do not draw imitations.
-3. Retire the beta copy: hero eyebrow and buttons, [BetaBanner.astro](../src/components/BetaBanner.astro), the FAQ answers "Can I use it now?", "When can I get it?" and "Is there an iPhone app?" in [Faq.astro](../src/components/support/Faq.astro) (on /support), the footer colophon, and the taste-report "(still cooking)" if it has shipped. Consider adding `offers` to the `MobileApplication` JSON-LD in [index.astro](../src/pages/index.astro) (its `operatingSystem` is already "Android, iOS").
+3. Retire the beta copy: hero eyebrow and buttons, [BetaBanner.astro](../src/components/BetaBanner.astro), the FAQ answers "Can I use it now?", "When can I get it?" and "Is there an iPhone app?" in [Faq.astro](../src/components/support/Faq.astro) (on /support), the footer colophon, and the taste-report "(still cooking)" if it has shipped. Consider adding `downloadUrl` to the `SoftwareApplication` JSON-LD in [src/lib/schema.ts](../src/lib/schema.ts) (its free `offers` is already there; `operatingSystem` is "Android" until iOS ships).
 4. `npm run gates`.
 
 ### Diary photos (retired)

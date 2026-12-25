@@ -1,6 +1,6 @@
 # theaftertaste.app
 
-The website for **Aftertaste**, a private food diary, a native app for Android and iOS (both in private beta): “Your personal food memory”.
+The website for **Aftertaste**, a private food diary, a native app in private beta for Android, with iOS coming later: “Your personal food memory”.
 
 A static [Astro](https://astro.build) site with plain CSS, deployed by Cloudflare Pages from `main`, plus one Pages Function for the private-beta list (stored in Cloudflare D1). No analytics, cookies or third-party requests: fonts and assets are self-hosted, and the beta form is first-party.
 
@@ -17,13 +17,13 @@ npm run gates      # before every commit
 
 Full docs are in [docs/](docs/README.md): [rules](docs/RULES.md), [architecture](docs/ARCHITECTURE.md), [design](docs/DESIGN.md), [developer guide](docs/DEV-GUIDE.md), [tasks](docs/TASKS.md).
 
-| Page                 | Source                                                                                                 |
-| -------------------- | ------------------------------------------------------------------------------------------------------ |
-| `/`                  | `src/pages/index.astro` (sections in `src/components/landing/`)                                        |
-| `/privacy`, `/terms` | `src/pages/privacy.astro`, `terms.astro` → `src/components/LegalPage.astro` → `src/content/legal/*.md` |
-| `/support`           | `src/pages/support.astro`                                                                              |
-| `POST /api/beta`     | `functions/api/beta.ts` (Pages Function, D1 schema in `migrations/`, config in `wrangler.toml`)        |
-| 404                  | `src/pages/404.astro`                                                                                  |
+| Page                                        | Source                                                                                                                             |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                                         | `src/pages/index.astro` (sections in `src/components/landing/`)                                                                    |
+| `/privacy`, `/terms`, `/content-guidelines` | `src/pages/privacy.astro`, `terms.astro`, `content-guidelines.astro` → `src/components/LegalPage.astro` → `src/content/legal/*.md` |
+| `/support`                                  | `src/pages/support.astro`                                                                                                          |
+| `POST /api/beta`                            | `functions/api/beta.ts` (Pages Function, D1 schema in `migrations/`, config in `wrangler.toml`)                                    |
+| 404                                         | `src/pages/404.astro`                                                                                                              |
 
 ## Local development
 
@@ -102,7 +102,7 @@ APP_REPO_PATH=/path/to/DishDiary npm run sync:legal
 npm run gates
 ```
 
-The script only reads the app repo. Links to the site's earlier domain are rewritten to `https://theaftertaste.app` (counted in the `siteLinksRewritten` frontmatter; fix them in the app repo too); the wording is never changed. It writes `src/content/legal/privacy.md` and `terms.md` with frontmatter recording the source path, commit and date (shown on the page as “Last updated” and “Version”). Do not edit those files by hand.
+The script only reads the app repo. Links to the site's earlier domain are rewritten to `https://theaftertaste.app` (counted in the `siteLinksRewritten` frontmatter; fix them in the app repo too); the wording is never changed. It writes `src/content/legal/privacy.md`, `terms.md` and `content-guidelines.md` with frontmatter recording the source path, commit and date (shown on the page as “Last updated” and “Version”). Do not edit those files by hand.
 
 While the source contains `[TODO: …]` markers, each one is shown on the page as a highlighted “To do” note under a “Draft” banner, and every build logs a `[legal-todo]` warning. The `<!-- draft-notes … -->` comment is never published. Heading anchors such as `{#delete-your-data}` are kept, so `/privacy#delete-your-data` is a stable link (Google Play asks for an account-deletion URL; `/support#delete-account` or `/delete-account` also work).
 

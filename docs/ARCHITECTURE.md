@@ -28,16 +28,19 @@ src/
     ui/                 Button, InkLink, Icon, ThemeToggle, StoreBadge, Rating, DietaryMark
     landing/            home: Hero, HeroSeal, Steps, Teasers, PrivacyLine, JoinBeta; DecisionDemo (on /today)
     feature/            feature pages: FeatureHead, Block, NextUp, ReceiptPrinter
-    support/            Faq (on /support)
+    support/            Faq: the accordion on /support and at the end of each feature page and guide
+    guide/              GuideSection, GuideEnd (the guides: remember-what-you-ordered, food-diary-no-calories, restaurant-journal-india)
     app/                replicas of app UI rows/cards (TodaysPickCard and TasteReportMock are interactive)
     LegalPage.astro, BetaBanner.astro, SiteHeader.astro, SiteFooter.astro
   config/site.ts        name, URL, contact email, Play URL (null = beta, no badge), beta endpoint
+  config/faq.ts         the /support questions (one list feeds the accordion and the FAQPage JSON-LD)
   config/features.ts    the feature pages (menu, teasers, hero tags, Next up) and moved home anchors
   content/legal/        synced legal markdown (never edit by hand)
   content.config.ts     `legal` collection schema
   layouts/BaseLayout.astro
+  lib/schema.ts         JSON-LD builders: Organization, SoftwareApplication, FAQPage
   lib/remark-legal.mjs  remark plugin for the legal pages
-  pages/                index, log, today, receipt, taste-report, privacy, terms, support, coffee, 404
+  pages/                index, log, today, receipt, taste-report, the three guides, privacy, terms, content-guidelines, support, patron, 404
   scripts/              theme.js (inline: theme, beta banner, header menus); modules: landing.ts (stamps,
                         printers, Pick for me, beta form), seal.ts, pick.ts, count-up.ts, moved-anchors.ts
   styles/               tokens.css, fonts.css, base.css, brand.css
@@ -56,20 +59,20 @@ wrangler.toml           Pages config: output dir, compatibility date, the D1 bin
 
 ## Legal sync pipeline
 
-The app repo is the source of truth for `docs/legal/privacy-policy.md` and `docs/legal/terms.md`.
+The app repo is the source of truth for `docs/legal/privacy-policy.md`, `docs/legal/terms.md` and `docs/legal/content-guidelines.md`.
 
-1. `APP_REPO_PATH=/path/to/app npm run sync:legal` ([scripts/sync-legal.mjs](../scripts/sync-legal.mjs)) reads those two files (read-only) and writes `src/content/legal/privacy.md` and `terms.md`.
+1. `APP_REPO_PATH=/path/to/app npm run sync:legal` ([scripts/sync-legal.mjs](../scripts/sync-legal.mjs)) reads those three files (read-only) and writes `src/content/legal/privacy.md`, `terms.md` and `content-guidelines.md`.
 2. **Link rewriting:** links to the site's earlier domain (`theaftertaste.in`, with or without `www`/scheme) are rewritten to `https://theaftertaste.app`. The count is recorded as `siteLinksRewritten` and the script warns so the source can be fixed. Wording is never changed, and the contact email is not rewritten (it is policy text).
-3. **Source commit stamp:** frontmatter records `source`, `sourceCommit` (full SHA of the last commit touching that file), `sourceUpdated`, `syncedAt`, and `sourceDirty: true` if the app copy had uncommitted changes. The schema is in [content.config.ts](../src/content.config.ts). `LegalPage.astro` shows "Last updated" and "Version" from it.
+3. **Source commit stamp:** frontmatter records `source`, `sourceCommit` (full SHA of the last commit touching that file), `sourceUpdated`, `syncedAt`, and `sourceDirty: true` if the app copy had uncommitted changes. The schema is in [content.config.ts](../src/content.config.ts). `LegalPage.astro` shows no "Last updated" or version (it disagreed with the text): the only date on a legal page is the "Effective date" line in the document itself, and the build fails if a synced file has none. "See also" links to the other two documents.
 4. At build, [remark-legal.mjs](../src/lib/remark-legal.mjs) drops the internal `<!-- draft-notes … -->` comment and the H1, turns a trailing `{#id}` on a heading into its anchor (so `/privacy#delete-your-data` is stable), and wraps each `[TODO: …]` in a highlighted "To do" note while logging `[legal-todo]` build warnings. A "Draft" banner shows while TODOs remain.
 5. `smartypants` is off so quotes match the source.
 
 ## SEO, social cards, sitemap, robots, JSON-LD
 
-- Per-page title, description, canonical (omitted on `noindex` pages), `og:*` and `twitter:*` tags come from `BaseLayout` props. Locale is `en-IN`.
+- Per-page title, description, canonical (omitted on `noindex` pages), `og:*` and `twitter:*` tags come from `BaseLayout` props. Locale is `en-IN`. **Titles (2026-12-06):** the home title is "Aftertaste food diary: the taste you want to remember" (`site.descriptor`); the feature pages and guides pass `titleSuffix={site.descriptor}` so they end "· Aftertaste food diary"; support, legal and patron keep "· Aftertaste". `og:site_name` stays "Aftertaste".
 - OG images: four 1200 × 630 PNGs in `public/og/` (`home`, `legal`, `support`, `default`), rendered by `npm run og` with Chrome and committed.
-- Sitemap: `@astrojs/sitemap` writes `sitemap-index.xml` and `sitemap-0.xml`, excluding `/404`. `public/robots.txt` allows all and points at `https://theaftertaste.app/sitemap-index.xml`.
-- JSON-LD: `index.astro` passes an `Organization` and a `MobileApplication` object to the layout, which serialises them into `application/ld+json` blocks.
+- Sitemap: `@astrojs/sitemap` writes `sitemap-index.xml` and `sitemap-0.xml`, excluding `/404`; every new page is included automatically. `public/robots.txt` allows all (but `/api/`) and points at `https://theaftertaste.app/sitemap-index.xml`; `/sitemap.xml` 301s to it. Submit `sitemap-index.xml` in Search Console ([search-console-setup](search-console-setup.md)).
+- JSON-LD ([src/lib/schema.ts](../src/lib/schema.ts)): `index.astro` passes `Organization` (name, url, logo, email) and `SoftwareApplication` (Android, free `Offer` of 0 INR, `LifestyleApplication`, no ratings or reviews) to the layout, which serialises each into an `application/ld+json` block. Every page with an FAQ (`/support`, the feature pages, the guides) passes a `FAQPage` built by `faqPageLd()` from the **same items the visible accordion renders**, so schema and page cannot drift. Google no longer shows FAQ rich results for most sites; the markup is still valid and read by other engines.
 - Icons and manifest: `favicon.svg` (with a dark variant), `favicon.ico`, apple-touch, manifest icons (`npm run icons`), `site.webmanifest`.
 - `npm run check:seo` verifies all of it plus HTTPS-only and the single canonical host.
 

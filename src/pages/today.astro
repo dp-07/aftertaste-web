@@ -6,17 +6,42 @@
  * want-to-try, from-friends).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { faqPageLd } from '../lib/schema';
+import type { FaqItem } from '../lib/schema';
 import FeatureHead from '../components/feature/FeatureHead.astro';
 import Block from '../components/feature/Block.astro';
 import NextUp from '../components/feature/NextUp.astro';
+import Faq from '../components/support/Faq.astro';
 import TodaysPickCard from '../components/app/TodaysPickCard.astro';
 import DecisionDemo from '../components/landing/DecisionDemo.astro';
 import WishlistRow from '../components/app/WishlistRow.astro';
 import FriendRow from '../components/app/FriendRow.astro';
+
+const faq: FaqItem[] = [
+  {
+    q: 'Where does Today’s pick come from?',
+    a: ['One place from your Want to try list, a place you would go back to, or a friend’s favourite.'],
+  },
+  {
+    q: 'Does the pick change during the day?',
+    a: ['It stays the same all day. You can open the place, say not today, or ask for another pick.'],
+  },
+  {
+    q: 'Will it keep picking the same place?',
+    a: ['It tries not to repeat a place for two weeks.'],
+  },
+  {
+    q: 'Who can see my Want to try list?',
+    a: ['Only you. It stays private, even when you share your diary.'],
+  },
+];
 ---
 
 <BaseLayout
   coffeeLink
+  titleSuffix={site.descriptor}
+  jsonLd={[faqPageLd(faq)]}
   title="Today’s pick"
   description="Today’s pick hands you one place a day from your own lists. Can’t decide? Pick for me answers the group chat in one tap."
 >
@@ -86,6 +111,7 @@ import FriendRow from '../components/app/FriendRow.astro';
     </ul>
   </Block>
 
+  <Faq items={faq} id="faq" title="Questions" />
   <NextUp current="/today" />
 </BaseLayout>
 
