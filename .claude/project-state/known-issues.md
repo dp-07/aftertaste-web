@@ -14,3 +14,7 @@
 - **Sample content:** place names in the demos (Hill Road Momos, Banyan Tree Dhaba, Little Ladoo Bakery, Saffron & Salt, Mosaic Café, Hill Road Bakehouse, Clock Tower Tea Stall), the sample receipts, the diary placeholders and the taste-report numbers and friend names (Ronnie, Meera, Kabir) are invented examples; the demo says so.
 - **Full-page screenshots** must set `content-visibility: visible` on `.defer-render` (the audit script does), or Chrome leaves offscreen sections blank in the capture. Real browsing is unaffected.
 - **Policy wording (2026-11-26):** the app's privacy policy §8 says both "a monthly look" and that the report "refreshes once a week", and the weekly refresh is not scheduled yet (app feature-status: cron not run). The site says "monthly" only. Fix the wording in the app repo later, then re-sync.
+- **Privacy policy still says "for iOS and Android" (2026-12-06):** synced verbatim, so the site and the policy disagree on platform order and on iOS status. Reword in the app repo, then `npm run sync:legal`.
+- **No named maker on the site (2026-12-06):** the owner's brief asked for "made by Paras"; RULES and `check:no-name` forbid the first name outside the legal pages, so the "Who makes Aftertaste" block says "made in India" and "we". Naming needs a RULES decision and a gate change.
+- **Guides use replicas, not screenshots:** no real app screenshots exist yet; the replicas are labelled as samples.
+- **Rich Results Test and Schema Markup Validator not run** (need the live URL). Run them on the deploy preview.

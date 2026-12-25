@@ -1,8 +1,8 @@
 ---
 /**
- * A legal document from the `legal` collection: title, last updated (the
- * source file's last commit in the app repo), a table of contents from the
- * H2s, the text in editorial prose, and print styles. Unresolved [TODO: …]
+ * A legal document from the `legal` collection: title, a table of contents
+ * from the H2s (the text itself carries the "Effective date" line, the only
+ * date shown), the text in editorial prose, and print styles. Unresolved [TODO: …]
  * markers are highlighted by src/lib/remark-legal.mjs and flagged here.
  */
 import { getEntry, render } from 'astro:content';
@@ -10,7 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { mailto, site } from '../config/site';
 
 interface Props {
-  id: 'privacy' | 'terms';
+  id: 'privacy' | 'terms' | 'content-guidelines';
   title: string;
   description: string;
 }
@@ -25,14 +25,17 @@ const visibleBody = (entry.body ?? '').replace(/<!--[\s\S]*?-->/g, '');
 const todoCount = (visibleBody.match(/\[TODO:/g) ?? []).length;
 // Every build says so (the remark plugin's per-TODO warnings only run when the markdown changes).
 if (todoCount > 0) console.warn(`[legal-todo] ${id}.md: ${todoCount} unresolved [TODO: …] marker(s) shown on /${id}`);
-const updated = new Date(`${entry.data.sourceUpdated}T00:00:00Z`).toLocaleDateString('en-IN', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-const other =
-  id === 'privacy' ? { href: '/terms', label: 'Terms of use' } : { href: '/privacy', label: 'Privacy policy' };
+// The effective date is the only date shown, and it comes from the text. Fail the build if the
+// source stops carrying it, rather than silently showing nothing.
+if (!/^\*\*Effective date:\*\*/m.test(visibleBody)) {
+  throw new Error(`[legal] ${id}.md has no "**Effective date:**" line`);
+}
+const DOCS = [
+  { id: 'privacy', href: '/privacy', label: 'Privacy policy' },
+  { id: 'terms', href: '/terms', label: 'Terms of use' },
+  { id: 'content-guidelines', href: '/content-guidelines', label: 'Content guidelines' },
+] as const;
+const others = DOCS.filter((d) => d.id !== id);
 ---
 
 <BaseLayout title={title} description={description} og="legal">
@@ -40,10 +43,6 @@ const other =
     <header class="head">
       <p class="t-label kicker">Aftertaste · Legal</p>
       <h1 class="t-display">{title}</h1>
-      <p class="t-mono muted meta">
-        Last updated <time datetime={entry.data.sourceUpdated}>{updated}</time> <span aria-hidden="true">·</span>{' '}
-        <span>Version {entry.data.sourceCommit.slice(0, 7)}</span>
-      </p>
       {todoCount > 0 && (
         <p class="draft" role="note">
           <strong>Draft.</strong> {todoCount} highlighted {todoCount === 1 ? 'note is' : 'notes are'} still being
@@ -68,7 +67,13 @@ const other =
       <div class="prose">
         <Content />
         <p class="also">
-          See also: <a href={other.href}>{other.label}</a>
+          See also:{' '}
+          {others.map((d, i) => (
+            <>
+              {i > 0 && ' · '}
+              <a href={d.href}>{d.label}</a>
+            </>
+          ))}
         </p>
       </div>
     </div>
@@ -90,12 +95,6 @@ const other =
 
   .kicker {
     color: var(--primary-ink);
-  }
-
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-8);
   }
 
   .draft {

@@ -1,3 +1,15 @@
+# Active work: legal refresh and /content-guidelines (`task/legal-guidelines`) — committed locally, awaiting "approved"
+
+Branched from `work-branch` @ `ca4d4d0`. Re-synced privacy and terms, new `/content-guidelines`, one date (effective date) on legal pages, deletion steps and Digested place-name wording corrected, sync skill needs "approved", `settings.local.json` untracked. Report: `app-sync-report-20261224-legal.md`; decisions 2026-12-24 (includes the rollback note).
+
+---
+
+# Active work: SEO pass (`task/web-seo-20261206`) — pushed, awaiting "approved"
+
+Branched from `work-branch`. Phase 1 verification (no real problems; `/sitemap.xml` redirect and `robots.txt` `Disallow: /api/` added), Phase 2 quick wins (platform wording, brand descriptor, JSON-LD, two home h2s), Phase 3 content (founder block, three guides, feature-page FAQs), Phase 4 doc (`docs/search-console-setup.md`). Report: `seo-report-20261206.md`; sync report `app-sync-report-20261206.md`; decisions 2026-12-06. Open for the human: the personal-name question, the privacy policy's "iOS and Android" line (app repo), Search Console steps.
+
+---
+
 # Active work: /patron redesign (`task/web-patron-20261128`) — pushed, awaiting "approved"
 
 Branched from `work-branch`, with the `task/patron-route` commits (footer link on feature pages, `/coffee` → `/patron`) cherry-picked minus its hand-edit of the synced privacy text. Three option cards (UPI, Bondin link, Buy Me a Coffee), THANK YOU stamp. Report: `app-sync-report-20261128-patron.md`; decisions 2026-11-28.

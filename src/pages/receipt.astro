@@ -5,15 +5,36 @@
  * sync/feature-map.json (receipt, every-meal).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { faqPageLd } from '../lib/schema';
+import type { FaqItem } from '../lib/schema';
 import FeatureHead from '../components/feature/FeatureHead.astro';
 import Block from '../components/feature/Block.astro';
 import NextUp from '../components/feature/NextUp.astro';
+import Faq from '../components/support/Faq.astro';
 import ReceiptPrinter from '../components/feature/ReceiptPrinter.astro';
 import Receipt from '../components/brand/Receipt.astro';
+
+const faq: FaqItem[] = [
+  {
+    q: 'What is on the receipt?',
+    a: ['The dishes, your ratings, the total, an overall verdict and a LOGGED stamp, plus your note for the visit.'],
+  },
+  {
+    q: 'Can I share a receipt?',
+    a: ['Yes, as an image.'],
+  },
+  {
+    q: 'Does a small meal get a receipt too?',
+    a: ['Yes. A ₹40 cutting chai gets the same paper and the same stamp as the birthday dinner.'],
+  },
+];
 ---
 
 <BaseLayout
   coffeeLink
+  titleSuffix={site.descriptor}
+  jsonLd={[faqPageLd(faq)]}
   title="The receipt"
   description="Turn any visit into a receipt: the dishes, your ratings, the total and a verdict, stamped LOGGED and ready to share as an image."
 >
@@ -56,6 +77,7 @@ import Receipt from '../components/brand/Receipt.astro';
     </div>
   </Block>
 
+  <Faq items={faq} id="faq" title="Questions" />
   <NextUp current="/receipt" />
 </BaseLayout>
 

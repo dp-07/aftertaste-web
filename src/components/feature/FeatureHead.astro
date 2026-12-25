@@ -8,16 +8,23 @@ interface Props {
   line: string;
   /** The visible sample-data note (RULES: sample content is labelled as sample). */
   note?: string;
+  /** The small label above the h1. Feature pages link it to the home teasers; guides pass `crumbHref={null}`. */
+  crumb?: string;
+  crumbHref?: string | null;
 }
-const { title, line, note = 'Places, dishes and people in these examples are made up.' } = Astro.props;
+const {
+  title,
+  line,
+  note = 'Places, dishes and people in these examples are made up.',
+  crumb = 'Features',
+  crumbHref = '/#features',
+} = Astro.props;
 ---
 
 <section class="head" aria-labelledby="page-title">
   <div class="wrap grid-12 grid">
     <div class="copy">
-      <p class="t-label crumb">
-        <a href="/#features">Features</a>
-      </p>
+      <p class="t-label crumb">{crumbHref ? <a href={crumbHref}>{crumb}</a> : crumb}</p>
       <h1 id="page-title" class="t-display">
         {title}
       </h1>

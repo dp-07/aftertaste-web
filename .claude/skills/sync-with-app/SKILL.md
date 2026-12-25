@@ -14,7 +14,7 @@ description: Bring the Aftertaste website fully in line with the Aftertaste app 
 2. Never touch `main`. Work on `task/sync-app-<YYYYMMDD>` from the latest origin/work-branch.
 3. Obey docs/RULES.md and docs/DESIGN.md: strict CSP, no third parties, JS budget, no AI slop, the copy voice, the name rule (only "Paras D Prasad" on /privacy and /terms), the payments rule, "still cooking" status until launch.
 4. Truthfulness: a feature is described as available ONLY if it's done AND merged in the app (feature-status.md + code on the app's work-branch). Every claim must be checkable against the app's code or docs. Never invent capabilities, numbers or testimonials.
-5. Pre-authorised merge: you MAY merge into work-branch and push without asking when every change is in the AUTO or BUILD class and all verification passes. The human reviews the Cloudflare preview of work-branch and promotes to main.
+5. Approval before any merge or push (docs/RULES.md, Git workflow): commit on the task branch, then STOP. Merge into work-branch and push only after the owner replies "approved", even when every change is AUTO or BUILD and all verification passes. The human reviews the Cloudflare preview of work-branch and promotes to main.
 
 ## Change classes
 - AUTO (mechanical): token values, fonts, brand assets, icons, legal sync, config values, platform/version strings, OG re-renders, CSP hashes.
@@ -35,7 +35,7 @@ Compare every area and record each difference with evidence:
 6. Legal source commit vs the site's stamp.
 7. Support/payment/store config, contact, domain.
 8. App metadata: name, tagline, version, platforms, launch status.
-Write .claude/project-state/app-sync-report-<YYYYMMDD>.md with every item classified AUTO / BUILD / STOP. No drift → update the ledger's "last checked", commit, merge, push, report "in sync".
+Write .claude/project-state/app-sync-report-<YYYYMMDD>.md with every item classified AUTO / BUILD / STOP. No drift → update the ledger's "last checked", commit on the task branch, report "in sync", and wait for "approved" before any merge or push.
 
 ## Step 3 — Plan the website changes
 - For BUILD feature changes, decide per feature, by importance (core flow > daily-use > occasional):
@@ -52,10 +52,10 @@ Write .claude/project-state/app-sync-report-<YYYYMMDD>.md with every item classi
 AUTO items mechanically (sync:legal, OG re-render, csp:hash). BUILD items per the plan. Update sync/feature-map.json for every feature touched. STOP items: not applied — listed in the report with a proposed change (for brand identity changes, a proposal branch task/sync-proposal-<date>, pushed but NOT merged).
 
 ## Step 5 — Verify
-npm run gates (all), test:beta, check:contrast, check:payments; Lighthouse 100 targets (mobile LCP on / < 2.0 s, CLS < 0.05) on every page incl. new ones; axe 0 violations; JS budget; screenshots of every changed page at 320, 375, 768, 1440 px in light and dark, self-reviewed against DESIGN.md (hierarchy, rhythm, no slop, no overflow). Fix what you broke. If a target can't be met, STOP (no merge).
+npm run gates (all), test:beta, check:contrast, check:payments; Lighthouse 100 targets (mobile LCP on / < 2.0 s, CLS < 0.05) on every page incl. new ones; axe 0 violations; JS budget; screenshots of every changed page at 320, 375, 768, 1440 px in light and dark, self-reviewed against DESIGN.md (hierarchy, rhythm, no slop, no overflow). Fix what you broke. If a target can't be met, STOP (no merge, even after "approved").
 
-## Step 6 — Merge and record
-If pre-authorised: merge into work-branch with --no-ff, push both. Never main. Update the ledger (synced app commit per area, SPEC version, checksums, date, report file), sync/feature-map.json, docs/MEMORY.md (new gotchas), TASKS.md (STOP items), PRD.md if pages/sections changed.
+## Step 6 — Record, then wait for "approved"
+Commit on the task branch and STOP. Only after the owner replies "approved": push the task branch, merge into work-branch with --no-ff, run npm run gates, push work-branch. Never main. Update (before committing) the ledger (synced app commit per area, SPEC version, checksums, date, report file), sync/feature-map.json, docs/MEMORY.md (new gotchas), TASKS.md (STOP items), PRD.md if pages/sections changed.
 
 ## Step 7 — Report
 In sync / synced / partially synced (STOP items). Per item: class and what was done; new/removed sections and pages; gate, Lighthouse and axe results; STOP items with proposals and any proposal branch; commits; "Review the Cloudflare preview of work-branch, then promote to main via a PR."
