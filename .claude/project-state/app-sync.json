@@ -4,27 +4,27 @@
   "app": {
     "repo_path_env": "APP_REPO_PATH",
     "checkout_branch": "work-branch",
-    "work_branch_head": "c16bfd667520a90b3b14271c11e65358ffdfccb7",
-    "note": "On 2026-12-24 the app checkout was clean (docs/legal) on work-branch at c16bfd6."
+    "work_branch_head": "dbcbd1109f276336a3ba65277de4deb51affaede",
+    "note": "On 2026-12-26 the app checkout was clean on work-branch at dbcbd11 (the 2026-12-25 production update holds work-branch up to 64a3e4b; the three later commits are docs only). APP_REPO_PATH was unset in the shell; the owner confirmed the sibling DishDiary checkout."
   },
-  "last_synced": "7fc7f92ab99f6e16ecbcb73e20e72abc1884694b",
-  "last_checked": "2026-12-24",
-  "last_synced_date": "2026-12-05",
-  "spec_version": "1.13",
-  "last_report": ".claude/project-state/app-sync-report-20261224-legal.md",
+  "last_synced": "dbcbd1109f276336a3ba65277de4deb51affaede",
+  "last_checked": "2026-12-26",
+  "last_synced_date": "2026-12-26",
+  "spec_version": "1.23",
+  "last_report": ".claude/project-state/app-sync-report-20261226.md",
   "feature_map": "sync/feature-map.json",
   "proposal_branch": null,
   "areas": {
     "tokens": {
-      "synced_commit": "7fc7f92ab99f6e16ecbcb73e20e72abc1884694b",
+      "synced_commit": "dbcbd1109f276336a3ba65277de4deb51affaede",
       "basis": "audited",
-      "app_source": "src/ui-v1/tokens.ts + design/app-ui-v1/SPEC.md (v1.12)",
+      "app_source": "src/ui-v1/tokens.ts + design/app-ui-v1/SPEC.md (v1.23) + design/RULEBOOK.md",
       "website_file": "src/styles/tokens.css",
-      "note": "v1.10 adds patternOpacity only (no colour change); the site mirrors balanced as --pattern-opacity and uses the pattern only inside the Today's pick replica (DESIGN.md \"Paper pattern\"). Synced 2026-11-17. 2026-11-24: v1.11/v1.12 add doodleOpacity, backdropLetterOpacity and taste-report components only; no colour change, nothing mirrored on the site (the doodle originates there). 2026-11-26: v1.11.1/v1.12 sprint adds letter-tint constants only; the stored web checksum was stale and is corrected. 2026-12-05: v1.13 adds vegan, paper/onPaper, noteInk, type roles and dark doodle/letter cuts only; the site has no vegan mark, its own paper is already #fffdf8, and its page doodle is its own (not mirrored). Receipt cream-paper values added to tokens.css as --receipt-*.",
+      "note": "v1.10 adds patternOpacity only (no colour change); the site mirrors balanced as --pattern-opacity and uses the pattern only inside the Today's pick replica (DESIGN.md \"Paper pattern\"). Synced 2026-11-17. 2026-11-24: v1.11/v1.12 add doodleOpacity, backdropLetterOpacity and taste-report components only; no colour change, nothing mirrored on the site (the doodle originates there). 2026-11-26: v1.11.1/v1.12 sprint adds letter-tint constants only; the stored web checksum was stale and is corrected. 2026-12-05: v1.13 adds vegan, paper/onPaper, noteInk, type roles and dark doodle/letter cuts only; the site has no vegan mark, its own paper is already #fffdf8, and its page doodle is its own (not mirrored). Receipt cream-paper values added to tokens.css as --receipt-*. 2026-12-26: v1.15 rating, v1.17 accent greens, dietVeg / dietNonVeg and paper elevation mirrored (--rating, --accent-green*, --diet-*, --elevation-paper); herb / herbSoft / herbInk / brown retired as in the app; --polaroid-paper mirrors the app's paper (#ECE4D6 in dark) for the Polaroid only; v1.20 brandPalette was already the site's glyph colours. v1.14, v1.16, v1.18, v1.19, v1.23 need nothing on the site.",
       "checksums_sha256": {
-        "app/src/ui-v1/tokens.ts": "5428be042427c63b157133e75b27725ec93ca6fd3e488c6b6ce88a0c412bf815",
+        "app/src/ui-v1/tokens.ts": "e9d28740b73fc996f996953952f39a92843671ef9c70d15b485562a5dde4c104",
         "app/design/aftertaste-v1/tokens/brand.json": "40310c813c5c65621b2a9d830dcc10af10045aa5ff938233bf64b50a3add2e94",
-        "web/src/styles/tokens.css": "f2bf5db361706b6be77ac788011faac5f94991cc6e4f324c3f27ffe93467f883"
+        "web/src/styles/tokens.css": "e0611c7fd3c47cf2f6d4bc69895237574a5310578b94fc15e83286f9dc93e3bd"
       }
     },
     "typography_fonts": {
@@ -32,7 +32,7 @@
       "basis": "audited",
       "app_source": "@expo-google-fonts packages: dm-mono 0.4.2, dm-sans 0.4.2, prata 0.4.1",
       "website_files": "src/assets/fonts/*.woff2 (Latin + ₹ subsets), public/fonts/OFL-*.txt",
-      "note": "Licences are byte-identical to the app packages' LICENSE_FONT. The woff2 files are subsets, so they have no app-side checksum to compare.",
+      "note": "Licences are byte-identical to the app packages' LICENSE_FONT. The woff2 files are subsets, so they have no app-side checksum to compare. 2026-12-26: package versions and LICENSE_FONT checksums unchanged.",
       "checksums_sha256": {
         "web/src/assets/fonts/dm-mono-400.woff2": "96dc29315054b5b85b744bee0e080269d115ed42197c78091e2e9d6b8bbbaa77",
         "web/src/assets/fonts/dm-mono-500.woff2": "d8f5d0d64690537b5482f56cf2b87c59fea6899ddbe5f51db09a77bc1ae1e573",
@@ -44,21 +44,22 @@
         "web/public/fonts/OFL-dm-sans.txt": "9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1",
         "web/public/fonts/OFL-prata.txt": "1e055d25bde41906cc2e1a08bc156e7776d5084e1640d75dbd0065a937b488e3"
       },
-      "last_checked": "2026-11-17"
+      "last_checked": "2026-12-26"
     },
     "icons": {
       "synced_commit": "550feb323459bbd1070c28d9a464caba40b8f2e7",
       "basis": "baseline",
       "app_source": "src/constants/icons.ts (Feather via @expo/vector-icons)",
       "website_file": "feather-icons 4.29.2 (devDependency), src/components/ui/Icon",
-      "note": "Both sides use the Feather family. App icon map unchanged at 57cb5cb; the site added uses of calendar (Gallery) and book-open/bookmark (Today's pick)."
+      "note": "Both sides use the Feather family. App icon map unchanged at 57cb5cb; the site added uses of calendar (Gallery) and book-open/bookmark (Today's pick). 2026-12-26: icon map unchanged since 550feb3; the site added map-pin, clock, navigation, share, chevron-left, arrow-up uses.",
+      "last_checked": "2026-12-26"
     },
     "brand_assets": {
       "synced_commit": "1c836beb917557a9e52156bde9f1ecdf2d8e1c80",
       "basis": "audited",
       "app_source": "design/aftertaste-v1/ (Design v1.1)",
       "website_file": "brand/app-icon-1024.png, public/favicon.svg, public/mask-icon.svg",
-      "note": "The app icon is byte-identical to the app's icon-v1.1/icon.png. The favicon differs from the app's icons/source/favicon.svg by design (dark-scheme fill added; see brand/README.md). The mask icon is derived (one colour).",
+      "note": "The app icon is byte-identical to the app's icon-v1.1/icon.png. The favicon differs from the app's icons/source/favicon.svg by design (dark-scheme fill added; see brand/README.md). The mask icon is derived (one colour). 2026-12-26: app icon and favicon source checksums unchanged.",
       "checksums_sha256": {
         "app/design/aftertaste-v1/icon-v1.1/icon.png": "a802ac05c856df00dfebb84a23d0480c569d7aee1b84ff5784045adbbcb72969",
         "web/brand/app-icon-1024.png": "a802ac05c856df00dfebb84a23d0480c569d7aee1b84ff5784045adbbcb72969",
@@ -66,21 +67,21 @@
         "web/public/favicon.svg": "f340b8b5539fc4e96dd5f4af605730483d7b42ce8aae2afb9a9c64d61210b059",
         "web/public/mask-icon.svg": "a7f28515c1fb93241d27dbdf60ad8bd80b0d51fe34b75cdd2bc0340b8159c1e4"
       },
-      "last_checked": "2026-11-17"
+      "last_checked": "2026-12-26"
     },
     "features": {
-      "synced_commit": "d6360ba9741d25378e80f3ff3bb3fa5463547bd9",
+      "synced_commit": "dbcbd1109f276336a3ba65277de4deb51affaede",
       "basis": "audited",
       "app_source": ".claude/project-state/feature-status.md, current-state.md",
       "website_file": "src/pages/index.astro, src/components/landing/*, src/pages/support.astro; map: sync/feature-map.json",
-      "note": "2026-11-26: Today's pick (v1.12 sheet), Home add-place entry (mushroom menu), receipt layout and tagline synced (report: app-sync-report-20261126.md). The AI taste report is NOT synced (STOP)."
+      "note": "2026-11-26: Today's pick (v1.12 sheet), Home add-place entry (mushroom menu), receipt layout and tagline synced (report: app-sync-report-20261126.md). The AI taste report is NOT synced (STOP). 2026-12-26: Digested (new page /digested), the Try out Today rename and v1.22 sheet, the Pick for me Polaroid result, up to three dish photos, Gallery v1.17/v1.20 synced. STOP: notifications (not live on prod), currency conversion (rate service not in the privacy policy), the Digested line in /taste-report 'What we keep'."
     },
     "legal": {
       "synced_commit": "16fc6064a332ab2af11e882af59200a91a604bd0",
       "basis": "audited",
       "app_source": "docs/legal/privacy-policy.md @ 16fc606, docs/legal/terms.md @ 5b30305, docs/legal/content-guidelines.md @ 16fc606",
       "website_file": "src/content/legal/privacy.md, terms.md, content-guidelines.md",
-      "note": "Matches the sourceCommit stamps. At 57cb5cb the app policy is unchanged but behind the app (menu photos shared, booking private, fuller export): STOP proposals in app-sync-report-20261117.md §3. 2026-11-26: app policy still at c4d9e81, so the STOP stands. 2026-12-05: verbatim re-sync to 73c6f7a (section 8: last 30 days, weekly refresh, three manual refreshes a month). 2026-12-24: verbatim re-sync of privacy (effective 24 Dec 2026: 18+, Digested for everyone, AI lines only with the taste report), terms (18+, typed-phrase deletion) and the new content-guidelines (effective 23 Dec 2026), all from c16bfd6. LegalPage no longer shows 'Last updated' or the version: only the text's Effective date. Task branch task/legal-guidelines.",
+      "note": "Matches the sourceCommit stamps. At 57cb5cb the app policy is unchanged but behind the app (menu photos shared, booking private, fuller export): STOP proposals in app-sync-report-20261117.md §3. 2026-11-26: app policy still at c4d9e81, so the STOP stands. 2026-12-05: verbatim re-sync to 73c6f7a (section 8: last 30 days, weekly refresh, three manual refreshes a month). 2026-12-24: verbatim re-sync of privacy (effective 24 Dec 2026: 18+, Digested for everyone, AI lines only with the taste report), terms (18+, typed-phrase deletion) and the new content-guidelines (effective 23 Dec 2026), all from c16bfd6. LegalPage no longer shows 'Last updated' or the version: only the text's Effective date. Task branch task/legal-guidelines. 2026-12-26: checked, app legal files unchanged since 16fc606 / 5b30305 (stamps match).",
       "checksums_sha256": {
         "web/src/content/legal/privacy.md": "739681ee741e50f47af6bec9e2c5996c36674f98e4a3ed37bc062da4a2e878c3",
         "web/src/content/legal/terms.md": "f92af94738dbefc4cdb8a4fa864dfc7bd1d21e51153cff4e11274333a2b601af",
@@ -92,7 +93,7 @@
       "basis": "audited",
       "app_source": "src/config/supportDirect.ts (BMC_URL, UPI_ID); store URLs still null",
       "website_file": "src/config/site.ts",
-      "note": "Buy Me a Coffee URL and UPI ID compared value for value on 2026-11-14 and match. Store URLs are null on both sides' website config until launch. The app's support config also holds a payee-name fallback, which the site deliberately does not store.",
+      "note": "Buy Me a Coffee URL and UPI ID compared value for value on 2026-11-14 and match. Store URLs are null on both sides' website config until launch. The app's support config also holds a payee-name fallback, which the site deliberately does not store. 2026-12-26: supportDirect.ts unchanged since 6bc2c2b.",
       "values": {
         "buyMeACoffeeUrl": "https://buymeacoffee.com/parasdp",
         "upiId": "dp.paras1707@oksbi",
@@ -101,21 +102,21 @@
         "contactEmail": "hello@theaftertaste.app",
         "domain": "https://theaftertaste.app"
       },
-      "last_checked": "2026-11-17"
+      "last_checked": "2026-12-26"
     },
     "app_metadata": {
       "synced_commit": "d6360ba9741d25378e80f3ff3bb3fa5463547bd9",
       "basis": "audited",
       "app_source": "app name, tagline, platforms",
       "website_file": "src/config/site.ts",
-      "note": "Tagline changed in the app on 2026-11-24 and synced 2026-11-26. Name, platforms and status unchanged.",
+      "note": "Tagline changed in the app on 2026-11-24 and synced 2026-11-26. Name, platforms and status unchanged. 2026-12-26: unchanged (Android first, private beta; app.config.js last changed 6bc5e2a, no name or platform change).",
       "values": {
         "name": "Aftertaste",
         "tagline": "Taste you don't want to forget.",
         "platforms": ["Android", "iOS"],
         "status": "private beta"
       },
-      "last_checked": "2026-11-26"
+      "last_checked": "2026-12-26"
     }
   },
   "history": [
@@ -181,6 +182,13 @@
       "task_branch": "task/legal-guidelines",
       "app_commit": "c16bfd667520a90b3b14271c11e65358ffdfccb7",
       "report": ".claude/project-state/app-sync-report-20261224-legal.md"
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "sync: App UI v1.15-v1.22 colour roles and DietMark, Try out Today rename and v1.22 replica, Pick for me Polaroid, new /digested page, up to three dish photos, Gallery rings; notifications, currency conversion and a Digested data-use line left as STOP",
+      "task_branch": "task/sync-app-20261226",
+      "app_commit": "dbcbd1109f276336a3ba65277de4deb51affaede",
+      "report": ".claude/project-state/app-sync-report-20261226.md"
     }
   ]
 }

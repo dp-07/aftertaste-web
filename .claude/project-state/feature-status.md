@@ -19,3 +19,5 @@
 | assetlinks.json                                                                                                                  | pending (needs signing fingerprint)                           |
 | SEO pass 2026-12-06: descriptor titles, JSON-LD, Android-first wording, three guides, feature-page FAQs, founder block           | done (task/web-seo-20261206, awaiting approval)               |
 | Search Console and Bing setup                                                                                                    | pending (human, `docs/search-console-setup.md`)               |
+| App sync 2026-12-26: v1.15-v1.22 colour roles, DietMark, Try out Today rename and replica, Pick for me Polaroid, `/digested`     | done (task/sync-app-20261226, awaiting approval)              |
+| Notifications and currency conversion on the site                                                                                | blocked (STOP, app-sync-report-20261226.md)                   |

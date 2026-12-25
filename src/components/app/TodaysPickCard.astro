@@ -306,42 +306,42 @@ const { picks, label } = Astro.props;
      from 16 px above with a small turn (400 ms), and its words fade in after 150 ms (200 ms). */
   @media (prefers-reduced-motion: no-preference) {
     .pick.is-leaving .print-wrap {
-      animation: print-out 150ms var(--ease-standard) forwards;
+      animation: polaroid-out 150ms var(--ease-standard) forwards;
     }
     .pick.is-leaving .body {
-      animation: words-out 150ms linear forwards;
+      animation: pick-words-out 150ms linear forwards;
     }
     .pick.is-entering .print-wrap {
-      animation: print-in 400ms var(--ease-out) both;
+      animation: polaroid-drop 400ms var(--ease-out) both;
     }
     .pick.is-entering .body {
-      animation: words-in 200ms var(--ease-out) 150ms both;
+      animation: pick-words-in 200ms var(--ease-out) 150ms both;
     }
   }
   /* Reduced motion: a 120 ms crossfade, nothing moves. */
   @media (prefers-reduced-motion: reduce) {
     .pick.is-entering {
-      animation: words-in 120ms linear both;
+      animation: pick-words-in 120ms linear both;
     }
   }
-  @keyframes print-out {
+  @keyframes polaroid-out {
     to {
       opacity: 0;
       transform: translateX(72px) rotate(8deg);
     }
   }
-  @keyframes words-out {
+  @keyframes pick-words-out {
     to {
       opacity: 0;
     }
   }
-  @keyframes print-in {
+  @keyframes polaroid-drop {
     from {
       opacity: 0;
       transform: translateY(-16px) rotate(-3deg);
     }
   }
-  @keyframes words-in {
+  @keyframes pick-words-in {
     from {
       opacity: 0;
     }

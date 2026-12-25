@@ -89,13 +89,15 @@
     },
     {
       "id": "rate-dish",
-      "app_feature": "Dishes: photo, taste rating and value rating out of 5, price in the user's currency, note",
+      "app_feature": "Dishes: a required main photo plus up to two more (picked at once since 2026-12-24), taste rating and value rating out of 5, price in the user's currency, note; diet mark veg / non-veg / vegan",
       "status": "merged",
       "app_sources": [
         "src/screens/AddDishScreen.tsx (taste_rating, value_rating)",
         "src/constants/currencies.ts",
         "src/constants/dietaryTypes.ts",
-        "src/constants/tags.ts"
+        "src/constants/tags.ts",
+        "src/utils/dishPhotos.ts (MAX_DISH_PHOTOS = 3)",
+        "src/screens/addDish/AddDishScreen.tsx (no save without the main photo)"
       ],
       "website": [
         {
@@ -112,12 +114,12 @@
         }
       ],
       "claims": [
-        "photo",
+        "up to three photos, the first is the main one",
         "taste rating and value rating out of 5",
         "price in your own currency",
         "note to your future self"
       ],
-      "notes": "Multi-currency pricing is merged into the app's work-branch (feature merged with the brand v1 branch) although the app's feature-status.md still describes it as 'dev DB only'. Reconcile on the next run."
+      "notes": "Multi-currency pricing is merged into the app's work-branch (feature merged with the brand v1 branch) although the app's feature-status.md still describes it as 'dev DB only'. Reconcile on the next run. 2026-12-26: copy no longer calls the photo optional. Prices shown converted to the region currency (≈, 40feefb) are NOT on the site: STOP until the privacy policy lists the rate service (app-sync-report-20261226.md)."
     },
     {
       "id": "visit-verdict-stamp",
@@ -178,12 +180,14 @@
     },
     {
       "id": "what-should-we-eat",
-      "app_feature": "'What should we eat?' decision card on Home: picks from Want to try, recommended places and friends' high ratings, favouring nearby",
+      "app_feature": "'What should we eat?' card on Home: Pick for me picks from Want to try, own yes/maybe places and friends' 4+ places, favouring nearby; the result (v1.21-v1.22) is dish first: a Polaroid beside a green memory line ('Your favourite', 'One of your favourites', 'Loved by <name>'), the dish, 'at <Place>', category and distance; a Want to try place shows the place with the caption 'On your list'",
       "status": "merged",
       "app_sources": [
         "src/ui-v1/components/DecisionCard.tsx",
         "src/screens/HomeScreen.tsx",
-        "src/screens/home/wishlistView.ts"
+        "src/screens/home/wishlistView.ts",
+        "src/utils/decisionCardView.ts",
+        "src/ui-v1/components/Polaroid.tsx"
       ],
       "website": [
         {
@@ -204,39 +208,56 @@
     },
     {
       "id": "todays-pick",
-      "app_feature": "Today's pick (v1.12): a sheet over Home opened from the mushroom menu's 'Today's pick' tag; always on (no Profile switch, no app-open pop-up); one place from the What-should-we-eat pool with photos, the same pick all day; reason chip; Open place / Not today / Another pick; swipeable photo carousel; no repeat within 14 days where possible",
+      "app_feature": "Try out Today (renamed from Today's pick 2026-12-24, App UI v1.21-v1.22 'Stamped polaroid'): a sheet over Home from the mushroom menu's 'Try out Today' tag; always on; one place a day from Want to try, own yes/maybe places and friends' 4+ places (with at least one photo), weighted towards Want to try; same pick all day; 14-day repeat window. Shows the pick as a Polaroid dated today, place, area and city, category and must-try chips, 'Try: <dish> ★ n', distance and hours; actions Take me there, See rating (own picks with a review), Another pick",
       "status": "merged",
       "app_sources": [
-        "src/utils/todaysPick.ts",
-        "src/services/todaysPickStore.ts",
         "src/screens/home/TodaysPickSheet.tsx",
-        "src/screens/home/MushroomMenu.tsx",
         "src/components/brand/TodaysPickCard.tsx",
-        "design/app-ui-v1/SPEC.md (v1.12 item 2, 3)"
+        "src/utils/todaysPick.ts (REPEAT_WINDOW_DAYS, resolveDailyPick, chooseAnotherPick)",
+        "src/utils/pickSheetView.ts",
+        "src/navigation/MushroomHost.tsx (tag label)",
+        "src/ui-v1/components/Polaroid.tsx",
+        "design/app-ui-v1/SPEC.md (v1.21, v1.22)"
       ],
       "website": [
         {
-          "where": "/today head",
+          "where": "/today head: title, description, FAQ",
           "file": "src/pages/today.astro"
         },
         {
-          "where": "Interactive replica (swipe, Another pick)",
+          "where": "Interactive replica (v1.22 sheet, Another pick swap)",
           "file": "src/components/app/TodaysPickCard.astro"
         },
         {
-          "where": "Hero seal tag and teaser 'Today’s pick'",
+          "where": "Shared Polaroid",
+          "file": "src/components/app/Polaroid.astro"
+        },
+        {
+          "where": "Feature list label 'Try out Today' (menu, teaser, footer, next-up) and hero seal tag",
           "file": "src/config/features.ts"
+        },
+        {
+          "where": "Teaser mini pill TRY OUT TODAY",
+          "file": "src/components/landing/Teasers.astro"
+        },
+        {
+          "where": "Stamp variant todaysPick = TRY OUT TODAY",
+          "file": "src/components/brand/Stamp.astro"
+        },
+        {
+          "where": "Guides: Try out Today mentions",
+          "file": "src/pages/remember-what-you-ordered.astro, src/pages/restaurant-journal-india.astro"
         }
       ],
       "claims": [
-        "open Today’s pick in the app (neutral wording until production-direct ships the mushroom menu)",
+        "open Try out Today in the app",
         "from your Want to try list, a place you'd go back to, or a friend's favourite",
-        "shows the photos and why it chose it",
-        "open the place, say not today, or ask for another pick",
         "stays the same all day",
+        "head there with Take me there, or ask for another pick",
         "tries not to repeat a place for two weeks"
       ],
-      "evidence": "Merged into app work-branch via d6360ba (task/sprint-pick-polish-search, approved 2026-11-26): 0f4ba35, c76b204, 8bd6f0f, beee7d2. Not run on a device (feature-status). Site replica rebuilt to the v1.12 sheet on 2026-11-26."
+      "evidence": "Merged into app work-branch via d6360ba (task/sprint-pick-polish-search, approved 2026-11-26): 0f4ba35, c76b204, 8bd6f0f, beee7d2. Not run on a device (feature-status). Site replica rebuilt to the v1.12 sheet on 2026-11-26.",
+      "notes": "2026-12-26: renamed everywhere; 'say not today' removed (the app has no Not today); the 'why it chose it' reason chip is gone from the app's sheet, so the replica shows the must-try chip and the Try chip instead. /try-out-today redirects to /today."
     },
     {
       "id": "near-you",
@@ -322,7 +343,8 @@
         "tap to zoom in",
         "press and hold to favourite or open the place"
       ],
-      "evidence": "Merged into app work-branch: f143445, 9cd1c8a, 52e871c (57cb5cb). Pinch not yet run on a device (feature-status)."
+      "evidence": "Merged into app work-branch: f143445, 9cd1c8a, 52e871c (57cb5cb). Pinch not yet run on a device (feature-status).",
+      "notes": "2026-12-26: replica follows v1.17 (green On this day label) and v1.20 (brand rings, plain 1.5 px on the site)."
     },
     {
       "id": "receipt",
@@ -394,7 +416,7 @@
     },
     {
       "id": "search-craving",
-      "app_feature": "Search: 'Search a place or a craving' placeholder; matches places and dishes in your diary and discoverable diaries",
+      "app_feature": "Search: placeholder 'Search places, dishes, people' (v1.18; was 'Search a place or a craving'); matches places and dishes in your diary and discoverable diaries",
       "status": "merged",
       "app_sources": [
         "src/screens/HomeScreen.tsx (SearchPill placeholder)",
@@ -403,7 +425,7 @@
       "website": [],
       "claims": ["type a dish and find it in your diary and in the diaries others share"],
       "evidence": "Merged: aa3f4d8 (57cb5cb).",
-      "notes": "2026-11-27: not shown on the site (the \"More in Aftertaste\" index was cut in the web revamp). May return as a /log block."
+      "notes": "2026-11-27: not shown on the site (the \"More in Aftertaste\" index was cut in the web revamp). May return as a /log block. 2026-12-26: the site does not quote the placeholder; nothing to change."
     },
     {
       "id": "from-the-diary",
@@ -412,6 +434,56 @@
       "app_sources": [],
       "website": [],
       "notes": "Never replace with app data or real users' entries. 2026-11-27: cut in the web revamp with src/config/diary.ts."
+    },
+    {
+      "id": "digested",
+      "app_feature": "Digested: the story of your last month for everyone once a visit is logged (published 2026-12-25): eating-style stamp, a headline number, a call-out, best bite, a dare, the full plate receipt (three most-had dishes, best bite) and, with the taste report on, sometimes a new find; built-in lines without the report, AI lines with it; updates on app open; cards share as images, the receipt can hide places; opened from Profile ('See <Month>, digested', NEW while unopened) and the mushroom menu",
+      "status": "merged",
+      "app_sources": [
+        "src/screens/digest/* (DigestStory, DigestCards, cards/DigestReceipt, DigestedProfileRow)",
+        "src/services/digestRefresh.ts",
+        "supabase/functions/_shared/digest/linesConfig.ts (built-in lines)",
+        "supabase/functions/_shared/digest/archetype.ts (titles)",
+        "docs/legal/privacy-policy.md §2 and §8",
+        ".claude/project-state/current-state.md (task/account-and-digested, published 2026-12-25)"
+      ],
+      "website": [
+        {
+          "where": "/digested page, FAQ and FAQPage JSON-LD",
+          "file": "src/pages/digested.astro"
+        },
+        {
+          "where": "Story replica",
+          "file": "src/components/app/DigestStory.astro"
+        },
+        {
+          "where": "Full plate receipt with Hide places",
+          "file": "src/components/app/DigestReceipt.astro"
+        },
+        {
+          "where": "Profile entry row",
+          "file": "src/components/app/DigestedRow.astro"
+        },
+        {
+          "where": "Feature list entry and teaser art",
+          "file": "src/config/features.ts, src/components/landing/Teasers.astro"
+        },
+        {
+          "where": "Digested lines with the report",
+          "file": "src/pages/taste-report.astro"
+        }
+      ],
+      "claims": [
+        "everyone gets it once you have logged a visit; nothing to turn on",
+        "your eating style, a number to compare, your best bite and a dare for the week",
+        "ends on a receipt: the dishes you had most and your best bite",
+        "any card can go out as an image; the receipt can leave your places out",
+        "updates itself when you open the app",
+        "Profile marks a new month NEW",
+        "no AI unless the taste report is on; then the AI writes its short lines and a new-place card can appear; off again, our own lines (same wording as /taste-report)"
+      ],
+      "evidence": "App work-branch dbcbd11; merged 2026-12-24, published 2026-12-25 (production-direct), DIGEST_* flags true on prod.",
+      "notes": "Sample lines in the replica are the app's built-in lines (linesConfig.ts). The page restates no data use beyond /taste-report; it does not mention the Google lookup for the new find."
     },
     {
       "id": "taste-report",
@@ -444,7 +516,7 @@
         "Anthropic via the Claude API as service provider; not used for training by default; limited retention under its API policy",
         "latest report kept until replaced, feature turned off or account deleted; turning off deletes the report and dish labels straight away"
       ],
-      "notes": "Synced 2026-11-26 with the human's approval. Every claim is quoted from the policy; do not add claims. The menu's 'Your taste report' tag is NOT mentioned (no released build carrying it is recorded). The policy says 'monthly look' and also 'refreshes once a week'; the site says monthly only. The weekly cron is not scheduled yet (app feature-status). 2026-12-05: 'monthly' replaced by 'over the last 30 days' on the site (policy s8 @ 73c6f7a). The weekly refresh and three-refresh limit are in the policy but still not stated on the page. 2026-12-24 (policy s8 @ 16fc606): Digested's AI-written lines, which come with the taste report, DO send some place names, your city, a kind of food you eat and a monthly spending total, so the page's 'Never sent' is scoped to the report and a 'Digested lines' block and FAQ exception match section 8. No other Digested copy yet (out of scope)."
+      "notes": "Synced 2026-11-26 with the human's approval. Every claim is quoted from the policy; do not add claims. The menu's 'Your taste report' tag is NOT mentioned (no released build carrying it is recorded). The policy says 'monthly look' and also 'refreshes once a week'; the site says monthly only. The weekly cron is not scheduled yet (app feature-status). 2026-12-05: 'monthly' replaced by 'over the last 30 days' on the site (policy s8 @ 73c6f7a). The weekly refresh and three-refresh limit are in the policy but still not stated on the page. 2026-12-24 (policy s8 @ 16fc606): Digested's AI-written lines, which come with the taste report, DO send some place names, your city, a kind of food you eat and a monthly spending total, so the page's 'Never sent' is scoped to the report and a 'Digested lines' block and FAQ exception match section 8. No other Digested copy yet (out of scope). 2026-12-26: Digested is its own feature now (id digested, /digested). /taste-report's 'What we keep' does not yet say that turning the report off also deletes Digested's AI lines: STOP item 3 in app-sync-report-20261226.md."
     },
     {
       "id": "privacy-promises",
@@ -712,5 +784,6 @@
     "date": "2026-12-06",
     "branch": "task/web-seo-20261206",
     "note": "Website-only change (no app sync): platform wording, descriptor titles, JSON-LD, three guides, FAQ blocks, founder block. See seo-report-20261206.md."
-  }
+  },
+  "updated": "2026-12-26"
 }

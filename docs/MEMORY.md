@@ -177,6 +177,9 @@ Durable lessons so future sessions do not repeat mistakes. Each entry: what happ
 - **Placeholder screenshot is light-only:** the phone shows the light theme in dark mode too.
 - **Playwright and `javaScriptEnabled: false`:** `page.evaluate` (and axe injection) hangs in such a context. Test no-JS flows with clicks and visibility checks only, as `test:beta` does.
 - **ESM ignores `NODE_PATH`:** an ad hoc script outside the repo cannot `import 'playwright-core'`; use `createRequire('<repo>/package.json')`.
+- **`SealMark` already has the class `seal`:** passing `class="seal"` again fails html-validate (`no-dup-class`). Give it a distinct class (`story-seal`, `row-seal`).
+- **CSSOM is fine under the CSP:** the strict CSP blocks `style=""` attributes, not `element.style` set from a script; still, the replicas flip state with data attributes (`data-lean`, `data-rated`) so the styling stays in CSS.
+- **The app's `feature-status.md` lags:** its headings can still say "NOT merged" after `current-state.md` records the merge and release (2026-12-26 sync). Take merge status from `current-state.md` and the code on the app's `work-branch`.
 - **`main` is already promoted:** at 2026-11-13 `origin/main` and `work-branch` pointed at the same commit (`7b20e7c`), so the project-state note "main does not exist yet" is stale.
 
 ## `@keyframes` names are global

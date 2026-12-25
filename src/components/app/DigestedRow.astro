@@ -17,7 +17,7 @@ const { month, style, dishes } = Astro.props;
 ---
 
 <div class="row" role="img" aria-label={`Profile row: See ${month}, digested. ${style}, ${dishes} dishes. New.`}>
-  <SealMark class="seal" />
+  <SealMark class="row-seal" />
   <span class="text" aria-hidden="true">
     <span class="title">See {month}, digested</span>
     <span class="sub muted">
@@ -43,7 +43,7 @@ const { month, style, dishes } = Astro.props;
     background: var(--surface);
     box-shadow: var(--elevation);
   }
-  .row :global(.seal) {
+  .row :global(.row-seal) {
     inline-size: 40px;
     block-size: 40px;
     flex: none;

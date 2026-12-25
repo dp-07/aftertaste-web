@@ -116,7 +116,7 @@ try {
   if (!menuOpen || !menuClosed) problems.push(`Features menu via keyboard: open=${menuOpen} closed=${menuClosed}`);
   else console.log('Features menu via keyboard: opens and closes');
 
-  // /today: Pick for me, Another pick, and the photo track.
+  // /today: Pick for me and Another pick (the v1.22 sheet has one print, no photo track).
   await page.goto(base + '/today', { waitUntil: 'networkidle' });
   await page.focus('[data-pick-btn]');
   await page.keyboard.press('Enter');
@@ -128,15 +128,23 @@ try {
   if (status2 === status) problems.push('demo: second pick repeated the first');
   await page.focus('[data-another]');
   await page.keyboard.press('Enter');
+  await page.waitForTimeout(300);
   const another = await page.textContent('[data-pick-status]');
   if (!another?.startsWith('Another pick: ')) problems.push(`Another pick via keyboard: "${another}"`);
   else console.log(`Another pick via keyboard: "${another}"`);
-  await page.focus('[data-pick-panel]:not([hidden]) [data-track]');
-  await page.keyboard.press('ArrowRight');
-  await page.waitForTimeout(400);
-  const scrolled = await page.$eval('[data-pick-panel]:not([hidden]) [data-track]', (s) => s.scrollLeft);
-  if (!(scrolled > 0)) problems.push('pick photos: arrow keys do not scroll them');
-  else console.log(`pick photos via keyboard: scrolled ${scrolled}px`);
+
+  // /digested: the story steps with the keyboard and the receipt's switch toggles.
+  await page.goto(base + '/digested', { waitUntil: 'networkidle' });
+  await page.focus('[data-digest-next]');
+  await page.keyboard.press('Enter');
+  const card = await page.textContent('[data-digest-status]');
+  if (!card?.startsWith('Card 2 of ')) problems.push(`Digested story via keyboard: "${card}"`);
+  else console.log(`Digested story via keyboard: "${card}"`);
+  await page.focus('[data-plate-hide]');
+  await page.keyboard.press('Space');
+  const hidden = await page.$eval('[data-plate]', (p) => p.classList.contains('hide-places'));
+  if (!hidden) problems.push('Digested Hide places switch: Space did not hide the places');
+  else console.log('Digested Hide places via keyboard: places hidden');
 
   // Home: the beta banner dismisses.
   await page.goto(base + '/', { waitUntil: 'networkidle' });

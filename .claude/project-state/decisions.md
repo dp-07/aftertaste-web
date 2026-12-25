@@ -189,3 +189,13 @@ Owner feedback: one very long page, crammed, too many words, not intuitive. Bran
 - **Process.** `sync-with-app` no longer pre-authorises merging into `work-branch`: it commits on the task branch and waits for "approved", as `docs/RULES.md` says (resolves the process note in `app-sync-report-20261117.md` §4).
 - **`.claude/settings.local.json`** is untracked and git-ignored (it holds the local `APP_REPO_PATH`); the local file is kept.
 - **Rollback.** Cloudflare Pages dashboard → the project → Deployments → pick the last good production deployment → Rollback to this deployment (instant, no rebuild). Or revert the merge commit on `main` (`git revert -m 1 <merge sha>`, by the owner) and let Pages redeploy. If only the app's links matter, `/content-guidelines` can stay up; the older privacy and terms are in git history.
+
+## 2026-12-26 — App sync to `dbcbd11` (`task/sync-app-20261226`)
+
+- **App repo path.** `APP_REPO_PATH` was unset; the owner confirmed the sibling `DishDiary` checkout. Read-only throughout.
+- **Colour roles follow App UI v1.15 / v1.17.** Stars and Taste dots use `--rating`; Value dots, TRIED, DeltaStat up and green chips use the accent greens; `DietMark` (glyph + word, vegan leaf) replaces `DietaryMark`. `--herb*` and `--brown` are removed, as in the app. Decorative tints moved to the brand palette (`--g-leaf`, `--g-dough`). The site's word in `DietMark` is 12 px (app 10 px). The site's tinted friend initials are its own (the app now shows a user icon) and stay, on the new roles.
+- **`--polaroid-paper`** mirrors the app's `paper` (#FFFDF8 / #ECE4D6) for the Polaroid only; the receipt and stamps keep `--paper` / `--receipt-*`.
+- **Try out Today.** Renamed everywhere; `/today` stays, `/try-out-today` redirects. The v1.22 sheet's one signature motion this sync is the print swap (slide out, drop in; crossfade under reduced motion). The FAQ's "say not today" is gone (the app has no Not today).
+- **Digested gets its own page** (`/digested`, fifth feature): it is for everyone and not part of the optional AI report, so it does not belong on `/taste-report`. The page describes what Digested shows; its one AI answer repeats `/taste-report`'s wording and adds no data-use statement. The home teasers are one row of five on wide screens.
+- **Dish photos.** A new dish needs its main photo (the app blocks the save without it) and takes up to three, so copy no longer calls the photo optional.
+- **Not mirrored:** the v1.17 taste-report Profile card accents and Best value tile (the replica draws neither); the v1.17 On this day age stamp (the site keeps the label under the photo); the v1.20 lit-edge ring fade (the site draws a plain ring).

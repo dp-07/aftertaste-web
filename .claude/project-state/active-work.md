@@ -1,3 +1,9 @@
+# Active work: app sync (`task/sync-app-20261226`) — committed locally, awaiting "approved"
+
+Branched from `origin/work-branch` @ `7a22a19`; app @ `dbcbd11`. Colour roles (v1.15/v1.17), `DietMark`, Try out Today rename and v1.22 replica, shared `Polaroid`, Pick for me result, `/digested` (new page), up to three dish photos, Gallery v1.17/v1.20. Report: `app-sync-report-20261226.md`; decisions 2026-12-26. STOP for the owner: notifications, currency conversion, one Digested line on `/taste-report`.
+
+---
+
 # Active work: legal refresh and /content-guidelines (`task/legal-guidelines`) — committed locally, awaiting "approved"
 
 Branched from `work-branch` @ `ca4d4d0`. Re-synced privacy and terms, new `/content-guidelines`, one date (effective date) on legal pages, deletion steps and Digested place-name wording corrected, sync skill needs "approved", `settings.local.json` untracked. Report: `app-sync-report-20261224-legal.md`; decisions 2026-12-24 (includes the rollback note).

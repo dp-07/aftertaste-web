@@ -31,7 +31,7 @@ const cards = ['Your eating style', 'Places visited', 'Best bite', 'This week’
     ))}
   </div>
   <div class="top" aria-hidden="true">
-    <SealMark class="seal" />
+    <SealMark class="story-seal" />
     <span class="t-label month">November, digested</span>
     <span class="close">
       <Icon name="x" size={18} />
@@ -133,7 +133,7 @@ const cards = ['Your eating style', 'Places visited', 'Best bite', 'This week’
     gap: var(--s-8);
     min-block-size: 32px;
   }
-  .top :global(.seal) {
+  .top :global(.story-seal) {
     inline-size: 28px;
     block-size: 28px;
     flex: none;
@@ -293,10 +293,10 @@ const cards = ['Your eating style', 'Places visited', 'Best bite', 'This week’
 
   @media (prefers-reduced-motion: no-preference) {
     .card.on {
-      animation: card-in var(--dur-base) var(--ease-out) both;
+      animation: digest-card-in var(--dur-base) var(--ease-out) both;
     }
   }
-  @keyframes card-in {
+  @keyframes digest-card-in {
     from {
       opacity: 0;
     }
