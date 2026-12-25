@@ -1,6 +1,6 @@
 # Design
 
-The visual direction and the system behind it. Values are transcribed from the app's App UI v1.10 tokens and the locked brand pack; the code is the source of truth: [tokens.css](../src/styles/tokens.css), [base.css](../src/styles/base.css), [brand.css](../src/styles/brand.css). Related: [RULES](RULES.md), [ARCHITECTURE](ARCHITECTURE.md).
+The visual direction and the system behind it. Values are transcribed from the app's App UI v1.23 tokens and the locked brand pack; the code is the source of truth: [tokens.css](../src/styles/tokens.css), [base.css](../src/styles/base.css), [brand.css](../src/styles/brand.css). Related: [RULES](RULES.md), [ARCHITECTURE](ARCHITECTURE.md).
 
 ## Direction: tactile editorial
 
@@ -28,8 +28,12 @@ Each colour is one `light-dark(light, dark)` declaration. `:root` follows the sy
 | `--primary`                        | #C2412D                   | #E0573D                   | Icons, meters, markers, large numerals      |
 | `--primary-ink`                    | #A8361F                   | #E5715A                   | Paprika as small text (kickers, numbers)    |
 | `--btn-bg` / `--btn-bg-hover`      | #C2412D / #A8361F         | #A8361F / #C2412D         | Primary button fill                         |
-| `--herb` / `--herb-ink`            | #5E7F3A / #4E6B2F         | #8DAA5E / #8DAA5E         | Herb accents; ink for small text            |
-| `--mustard`, `--brown`, `--danger` | #C99A2E, #8A5A3B, #B42318 | #E0B54E, #B98A63, #F5786E | Tones                                       |
+| `--rating`                         | #9E7319                   | #E0B54E                   | Stars and Taste dots (v1.15); never small text |
+| `--accent-green`                   | #2F5D46                   | #8FC0A5                   | Memory, value, confirmation (v1.17): TRIED, Value dots, DeltaStat up |
+| `--accent-green-ink` / `-tint`     | #24503B / #E2EBE3         | #CFE6D8 / #22352C         | Green chips: ink on tint, `--accent-green-line` (40%) edge |
+| `--accent-green-solid`             | #2F5D46                   | #437360                   | The enamel disc                             |
+| `--diet-veg` / `--diet-non-veg`    | #2F7A4A / #7A3B22         | #74C08F / #D08A6A         | `DietMark` glyph and word                   |
+| `--mustard`, `--danger`            | #C99A2E, #B42318          | #E0B54E, #F5786E          | Tones                                       |
 | `--paper`, `--paper-ink`           | #FFFDF8, #1F1B16          | same                      | Receipt and stamp paper (a physical object) |
 
 ### Type
@@ -53,7 +57,7 @@ Each colour is one `light-dark(light, dark)` declaration. `:root` follows the sy
 | Space     | `--s-4` … `--s-40` (0.25–2.5 rem); fluid `--gutter` (20 → 48 px), `--space-section` (4.5 → 10 rem), `--space-block`; `--measure` 34 rem, `--page-max` 84 rem                           |
 | Radius    | `--r-sm` 8, `--r-md` 14, `--r-lg` 20, `--r-xl` 28, `--r-pill` 999 px; `--control-h` 52, `--touch` 44                                                                                   |
 | Motion    | `--dur-fast/base/slow` 120/200/320 ms; `--ease-out`, `--ease-enter`, `--ease-standard`, `--ease-press` (0.3, 1.3, 0.5, 1); `--press-scale` 0.97; `--stagger` 40 ms; `--enter-y` 8 px   |
-| Elevation | `--elevation`: one soft shadow in light; no shadow and a 1 px line in dark                                                                                                             |
+| Elevation | `--elevation`: one soft shadow in light; no shadow and a 1 px line in dark. `--elevation-paper` (v1.17): inset top highlight, soft warm shadow, hairline; hero cards only (Polaroid, taste report, place card) |
 | Pattern   | `--pattern-opacity` 0.1: the app's `balanced` paper-pattern opacity (v1.10). Mirrored for parity; no site object carries the pattern since v1.12 retired the printed Today's pick card |
 
 ## Contrast deviations from the app
@@ -64,10 +68,9 @@ Some of the app's colour pairings fall below WCAG AA on the web. The site adds a
 | ---------------------------------- | ----- | ---------------------------------------------------- |
 | Paprika small text on oat (light)  | 4.49  | `--primary-ink` = the app's `primaryPressed` #A8361F |
 | Cream on paprika buttons (dark)    | 3.56  | `--btn-bg` = #A8361F in dark                         |
-| Herb on herbSoft chip (light)      | 3.73  | `--herb-ink` = the brand's olive stamp ink #4E6B2F   |
 | Paprika stamp ink on raised (dark) | 4.10  | `--stamp-paper` = `surface` in dark                  |
 
-The app adopted these roles in its App UI v1.9 (`primaryInk`, `herbInk`, `stampPaper`, `primaryFill`) and the site re-aligned to the app's v1.9 values on 2026-11-14: `--muted` light #665E53, `--faint` #746B60 / #958C7E, `--primary-ink` dark #E5715A, `--primary-pressed` dark #A8361F, `--danger` dark #F5786E. **Where the site stays stricter:** `--btn-bg` is #A8361F in dark (the app's `primaryFill` is #C2412D in both themes, 4.88:1; the site's is about 7:1).
+The app adopted these roles in its App UI v1.9 (`primaryInk`, `stampPaper`, `primaryFill`; its `herbInk` was retired with the herb family in v1.17, whose accent greens pass AA as shipped) and the site re-aligned to the app's v1.9 values on 2026-11-14: `--muted` light #665E53, `--faint` #746B60 / #958C7E, `--primary-ink` dark #E5715A, `--primary-pressed` dark #A8361F, `--danger` dark #F5786E. **Where the site stays stricter:** `--btn-bg` is #A8361F in dark (the app's `primaryFill` is #C2412D in both themes, 4.88:1; the site's is about 7:1).
 
 `npm run check:contrast` (a gate) tests every text pair in both themes.
 
@@ -97,7 +100,7 @@ The app adopted these roles in its App UI v1.9 (`primaryInk`, `herbInk`, `stampP
 | `PhoneFrame`                                                                      | brand/                                            | A plain frame around a real app screenshot (portrait, ideally 1080 × 2340). Unused since the 2026-11-27 revamp; kept for real screenshots.                                                                                                                                                                                                        |
 | `Loader`                                                                          | brand/                                            | The food-cycle loader: the demo's picking state and the 404.                                                                                                                                                                                                                                                                                      |
 | `FoodMark`                                                                        | brand/                                            | A static food glyph standing in for a photo.                                                                                                                                                                                                                                                                                                      |
-| `Button`, `InkLink`, `Icon`, `ThemeToggle`, `StoreBadge`, `Rating`, `DietaryMark` | [ui/](../src/components/ui/)                      | App-faithful controls. Icons are Feather; the star is a plain SVG.                                                                                                                                                                                                                                                                                |
+| `Button`, `InkLink`, `Icon`, `ThemeToggle`, `StoreBadge`, `Rating`, `DietMark` | [ui/](../src/components/ui/)                      | App-faithful controls. Icons are Feather; the star is a plain SVG.                                                                                                                                                                                                                                                                                |
 | `app/*`                                                                           | [app/](../src/components/app/)                    | Replicas of app rows and cards for demos. Sample data is invented and labelled as such.                                                                                                                                                                                                                                                           |
 | `BetaBanner`                                                                      | [components/](../src/components/BetaBanner.astro) | The slim "still cooking" notice on every page: surface strip, a paprika dot, one link, a 44 px dismiss button. Driven by the inline theme script.                                                                                                                                                                                                 |
 
@@ -128,7 +131,7 @@ One idea per screen, one headline and one short line per block (about 20 words),
 | Feature block            | `Block`: h2 (Prata title), one muted line, a visual; alternating sides on wide screens (`flip`).                                                                                                                                                      |
 | Feature page end         | `NextUp`: the next feature (Prata, arrow) and "Want in?" with the beta button.                                                                                                                                                                        |
 | `/today` replica         | `TodaysPickCard`, the app's v1.12 sheet: grab handle, ✕, a swipeable photo track (glyphs stand in for photos), TODAY'S PICK pill, rating chip, pill indicator, Prata name, mono "Category • City", reason chip, Open place / Not today, Another pick. |
-| `/taste-report` replica  | `TasteReportMock`: "Taste report · 1–30 Nov · sample", an AI-style headline in Prata, "Last 30 days" DeltaStat tiles (up herb, down muted, never red), two Highlights tiles. Four data blocks below in two columns.                                   |
+| `/taste-report` replica  | `TasteReportMock`: "Taste report · 1–30 Nov · sample", an AI-style headline in Prata, "Last 30 days" DeltaStat tiles (up accent green, down muted, never red), two Highlights tiles. Four data blocks below in two columns.                                   |
 | `/receipt`               | `ReceiptPrinter` (slot + feed + `Receipt`), and a one-line chai `Receipt` tilted −2°. The ₹ stays out of Prata headlines (Prata has no ₹).                                                                                                            |
 
 ## Support page (`/patron`)

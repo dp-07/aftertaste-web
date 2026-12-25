@@ -1,5 +1,9 @@
 ---
-/** A photo slot stand-in: a tinted panel with one food glyph (see FoodMark). */
+/**
+ * A photo slot stand-in: a tinted panel with one food glyph (see FoodMark).
+ * Tints are decorative: paprika, the accent green, mustard and caramel (v1.20
+ * brand palette).
+ */
 import FoodMark from '../brand/FoodMark.astro';
 
 interface Props {
@@ -29,12 +33,12 @@ const { kind, class: className } = Astro.props;
     background: var(--primary-soft);
   }
   .thumb--sprout {
-    background: var(--herb-soft);
+    background: var(--accent-green-tint);
   }
   .thumb--noodle {
     background: color-mix(in srgb, var(--mustard) 22%, var(--surface));
   }
   .thumb--cinnamon {
-    background: color-mix(in srgb, var(--brown) 20%, var(--surface));
+    background: color-mix(in srgb, var(--g-dough) 20%, var(--surface));
   }
 </style>

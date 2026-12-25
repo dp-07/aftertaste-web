@@ -1,7 +1,7 @@
 /*
  * Aftertaste design tokens for the web.
  *
- * Values are transcribed from the app's App UI v1.10 tokens
+ * Values are transcribed from the app's App UI v1.23 tokens
  * (design/app-ui-v1/SPEC.md §1) and the locked brand pack
  * (design/aftertaste-v1/tokens/brand.json). The mapping table lives in
  * .claude/project-state/active-work.md. Do not invent new colours here:
@@ -27,11 +27,19 @@
   --primary-pressed: light-dark(#a8361f, #a8361f);
   --on-primary: #fff8f0;
   --primary-soft: light-dark(#f3ded6, #3a2219);
-  --herb: light-dark(#5e7f3a, #8daa5e);
-  --herb-soft: light-dark(#e4ead6, #26301c);
   --mustard: light-dark(#c99a2e, #e0b54e);
+  /* v1.15: stars and Taste dots (a graphic, never small text: 3.73:1 on bg in light). */
+  --rating: light-dark(#9e7319, #e0b54e);
   --danger: light-dark(#b42318, #f5786e);
-  --brown: light-dark(#8a5a3b, #b98a63);
+  /* v1.17 accent greens: memory, value and confirmation (red stays the action colour).
+     They replace the retired herb / herbSoft / herbInk and brown / vegan. */
+  --accent-green: light-dark(#2f5d46, #8fc0a5);
+  --accent-green-ink: light-dark(#24503b, #cfe6d8);
+  --accent-green-tint: light-dark(#e2ebe3, #22352c);
+  --accent-green-line: light-dark(rgb(47 93 70 / 0.4), rgb(143 192 165 / 0.4));
+  --accent-green-solid: light-dark(#2f5d46, #437360);
+  --diet-veg: light-dark(#2f7a4a, #74c08f);
+  --diet-non-veg: light-dark(#7a3b22, #d08a6a);
   --scrim: light-dark(rgb(31 27 22 / 0.45), rgb(0 0 0 / 0.6));
 
   /* ── Web accessibility roles (WCAG AA; existing app/brand values only) ── */
@@ -40,8 +48,6 @@
   /* Primary button fill (app: primaryFill #C2412D in both themes, 4.88:1 with cream). The site keeps the stricter #A8361F in dark (7:1). */
   --btn-bg: light-dark(#c2412d, #a8361f);
   --btn-bg-hover: light-dark(#a8361f, #c2412d);
-  /* Herb as small text on herbSoft: light uses the brand's olive stamp ink. */
-  --herb-ink: light-dark(#4e6b2f, #8daa5e);
   /* Stamp paper: dark uses surface (paprika on raised is 4.10:1). */
   --stamp-paper: light-dark(#fffdf9, #1f1b16);
   /* "To do" tag on primarySoft. */
@@ -157,6 +163,11 @@
 
   /* Light: one soft shadow. Dark: no shadow, a 1 px line border instead. */
   --elevation: 0 2px 8px light-dark(rgb(31 27 22 / 0.1), transparent), 0 0 0 1px light-dark(transparent, #3a332b);
+  /* v1.17 paper elevation (hero cards only, app elevationPaper): a 1 px inset top highlight, a soft warm
+     shadow, the card hairline kept. */
+  --elevation-paper:
+    inset 0 1px 0 light-dark(#fff, #3a3029), 0 12px 26px -16px light-dark(rgb(107 74 42 / 0.4), rgb(0 0 0 / 0.6)),
+    0 0 0 1px var(--line);
 
   /* ── Motion ────────────────────────────────────────────────────────── */
   --dur-fast: 120ms;

@@ -3,7 +3,7 @@
  * Ink stamps from the app:
  *   placeStrong  RECOMMENDED · WOULD RETURN (VerdictStamp; stacks at `sm`)
  *   mustTry      MUST-TRY
- *   tried        TRIED (herb ink; a status mark, not a verdict)
+ *   tried        TRIED (accent green, v1.17; a status mark, not a verdict)
  *   todaysPick   TODAY'S PICK (the app-open card, v1.10)
  *   logged       LOGGED + date (the receipt stamp, −12°, 0.88 opacity)
  *   seat         SEAT SAVED (the beta form's confirmation; site only)
@@ -91,7 +91,7 @@ const lines = variant === 'placeStrong' && size !== 'sm' ? [copy.lines.join(' ·
   }
 
   .stamp--tried {
-    --ink: var(--herb);
+    --ink: var(--accent-green);
   }
 
   .stamp-inner {

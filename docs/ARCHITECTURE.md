@@ -25,7 +25,7 @@ src/
   assets/               subset woff2 fonts, placeholder screenshot, diary/ (photos for "From the diary")
   components/
     brand/              Wordmark, Glyph, SealMark, Stamp, Receipt, PhoneFrame, Loader, FoodMark
-    ui/                 Button, InkLink, Icon, ThemeToggle, StoreBadge, Rating, DietaryMark
+    ui/                 Button, InkLink, Icon, ThemeToggle, StoreBadge, Rating, DietMark
     landing/            home: Hero, HeroSeal, Steps, Teasers, PrivacyLine, JoinBeta; DecisionDemo (on /today)
     feature/            feature pages: FeatureHead, Block, NextUp, ReceiptPrinter
     support/            Faq: the accordion on /support and at the end of each feature page and guide

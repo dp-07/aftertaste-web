@@ -1,10 +1,11 @@
 ---
 /**
  * The app's DishCard (SPEC): 88 px photo, name, taste and value as 5-dot
- * meters, mono price, dietary mark, and the MUST-TRY stamp in the price row.
+ * meters (Taste in the rating amber, Value in the accent green, v1.15 / v1.17),
+ * mono price, the diet mark with its word, and the MUST-TRY stamp in the price row.
  */
 import Stamp from '../brand/Stamp.astro';
-import DietaryMark from '../ui/DietaryMark.astro';
+import DietMark from '../ui/DietMark.astro';
 import Thumb from './Thumb.astro';
 
 interface Props {
@@ -12,7 +13,7 @@ interface Props {
   taste: number;
   value: number;
   price: string;
-  diet: 'veg' | 'nonVeg';
+  diet: 'veg' | 'nonVeg' | 'vegan';
   mustTry?: boolean;
   kind?: 'mushroom' | 'sprout' | 'noodle' | 'cinnamon';
   /** The name's tag. A card right under a page's h1 passes 'p' so no heading level is skipped. */
@@ -31,7 +32,7 @@ const meters = [
     <Name class="t-card-title">{name}</Name>
     <dl class="meters">
       {meters.map((m) => (
-        <div class="meter">
+        <div class:list={['meter', `meter--${m.label.toLowerCase()}`]}>
           <dt class="t-label">{m.label}</dt>
           <dd>
             <span class="dots" aria-hidden="true">
@@ -48,7 +49,7 @@ const meters = [
       <span class="t-mono">{price}</span>
       <span class="marks">
         {mustTry && <Stamp variant="mustTry" size="sm" />}
-        <DietaryMark kind={diet} />
+        <DietMark kind={diet} />
       </span>
     </div>
   </div>
@@ -101,8 +102,11 @@ const meters = [
     border-radius: 50%;
     background: var(--line-strong);
   }
-  .dot.on {
-    background: var(--primary);
+  .meter--taste .dot.on {
+    background: var(--rating);
+  }
+  .meter--value .dot.on {
+    background: var(--accent-green);
   }
   .price-row {
     display: flex;
