@@ -45,9 +45,15 @@ function printReceipt() {
 }
 
 interface Sample {
-  name: string;
+  title: string;
+  /** The place, when the title is a dish; empty for a Want to try place. */
+  at: string;
   meta: string;
-  reason: string;
+  /** "Your favourite", "Loved by Ronnie"; empty for a Want to try place. */
+  memory: string;
+  caption: string;
+  /** The dish's taste rating; 0 = no dish. */
+  rating: number;
   kind: string;
 }
 
@@ -73,9 +79,15 @@ function decisionDemo() {
     const s = samples[i]!;
 
     const show = () => {
-      field('name')!.textContent = s.name;
+      field('name')!.textContent = s.title;
       field('meta')!.textContent = s.meta;
-      field('reason')!.textContent = s.reason;
+      field('memory')!.textContent = s.memory;
+      field('memory')!.hidden = !s.memory;
+      field('at-place')!.textContent = s.at;
+      field('at')!.hidden = !s.at;
+      field('polaroid-caption')!.textContent = s.caption;
+      field('polaroid-rating')!.textContent = s.rating ? s.rating.toFixed(1) : '';
+      pick.dataset.rated = String(s.rating > 0);
       pick.dataset.kind = s.kind;
       root.classList.add('has-pick');
       pick.classList.remove('is-revealing');
@@ -83,7 +95,8 @@ function decisionDemo() {
       pick.classList.add('is-revealing');
       button.removeAttribute('aria-busy');
       label.textContent = 'Pick another';
-      status.textContent = `Tonight: ${s.name}. ${s.meta}. ${s.reason}.`;
+      const what = s.at ? `${s.title} at ${s.at}, ${s.rating} stars` : s.title;
+      status.textContent = `Tonight: ${what}. ${s.meta}.${s.memory ? ` ${s.memory}.` : ' On your list.'}`;
     };
 
     if (reduced.matches) return show();

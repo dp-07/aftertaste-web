@@ -59,6 +59,8 @@
   --paper-meta: #5e5548;
   --paper-rule: #b9ae9f;
   --stamp-logged: #c2412d;
+  /* The Polaroid frame (app `paper`, v1.13): cream in light, a warmer #ECE4D6 in dark; ink stays --paper-ink. */
+  --polaroid-paper: light-dark(#fffdf8, #ece4d6);
   /* The visit receipt's cream paper (app v1.13, ReceiptPapers.cream), the same in both themes. */
   --receipt-paper: #f6eedd;
   --receipt-ink: #2a2019;

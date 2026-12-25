@@ -1,31 +1,40 @@
 ---
 /**
- * The app's Today's pick (SPEC v1.12): a bottom sheet over Home on the raised
- * surface, a grab handle and a close button, then a rounded photo carousel with a
- * TODAY'S PICK pill (top-left), a rating chip (top-right) and a pill page
- * indicator; the place name in Prata, "Category • City" in mono, the reason as a
- * soft primary chip; "Open place" and "Not today" side by side, and an "Another
- * pick" text link.
+ * The app's Try out Today sheet (App UI v1.22, "Stamped polaroid"; called
+ * Today's pick until the app's 2026-12-24 rename): a sheet on the raised
+ * surface with no grabber, the "Try out Today" heading and one small close
+ * button on the top row; the pick as a Polaroid at 82% of the width (max
+ * 400 px) tilted 3° left, with a darker back print behind it (5° the other
+ * way) while another place exists; then the place in Prata, area and city,
+ * an outlined category chip and a tinted must-try chip, "Try: <dish> ★ n" as
+ * a green chip, a facts row (distance, hours), "See rating" (own picks with a
+ * review) beside "Take me there", and the "Another pick" text link.
  *
- * Interactive replica (web revamp 2026-11-27), enhanced by src/scripts/pick.ts:
- * - the photos are a scroll-snap track, so they swipe natively (and scroll with
- *   the arrow keys once focused); the page indicator follows;
- * - "Another pick" cross-fades to the next sample place and announces it.
- * Without JavaScript the first place shows and the button is hidden. Open place
- * and Not today are drawn, not buttons, and hidden from assistive tech.
- * Photos are food glyphs standing in for photos; every place is made up.
+ * Interactive replica, enhanced by src/scripts/pick.ts: "Another pick" slides
+ * the old print out and drops the next one in, tilted the other way, and
+ * announces it; the caption is today's date. Without JavaScript the first
+ * place shows, with no caption, and the link is hidden. The buttons are drawn,
+ * not buttons, and hidden from assistive tech. Every place is made up; food
+ * glyphs stand in for photos.
  */
 import Icon from '../ui/Icon.astro';
+import Polaroid from './Polaroid.astro';
 import Thumb from './Thumb.astro';
 
 type Kind = 'mushroom' | 'sprout' | 'noodle' | 'cinnamon';
 export interface Pick {
   name: string;
-  /** "Category • City", as the app prints it. */
-  meta: string;
-  rating: number | null;
-  reason: string;
-  photos: Kind[];
+  /** Area and city, as the app prints them. */
+  area: string;
+  category: string;
+  /** "Your must-try", "Meera's must-try"; only when the dish shown is a must-try. */
+  mustTry?: string;
+  dish?: { name: string; rating: number };
+  distance: string;
+  hours?: string;
+  /** An own pick with a review: the sheet also offers "See rating". */
+  own?: boolean;
+  kind: Kind;
 }
 
 interface Props {
@@ -35,64 +44,64 @@ interface Props {
 const { picks, label } = Astro.props;
 ---
 
-<figure class="sheet" aria-label={label} data-pick-card>
-  <div class="top" aria-hidden="true">
-    <span class="handle"></span>
-    <span class="close">
-      <Icon name="x" size={20} />
+<figure class="sheet" aria-label={label} data-pick-card data-lean="left">
+  <div class="top">
+    <p class="t-card-title heading">Try out Today</p>
+    <span class="close" aria-hidden="true">
+      <Icon name="x" size={18} />
     </span>
   </div>
-  {picks.map((p, n) => (
-    <div class="pick" data-pick-panel hidden={n > 0 ? true : undefined}>
-      <div class="photo">
-        <section
-          class="track"
-          tabindex={n === 0 ? 0 : -1}
-          aria-label={`Photos of ${p.name}, swipe or use the arrow keys`}
-          data-track
-        >
-          {p.photos.map((k, i) => (
-            <div class="slide" role="group" aria-roledescription="photo" aria-label={`${i + 1} of ${p.photos.length}`}>
-              <Thumb kind={k} class="pick-photo" />
-            </div>
-          ))}
-        </section>
-        <span class="pill pill--tag t-label" aria-hidden="true">
-          TODAY’S PICK
+  <div class="stage">
+    {picks.length > 1 && <span class="back-print" aria-hidden="true" />}
+    {picks.map((p, n) => (
+      <div class="pick" data-pick-panel hidden={n > 0 ? true : undefined}>
+        <span class="print-wrap">
+          <Polaroid class="print" rating={p.dish?.rating ?? null}>
+            <Thumb kind={p.kind} />
+          </Polaroid>
         </span>
-        {p.rating !== null && (
-          <span class="pill pill--rating t-mono" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false">
-              <path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" />
-            </svg>
-            {p.rating.toFixed(1)}
-          </span>
-        )}
-        {p.photos.length > 1 && (
-          <span class="dots" aria-hidden="true">
-            {p.photos.map((_, i) => (
-              <span class:list={['dot', { on: i === 0 }]} data-dot />
-            ))}
-          </span>
-        )}
+        <div class="body">
+          <p class="name" data-pick-name>
+            {p.name}
+          </p>
+          <p class="area muted">{p.area}</p>
+          <p class="chips">
+            <span class="chip chip--outline">{p.category}</span>
+            {p.mustTry && (
+              <span class="chip chip--tint">
+                <Icon name="bookmark" size={14} /> {p.mustTry}
+              </span>
+            )}
+          </p>
+          {p.dish && (
+            <p class="chip chip--green try">
+              Try: {p.dish.name} <span aria-hidden="true">★</span>
+              <span class="visually-hidden">rated</span> {p.dish.rating}
+            </p>
+          )}
+          <p class="facts t-mono muted">
+            <span>
+              <Icon name="map-pin" size={14} /> {p.distance}
+            </span>
+            {p.hours && (
+              <span>
+                <Icon name="clock" size={14} /> {p.hours}
+              </span>
+            )}
+          </p>
+          <div class:list={['actions', { 'actions--two': p.own }]} aria-hidden="true">
+            {p.own && (
+              <span class="act act--secondary">
+                <Icon name="file-text" size={18} /> See rating
+              </span>
+            )}
+            <span class="act act--primary">
+              <Icon name="navigation" size={18} /> Take me there
+            </span>
+          </div>
+        </div>
       </div>
-      <div class="body">
-        <p class="name" data-pick-name>
-          {p.name}
-          {p.rating !== null && <span class="visually-hidden">, rated {p.rating.toFixed(1)} out of 5</span>}
-        </p>
-        <p class="t-mono muted meta">{p.meta}</p>
-        <p class="chip">{p.reason}</p>
-      </div>
-    </div>
-  ))}
-  <div class="actions" aria-hidden="true">
-    <span class="act act--primary">
-      <Icon name="book-open" size={18} /> Open place
-    </span>
-    <span class="act act--secondary">
-      <Icon name="x" size={18} /> Not today
-    </span>
+    ))}
   </div>
   {picks.length > 1 && (
     <button type="button" class="another" data-another>
@@ -106,130 +115,73 @@ const { picks, label } = Astro.props;
   .sheet {
     inline-size: min(100%, 26rem);
     margin: 0;
-    padding: 0 var(--s-20) var(--s-20);
+    padding: 0 var(--s-20) var(--s-16);
     border-radius: var(--r-xl);
     background: var(--raised);
     box-shadow: var(--elevation);
+    overflow: hidden;
   }
   .top {
-    position: relative;
     display: flex;
-    justify-content: flex-end;
     align-items: center;
-    min-block-size: 48px;
-    margin-inline-end: calc(var(--s-12) * -1);
+    justify-content: space-between;
+    gap: var(--s-12);
+    min-block-size: 56px;
   }
-  .handle {
-    position: absolute;
-    inset-block-start: 10px;
-    inset-inline-start: 50%;
-    inline-size: 40px;
-    block-size: 4px;
-    border-radius: 2px;
-    background: var(--line-strong);
-    transform: translateX(-50%);
+  .heading {
+    margin: 0;
   }
   .close {
     display: inline-grid;
     place-items: center;
-    inline-size: 40px;
-    block-size: 40px;
+    inline-size: 32px;
+    block-size: 32px;
+    margin-inline-end: calc(var(--s-4) * -1);
+    border-radius: 50%;
+    background: var(--surface);
     color: var(--text);
+    flex: none;
+  }
+  .stage {
+    display: grid;
+  }
+  .stage > * {
+    grid-area: 1 / 1;
   }
   .pick[hidden] {
     display: none;
   }
-  .photo {
-    position: relative;
-    overflow: hidden;
-    border-radius: var(--r-lg);
+  /* Lean: the front print and the back print tilt against each other; "Another pick" flips them. */
+  .sheet[data-lean='left'] {
+    --front: -3deg;
+    --back: 5deg;
   }
-  .track {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-    border-radius: var(--r-lg);
+  .sheet[data-lean='right'] {
+    --front: 3deg;
+    --back: -5deg;
   }
-  .track::-webkit-scrollbar {
-    display: none;
+  .print-wrap {
+    display: block;
+    inline-size: min(82%, 400px);
+    margin: var(--s-16) auto 0;
   }
-  .track:focus-visible {
-    outline: 3px solid var(--primary);
-    outline-offset: -3px;
+  .print-wrap :global(.print) {
+    --tilt: var(--front);
   }
-  .slide {
-    flex: 0 0 100%;
-    scroll-snap-align: start;
-  }
-  .slide :global(.pick-photo) {
-    inline-size: 100%;
-    aspect-ratio: 100 / 74;
-    border-radius: 0;
-  }
-  .slide :global(.pick-photo .food) {
-    inline-size: 34%;
-    block-size: 34%;
-  }
-  .pill {
-    position: absolute;
-    inset-block-start: var(--s-12);
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-4);
-    block-size: 28px;
-    padding-inline: var(--s-12);
-    border-radius: var(--r-pill);
-    background: var(--surface);
-    pointer-events: none;
-  }
-  .pill--tag {
-    inset-inline-start: var(--s-12);
-    color: var(--primary-ink);
-    letter-spacing: 0.12em;
-  }
-  .pill--rating {
-    inset-inline-end: var(--s-12);
-    padding-inline: var(--s-8);
-    color: var(--text);
-  }
-  .pill--rating svg {
-    inline-size: 13px;
-    block-size: 13px;
-    fill: var(--primary);
-  }
-  .dots {
-    position: absolute;
-    inset-block-end: var(--s-8);
-    inset-inline-start: 50%;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 7px var(--s-8);
-    border-radius: var(--r-pill);
-    background: var(--scrim);
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
-  .dot {
-    inline-size: 6px;
-    block-size: 6px;
-    border-radius: 3px;
-    background: var(--on-primary);
-    opacity: 0.55;
-    transition:
-      inline-size var(--dur-base) var(--ease-out),
-      opacity var(--dur-base) var(--ease-out);
-  }
-  .dot.on {
-    inline-size: 18px;
-    opacity: 1;
+  .back-print {
+    align-self: start;
+    justify-self: center;
+    inline-size: min(82%, 400px);
+    aspect-ratio: 1 / 1.13;
+    margin-block-start: var(--s-16);
+    background: color-mix(in srgb, var(--polaroid-paper), var(--line-strong) 60%);
+    box-shadow: var(--elevation-paper);
+    transform: rotate(var(--back));
   }
   .body {
     display: grid;
     gap: var(--s-8);
-    margin-block-start: var(--s-16);
+    margin-block-start: var(--s-20);
   }
   .body > p {
     margin: 0;
@@ -240,22 +192,58 @@ const { picks, label } = Astro.props;
     line-height: 1.15;
     color: var(--text);
   }
+  .area {
+    font-size: var(--fs-body-sm);
+    line-height: var(--lh-body-sm);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-8);
+  }
   .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-4);
     justify-self: start;
-    margin-block-start: var(--s-4);
+    min-block-size: 32px;
     padding: var(--s-4) var(--s-12);
     border-radius: var(--r-pill);
-    background: var(--primary-soft);
-    color: var(--primary-ink);
     font-size: var(--fs-body-sm);
     line-height: var(--lh-body-sm);
     font-weight: 500;
   }
+  .chip--outline {
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+  }
+  .chip--tint {
+    background: var(--primary-soft);
+    color: var(--primary-ink);
+  }
+  .chip--green {
+    background: var(--accent-green-tint);
+    color: var(--accent-green-ink);
+    box-shadow: inset 0 0 0 1px var(--accent-green-line);
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4) var(--s-16);
+  }
+  .facts > span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-4);
+  }
   .actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s-8);
-    margin-block-start: var(--s-16);
+    margin-block-start: var(--s-8);
+  }
+  .actions--two {
+    grid-template-columns: auto minmax(0, 1fr);
   }
   .act {
     display: inline-flex;
@@ -263,9 +251,14 @@ const { picks, label } = Astro.props;
     justify-content: center;
     gap: var(--s-8);
     min-block-size: var(--control-h);
+    padding-inline: var(--s-16);
     border-radius: var(--r-pill);
     font-size: var(--fs-button);
     font-weight: 500;
+    white-space: nowrap;
+  }
+  .act :global(svg) {
+    flex: none;
   }
   .act--primary {
     background: var(--btn-bg);
@@ -275,6 +268,11 @@ const { picks, label } = Astro.props;
     border: 1px solid var(--line-strong);
     background: var(--raised);
     color: var(--text);
+  }
+  @media (max-width: 22rem) {
+    .actions--two {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .another {
     display: flex;
@@ -303,18 +301,49 @@ const { picks, label } = Astro.props;
   :global(html:not(.js)) .another {
     display: none;
   }
-  /* "Another pick" fades the card body (opacity only, as in the app). */
-  .pick.is-entering {
-    animation: pick-in var(--dur-slow) var(--ease-out) both;
+
+  /* "Another pick" (app PICK_* and POLAROID_* timings): the old print slides out (150 ms), the next drops in
+     from 16 px above with a small turn (400 ms), and its words fade in after 150 ms (200 ms). */
+  @media (prefers-reduced-motion: no-preference) {
+    .pick.is-leaving .print-wrap {
+      animation: print-out 150ms var(--ease-standard) forwards;
+    }
+    .pick.is-leaving .body {
+      animation: words-out 150ms linear forwards;
+    }
+    .pick.is-entering .print-wrap {
+      animation: print-in 400ms var(--ease-out) both;
+    }
+    .pick.is-entering .body {
+      animation: words-in 200ms var(--ease-out) 150ms both;
+    }
   }
-  @keyframes pick-in {
-    from {
+  /* Reduced motion: a 120 ms crossfade, nothing moves. */
+  @media (prefers-reduced-motion: reduce) {
+    .pick.is-entering {
+      animation: words-in 120ms linear both;
+    }
+  }
+  @keyframes print-out {
+    to {
+      opacity: 0;
+      transform: translateX(72px) rotate(8deg);
+    }
+  }
+  @keyframes words-out {
+    to {
       opacity: 0;
     }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .track {
-      scroll-behavior: smooth;
+  @keyframes print-in {
+    from {
+      opacity: 0;
+      transform: translateY(-16px) rotate(-3deg);
+    }
+  }
+  @keyframes words-in {
+    from {
+      opacity: 0;
     }
   }
 </style>
