@@ -15,21 +15,25 @@ const LABELS = { veg: 'Vegetarian', nonVeg: 'Non-vegetarian', vegan: 'Vegan' } a
 
 <span class:list={['diet', `diet--${kind}`]} role="img" aria-label={LABELS[kind]}>
   <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-    {
-      kind === 'vegan' ? (
-        <>
-          <path class="fill" d="M2.6 13.4C2.2 7.4 6.2 2.8 13.4 2.6C13.8 8.8 9.4 13.4 2.6 13.4Z" />
-          <path class="vein" d="M3.4 12.6 8.8 7.2" />
-        </>
-      ) : (
-        <>
-          <rect x="1" y="1" width="14" height="14" rx="2.5" stroke-width="1.5" />
-          {kind === 'veg' ? <circle class="fill" cx="8" cy="8" r="3.5" /> : <path class="fill" d="M8 4.2 L11.8 11 H4.2 Z" />}
-        </>
-      )
-    }
+    {kind === 'vegan' ? (
+      <>
+        <path class="fill" d="M2.6 13.4C2.2 7.4 6.2 2.8 13.4 2.6C13.8 8.8 9.4 13.4 2.6 13.4Z" />
+        <path class="vein" d="M3.4 12.6 8.8 7.2" />
+      </>
+    ) : (
+      <>
+        <rect x="1" y="1" width="14" height="14" rx="2.5" stroke-width="1.5" />
+        {kind === 'veg' ? (
+          <circle class="fill" cx="8" cy="8" r="3.5" />
+        ) : (
+          <path class="fill" d="M8 4.2 L11.8 11 H4.2 Z" />
+        )}
+      </>
+    )}
   </svg>
-  <span class="word" aria-hidden="true">{WORDS[kind]}</span>
+  <span class="word" aria-hidden="true">
+    {WORDS[kind]}
+  </span>
 </span>
 
 <style>
