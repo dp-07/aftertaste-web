@@ -1,0 +1,247 @@
+---
+/**
+ * Digested's last card, "The full plate" (the app's DigestReceipt): the month
+ * on the warm cream receipt paper, the same in both themes. Header "<Name>'s
+ * November 2026, digested", the eating-style stamp at the top right, the three
+ * most-had dishes with "at <Place>" under each in small italic serif, the best
+ * bite and the barcode. Below it, the app's share switch: "Hide places" leaves
+ * every place out of the shared image. Here it is a real switch
+ * (src/scripts/digest.ts) that hides the place lines; without JavaScript the
+ * switch is hidden and the places show. Sample data.
+ */
+import { barcode } from '../../lib/barcode';
+
+interface Dish {
+  name: string;
+  place: string;
+}
+interface Props {
+  owner: string;
+  month: string;
+  stamp: string;
+  dishes: Dish[];
+  best: { name: string; place: string };
+}
+const { owner, month, stamp, dishes, best } = Astro.props;
+const { bars, span } = barcode(`${owner}-${month}`);
+const zigzag = `M0 0 ${Array.from({ length: 33 }, (_, i) => `L${i * 10 + 5} ${i % 2 === 0 ? 10 : 0}`).join(' ')} L330 0 Z`;
+---
+
+<div class="plate" data-plate>
+  <figure class="receipt" aria-label={`Sample Digested receipt: ${owner}’s ${month}`}>
+    <div class="paper">
+      <div class="head">
+        <p class="title">
+          {owner}’s {month}, digested
+        </p>
+        <span class="stamp" aria-hidden="true">
+          {stamp}
+        </span>
+      </div>
+      <p class="meta">THE FULL PLATE</p>
+      <hr />
+      <ol class="dishes">
+        {dishes.map((d) => (
+          <li>
+            <span class="dish">{d.name}</span>
+            <span class="at">at {d.place}</span>
+          </li>
+        ))}
+      </ol>
+      <hr />
+      <p class="meta">BEST BITE</p>
+      <p class="best">
+        <span class="dish">{best.name}</span>
+        <span class="at">at {best.place}</span>
+      </p>
+      <hr />
+      <svg class="barcode" viewBox={`0 0 ${span} 28`} aria-hidden="true" focusable="false">
+        {bars.map((b) => (
+          <rect x={b.x} y="0" width={b.w} height="28" />
+        ))}
+      </svg>
+    </div>
+    <svg class="edge" viewBox="0 0 330 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d={zigzag}></path>
+    </svg>
+  </figure>
+  <label class="switch">
+    <input type="checkbox" role="switch" data-plate-hide />
+    <span class="track" aria-hidden="true">
+      <span class="knob"></span>
+    </span>
+    <span>Hide places</span>
+  </label>
+</div>
+
+<style>
+  .plate {
+    display: grid;
+    /* A definite width and a 0 minimum track, so the receipt's max-inline-size: 100% caps it on narrow
+       screens (as /receipt's chai wrapper does). */
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--s-16);
+    inline-size: min(100%, 22rem);
+    padding-block: var(--s-8);
+  }
+  .receipt {
+    color-scheme: light;
+    position: relative;
+    inline-size: 330px;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--receipt-ink);
+    filter: drop-shadow(0 1px 1px rgb(31 27 22 / 0.08)) drop-shadow(0 10px 18px rgb(31 27 22 / 0.12));
+    transform: rotate(1deg);
+  }
+  .paper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 22px 16px;
+    background-color: var(--receipt-paper);
+  }
+  p,
+  ol {
+    margin: 0;
+  }
+  .head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  .stamp {
+    flex: none;
+    max-inline-size: 5.5rem;
+    padding: 6px 8px;
+    border: 2px solid var(--receipt-stamp);
+    border-radius: 6px;
+    outline: 1px solid var(--receipt-stamp);
+    outline-offset: -5px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.3;
+    letter-spacing: 0.14em;
+    text-align: center;
+    color: var(--receipt-stamp);
+    transform: rotate(6deg);
+  }
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 14px;
+    letter-spacing: 0.15em;
+    color: var(--receipt-meta);
+  }
+  hr {
+    inline-size: 100%;
+    block-size: 1px;
+    margin: 4px 0;
+    border: 0;
+    background: repeating-linear-gradient(90deg, var(--receipt-rule) 0 4px, transparent 4px 7px);
+  }
+  .dishes {
+    display: grid;
+    gap: 10px;
+    padding-inline-start: 1.4em;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+  .dishes li::marker {
+    color: var(--receipt-meta);
+  }
+  .dishes li,
+  .best {
+    display: grid;
+    gap: 2px;
+  }
+  .dish {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+  .at {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-style: italic;
+    color: var(--receipt-meta);
+  }
+  .plate.hide-places .at {
+    display: none;
+  }
+  .barcode {
+    inline-size: 100%;
+    block-size: 28px;
+    margin-block-start: 4px;
+    fill: var(--receipt-ink);
+  }
+  .edge {
+    display: block;
+    inline-size: 100%;
+    block-size: 10px;
+    fill: var(--receipt-paper);
+  }
+
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-12);
+    min-block-size: var(--touch);
+    font-size: var(--fs-body-sm);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .switch input {
+    position: absolute;
+    opacity: 0;
+    inline-size: 1px;
+    block-size: 1px;
+  }
+  .track {
+    position: relative;
+    inline-size: 44px;
+    block-size: 26px;
+    border-radius: var(--r-pill);
+    background: var(--line-strong);
+    transition: background-color var(--dur-base) var(--ease-out);
+  }
+  .knob {
+    position: absolute;
+    inset-block-start: 3px;
+    inset-inline-start: 3px;
+    inline-size: 20px;
+    block-size: 20px;
+    border-radius: 50%;
+    background: var(--raised);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .switch input:checked + .track {
+    background: var(--btn-bg);
+  }
+  .switch input:checked + .track .knob {
+    transform: translateX(18px);
+  }
+  .switch input:focus-visible + .track {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+  :global(html:not(.js)) .switch {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track,
+    .knob {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+/**
+ * Profile's entry to Digested (the app's DigestedProfileRow): a resting card
+ * with the seal, "See November, digested", the eating style and dish count
+ * under it, a red NEW tag while the month is unopened, and a chevron. Drawn,
+ * not a link. Sample data.
+ */
+import Icon from '../ui/Icon.astro';
+import SealMark from '../brand/SealMark.astro';
+
+interface Props {
+  month: string;
+  style: string;
+  dishes: number;
+}
+const { month, style, dishes } = Astro.props;
+---
+
+<div class="row" role="img" aria-label={`Profile row: See ${month}, digested. ${style}, ${dishes} dishes. New.`}>
+  <SealMark class="seal" />
+  <span class="text" aria-hidden="true">
+    <span class="title">See {month}, digested</span>
+    <span class="sub muted">
+      {style} · {dishes} dishes
+    </span>
+  </span>
+  <span class="new t-label" aria-hidden="true">
+    NEW
+  </span>
+  <span class="chev" aria-hidden="true">
+    <Icon name="chevron-right" size={20} />
+  </span>
+</div>
+
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    gap: var(--s-12);
+    inline-size: min(100%, 24rem);
+    padding: var(--s-16);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    box-shadow: var(--elevation);
+  }
+  .row :global(.seal) {
+    inline-size: 40px;
+    block-size: 40px;
+    flex: none;
+  }
+  .text {
+    display: grid;
+    gap: 2px;
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .title {
+    font-family: var(--font-display);
+    font-size: var(--fs-card-title);
+    line-height: var(--lh-card-title);
+  }
+  .sub {
+    font-size: var(--fs-body-sm);
+  }
+  .new {
+    padding: 2px var(--s-8);
+    border-radius: var(--r-pill);
+    background: var(--btn-bg);
+    color: var(--on-primary);
+  }
+  .chev {
+    display: inline-flex;
+    color: var(--muted);
+  }
+</style>

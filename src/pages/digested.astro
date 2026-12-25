@@ -1,0 +1,93 @@
+---
+/**
+ * /digested (app sync 2026-12-26): Digested, the story of your last month,
+ * for everyone since the app's 2026-12-25 release. Claims mapped in
+ * sync/feature-map.json (digested); what it shows follows the app's
+ * src/screens/digest and privacy policy sections 2 and 8. Data use is not
+ * restated here beyond what /taste-report already says; the FAQ links to the
+ * policy.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { faqPageLd } from '../lib/schema';
+import type { FaqItem } from '../lib/schema';
+import FeatureHead from '../components/feature/FeatureHead.astro';
+import Block from '../components/feature/Block.astro';
+import NextUp from '../components/feature/NextUp.astro';
+import Faq from '../components/support/Faq.astro';
+import DigestStory from '../components/app/DigestStory.astro';
+import DigestReceipt from '../components/app/DigestReceipt.astro';
+import DigestedRow from '../components/app/DigestedRow.astro';
+
+const faq: FaqItem[] = [
+  {
+    q: 'Who gets Digested?',
+    a: ['Everyone, once you have logged a visit. There is nothing to turn on.'],
+  },
+  {
+    q: 'When does it change?',
+    a: ['It updates itself when you open the app.'],
+  },
+  {
+    q: 'Can I share it?',
+    a: ['Yes. Any card can go out as an image, and the receipt can leave your places out.'],
+  },
+  {
+    q: 'Does Digested use AI?',
+    a: [
+      'Not unless you turn on the taste report. While it is on, the AI also writes Digested’s short lines, and a card with a new place to try can appear. Turn the taste report off and Digested goes back to lines we wrote. Section 8 of the privacy policy lists exactly what is sent.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  coffeeLink
+  titleSuffix={site.descriptor}
+  jsonLd={[faqPageLd(faq)]}
+  title="Digested"
+  description="Digested turns your last month into a short story: your eating style, a number to compare, your best bite and a dare. Everyone gets it once they’ve logged a visit."
+>
+  <FeatureHead
+    title="Your month, digested."
+    line="A short story of your last month: your eating style, a number to compare, your best bite and a dare for the week."
+  >
+    <DigestStory slot="visual" label="Example Digested story (sample month)" />
+  </FeatureHead>
+
+  <Block
+    id="full-plate"
+    title="It ends on a receipt."
+    line="The full plate: the dishes you had most and your best bite. Share it with your places, or flip the switch and leave them off."
+    flip
+  >
+    <DigestReceipt
+      slot="visual"
+      owner="Alex"
+      month="November 2026"
+      stamp="SPICE CHASER"
+      dishes={[
+        { name: 'Jhol momo', place: 'Hill Road Momos' },
+        { name: 'Dal makhani', place: 'Banyan Tree Dhaba' },
+        { name: 'Cutting chai', place: 'Clock Tower Tea Stall' },
+      ]}
+      best={{ name: 'Jhol momo', place: 'Hill Road Momos' }}
+    />
+  </Block>
+
+  <Block
+    id="for-everyone"
+    title="Nothing to turn on."
+    line="Log a visit and Digested is yours. It updates itself when you open the app, and Profile marks a new month NEW."
+  >
+    <DigestedRow slot="visual" month="November" style="Spice Chaser" dishes={14} />
+  </Block>
+
+  <Faq items={faq} id="faq" title="Questions" />
+  <NextUp current="/digested" />
+</BaseLayout>
+
+<script>
+  import '../scripts/landing';
+  import '../scripts/digest';
+</script>

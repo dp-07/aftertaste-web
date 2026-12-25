@@ -16,6 +16,7 @@ const PAGES = [
   '/log',
   '/today',
   '/receipt',
+  '/digested',
   '/taste-report',
   '/remember-what-you-ordered',
   '/food-diary-no-calories',
