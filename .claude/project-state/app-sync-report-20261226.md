@@ -83,3 +83,7 @@ Not mirrored on purpose: the v1.17 taste-report Profile card accents and Best va
 - `npm run audit:a11y`: 0 violations on every page, light and dark; keyboard checks pass, including Another pick, the Digested story and the Hide places switch.
 - `npm run audit:lighthouse`: 100 / 100 / 100 / 100 on every page, mobile and desktop; mobile LCP on `/` 0.90 s, CLS ≤ 0.003 everywhere.
 - Screenshots: every feature page and guide at 320, 375, 768 and 1440 px, light and dark (`reports/screens/`, git-ignored), 0 console or CSP errors; element shots of each new or changed replica reviewed. Fixed during review: the Take me there icon squeezed at 375 px, the full plate receipt overflowing at 320 px, NON-VEG clipped in the dish card at 320 px, the home teasers oversized in a 3 + 2 grid.
+
+## Note: the app checkout moved during the run
+
+At the end of the run the app checkout was on `task/play-ready` @ `7f819b9` (three unmerged commits on top of `dbcbd11`: security limits, a Play deletion sweep, a first-run tour). This session never switched it; every command against the app repo was a read. `work-branch` is still `dbcbd11`. The files this sync relied on are identical in both, except `src/ui-v1/motion.ts`, where `7f819b9` only adds tour constants, so every claim holds for `work-branch`. The checkout was left as found. The tour and the deletion sweep are not on `work-branch` and are not on the site.

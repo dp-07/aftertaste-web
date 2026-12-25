@@ -5,7 +5,7 @@
     "repo_path_env": "APP_REPO_PATH",
     "checkout_branch": "work-branch",
     "work_branch_head": "dbcbd1109f276336a3ba65277de4deb51affaede",
-    "note": "On 2026-12-26 the app checkout was clean on work-branch at dbcbd11 (the 2026-12-25 production update holds work-branch up to 64a3e4b; the three later commits are docs only). APP_REPO_PATH was unset in the shell; the owner confirmed the sibling DishDiary checkout."
+    "note": "On 2026-12-26 the app checkout was clean on work-branch at dbcbd11 (the 2026-12-25 production update holds work-branch up to 64a3e4b; the three later commits are docs only). APP_REPO_PATH was unset in the shell; the owner confirmed the sibling DishDiary checkout. By the end of the run the checkout had been switched (not by this session) to task/play-ready @ 7f819b9; the evidence was re-checked against dbcbd11 (only additive motion constants differ among the files relied on)."
   },
   "last_synced": "dbcbd1109f276336a3ba65277de4deb51affaede",
   "last_checked": "2026-12-26",
