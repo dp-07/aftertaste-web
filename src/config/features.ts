@@ -14,7 +14,7 @@ export interface Feature {
 
 export const features: Feature[] = [
   { href: '/log', label: 'Log a place', line: 'Places, dishes, photos and the spots near you.' },
-  { href: '/today', label: 'Today’s pick', line: 'One place a day, picked from your own lists.' },
+  { href: '/today', label: 'Try out Today', line: 'One place a day, picked from your own lists.' },
   { href: '/receipt', label: 'The receipt', line: 'Any visit, printed and ready to share.' },
   {
     href: '/taste-report',
