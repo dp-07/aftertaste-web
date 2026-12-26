@@ -24,17 +24,18 @@ sync/                   feature-map.json: website section/FAQ ↔ app feature (u
 src/
   assets/               subset woff2 fonts, placeholder screenshot, diary/ (photos for "From the diary")
   components/
-    brand/              Wordmark, Glyph, SealMark, Stamp, Receipt, PhoneFrame, Loader, FoodMark
+    brand/              Wordmark, Glyph, SealMark, Stamp, Receipt, PhoneFrame, Loader
     ui/                 Button, InkLink, Icon, ThemeToggle, StoreBadge, Rating, DietMark
     landing/            home: Hero, HeroSeal, Steps, Teasers, PrivacyLine, JoinBeta; DecisionDemo (on /today)
     feature/            feature pages: FeatureHead, Block, NextUp, ReceiptPrinter
     support/            Faq: the accordion on /support and at the end of each feature page and guide
     guide/              GuideSection, GuideEnd (the guides: remember-what-you-ordered, food-diary-no-calories, restaurant-journal-india)
-    app/                replicas of app UI rows/cards (TodaysPickCard and TasteReportMock are interactive)
+    app/                replicas of app UI rows/cards (TodaysPickCard, TasteReportMock, DigestStory and GalleryFilters are interactive)
     LegalPage.astro, BetaBanner.astro, SiteHeader.astro, SiteFooter.astro
   config/site.ts        name, URL, contact email, Play URL (null = beta, no badge), beta endpoint
   config/faq.ts         the /support questions (one list feeds the accordion and the FAQPage JSON-LD)
   config/features.ts    the feature pages (menu, teasers, hero tags, Next up) and moved home anchors
+  config/demo.ts        the demo diary: every sample place, dish, price, rating, friend and photo (src/assets/demo/)
   content/legal/        synced legal markdown (never edit by hand)
   content.config.ts     `legal` collection schema
   layouts/BaseLayout.astro
@@ -97,7 +98,7 @@ Details and reduced-motion behaviour per effect are in [DESIGN](DESIGN.md#motion
 - **CSS first.** Keyframes use the app's motion tokens. No animation library ([MEMORY](MEMORY.md#why-there-is-no-motion-library)).
 - **Receipt printing:** `ReceiptPrinter.astro` hides the paper under `html.js` (set before first paint) and `landing.ts` adds `.is-printing` when a third is in view: four timed feed steps, the stamp lands, a 3 px thud. Reduced motion or no JS: printed and stamped.
 - **Scroll reveal:** `.reveal` in `base.css`, a CSS `view()` timeline (longhands, [MEMORY](MEMORY.md#the-css-minifier-breaks-scroll-driven-animations)), a rise only ([MEMORY](MEMORY.md#a-scroll-reveal-must-never-fade)).
-- **IntersectionObserver fallback:** [landing.ts](../src/scripts/landing.ts) presses stamps when half visible (except `data-press="manual"` ones, which their owner presses: the beta form's SEAT SAVED), and starts each receipt printer once it is a third in view. It also drives the "What should we eat?" demo. Without JS, stamps, receipt and a sample pick are shown statically.
+- **IntersectionObserver fallback:** [landing.ts](../src/scripts/landing.ts) presses stamps when half visible (except `data-press="manual"` ones, which their owner presses: the beta form's SEAT SAVED), and starts each receipt printer once it is a third in view. It also drives the "What are we having?" demo (called "What should we eat?" in the app until 2026-12-27). Without JS, stamps, receipt and a sample pick are shown statically.
 - **View Transitions:** cross-document `@view-transition { navigation: auto }` in `base.css` fades pages; the header has `view-transition-name: site-header`. No JS.
 - All of it sits behind `prefers-reduced-motion`.
 

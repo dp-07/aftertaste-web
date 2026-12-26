@@ -10,7 +10,8 @@
     "merged": "Code is on the app's work-branch. May be described as available in the app.",
     "parked": "Not built or deliberately parked. May only appear as 'coming later', and only with human approval.",
     "beta": "App-wide launch status (private beta, still cooking).",
-    "site-only": "Describes the website itself, or is editorial with no app feature behind it."
+    "site-only": "Describes the website itself, or is editorial with no app feature behind it.",
+    "built-unmerged": "Built and pushed on an app task branch, not yet merged into the app's work-branch. Shown on the site only on the owner's instruction; the website must not reach main before the app ships it."
   },
   "features": [
     {
@@ -101,7 +102,7 @@
       ],
       "website": [
         {
-          "where": "Home step 2 'Rate what you ate'",
+          "where": "Home step 2 'Rate what you had'",
           "file": "src/components/landing/Steps.astro"
         },
         {
@@ -180,7 +181,7 @@
     },
     {
       "id": "what-should-we-eat",
-      "app_feature": "'What should we eat?' card on Home: Pick for me picks from Want to try, own yes/maybe places and friends' 4+ places, favouring nearby; the result (v1.21-v1.22) is dish first: a Polaroid beside a green memory line ('Your favourite', 'One of your favourites', 'Loved by <name>'), the dish, 'at <Place>', category and distance; a Want to try place shows the place with the caption 'On your list'",
+      "app_feature": "'What are we having?' card (called 'What should we eat?' until the app's 2026-12-27 wording change, task/wording-type-gallery b2779fc; stored id what-should-we-eat unchanged) on Home: Pick for me picks from Want to try, own yes/maybe places and friends' 4+ places, favouring nearby; the result (v1.21-v1.22) is dish first: a Polaroid beside a green memory line ('Your favourite', 'One of your favourites', 'Loved by <name>'), the dish, 'at <Place>', category and distance; a Want to try place shows the place with the caption 'On your list'",
       "status": "merged",
       "app_sources": [
         "src/ui-v1/components/DecisionCard.tsx",
@@ -204,7 +205,8 @@
         "favours places near you",
         "one tap"
       ],
-      "evidence": "Merged into app work-branch: a298344 (home-explore-revamp)."
+      "evidence": "Merged into app work-branch: a298344 (home-explore-revamp).",
+      "notes": "2026-12-27: renamed on the site to 'What are we having?' (DecisionDemo title, /today block title, comments), following app task/wording-type-gallery @ ff03643 (pushed, not merged into the app's work-branch). Demo samples now come from src/config/demo.ts."
     },
     {
       "id": "todays-pick",
@@ -344,7 +346,67 @@
         "press and hold to favourite or open the place"
       ],
       "evidence": "Merged into app work-branch: f143445, 9cd1c8a, 52e871c (57cb5cb). Pinch not yet run on a device (feature-status).",
-      "notes": "2026-12-26: replica follows v1.17 (green On this day label) and v1.20 (brand rings, plain 1.5 px on the site)."
+      "notes": "2026-12-26: replica follows v1.17 (green On this day label) and v1.20 (brand rings, plain 1.5 px on the site). 2026-12-27: tiles and strip show demo-diary photos (src/config/demo.ts); copy says 'what you had'."
+    },
+    {
+      "id": "dish-type",
+      "app_feature": "Dish type on Add dish: a 'Type' row (Food, Drink, Dessert; Food by default) just above Diet; Drink with no diet preselects Veg; edit shows the stored type; the export carries type and diet; never sent to any AI",
+      "status": "built-unmerged",
+      "app_sources": [
+        "src/constants/dishKinds.ts",
+        "src/screens/addDish/AddDishScreen.tsx",
+        "src/utils/dishKindDiet.ts",
+        "supabase/migrations/20261226120000_dish_kind.sql",
+        "docs/reports/2026-12-27-task-wording-type-gallery.md"
+      ],
+      "website": [
+        {
+          "where": "/log #rate (DishTypeRow beside the DishCard, copy, FAQ 'What can I rate on a dish?')",
+          "file": "src/pages/log.astro"
+        },
+        {
+          "where": "Add dish Type and Diet replica",
+          "file": "src/components/app/DishTypeRow.astro"
+        },
+        {
+          "where": "/food-diary-no-calories (what you write down, FAQ)",
+          "file": "src/pages/food-diary-no-calories.astro"
+        }
+      ],
+      "claims": ["each dish is food, drink or dessert", "veg, non-veg or vegan stays a separate mark"],
+      "evidence": "App task/wording-type-gallery a267d3e (head ff03643), read with git show on 2026-12-27; pushed, not merged into the app's work-branch, migration not yet on prod.",
+      "notes": "Added at the owner's request (2026-12-27) ahead of the app merge. Do not promote the website to main before the app ships this (risk recorded in decisions 2026-12-27). The site does not claim the Veg preselect for drinks."
+    },
+    {
+      "id": "gallery-filters",
+      "app_feature": "Gallery filters: a Filters chip opens a sheet with Type (Food, Drink, Dessert) and Diet (Veg, Non-veg, Vegan) as multi-select chips (OR within a group), Taste 4+ ('Rated 4 or 5 for taste') and Must-try switches; groups combine (AND); live 'Show N photos', Clear all, removable chips, 'Nothing matches' with Clear filters; one filtered list feeds the grid, month counts, On this day and the viewer; filters are not saved",
+      "status": "built-unmerged",
+      "app_sources": [
+        "src/utils/galleryFilters.ts",
+        "src/screens/gallery/GalleryFilterSheet.tsx",
+        "src/screens/gallery/GalleryScreen.tsx",
+        "docs/reports/2026-12-27-task-wording-type-gallery.md"
+      ],
+      "website": [
+        {
+          "where": "/log #filters (working replica) and FAQ 'Can I find just the desserts in my Gallery?'",
+          "file": "src/pages/log.astro"
+        },
+        {
+          "where": "Filters sheet replica",
+          "file": "src/components/app/GalleryFilters.astro"
+        },
+        {
+          "where": "/remember-what-you-ordered #finding-it-again, /food-diary-no-calories #looking-back",
+          "file": "src/pages/remember-what-you-ordered.astro"
+        }
+      ],
+      "claims": [
+        "filter the Gallery by type, diet, Taste 4+ or Must-try",
+        "mix filters; Clear all shows every photo again"
+      ],
+      "evidence": "App task/wording-type-gallery 3353a17 (head ff03643), read with git show on 2026-12-27; pushed, not merged.",
+      "notes": "Replica omits the removable chips row and the scope chips; the sheet and its result grid are shown together. Same merge caveat as dish-type."
     },
     {
       "id": "receipt",
@@ -785,5 +847,5 @@
     "branch": "task/web-seo-20261206",
     "note": "Website-only change (no app sync): platform wording, descriptor titles, JSON-LD, three guides, FAQ blocks, founder block. See seo-report-20261206.md."
   },
-  "updated": "2026-12-26"
+  "updated": "2026-12-27"
 }
