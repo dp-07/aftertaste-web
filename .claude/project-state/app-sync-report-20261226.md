@@ -1,6 +1,6 @@
 # App sync report (2026-12-26)
 
-Branch `task/sync-app-20261226` (from `origin/work-branch` @ `7a22a19`). App repo (`APP_REPO_PATH` = the sibling `DishDiary` checkout, confirmed by the owner) clean, on `work-branch` @ `dbcbd11`. The last full feature sync was `7fc7f92` (2026-12-05); the 2026-12-24 run was legal only and left Digested, the 3-photo copy and the "Try out Today" rename out of scope. The app's 2026-12-25 production update holds `work-branch` up to `64a3e4b`; the three commits after it are docs only.
+Branch `task/digested-update` (from `origin/work-branch` @ `7a22a19`; the sync started on `task/sync-app-20261226`, but another session switched the shared checkout at 02:30, so every commit landed on `task/digested-update`; the owner approved it as one branch, with that session's `eaa48e3`, on 2026-12-26). App repo (`APP_REPO_PATH` = the sibling `DishDiary` checkout, confirmed by the owner) clean, on `work-branch` @ `dbcbd11`. The last full feature sync was `7fc7f92` (2026-12-05); the 2026-12-24 run was legal only and left Digested, the 3-photo copy and the "Try out Today" rename out of scope. The app's 2026-12-25 production update holds `work-branch` up to `64a3e4b`; the three commits after it are docs only.
 
 Merge status was taken from the app's `current-state.md` and the code on `work-branch`. Several `feature-status.md` headings still say "NOT merged" for work that `current-state.md` records as merged and published on 2026-12-25 (Digested for everyone, consent, app upgrade).
 
@@ -62,7 +62,7 @@ v1.14 (motion), v1.16 (floating tab bar), v1.18 (Places header), v1.19 (Button w
 3. **One data-use line on /taste-report.** "What we keep" says turning the report off deletes the report and dish labels; policy §8 adds Digested's AI-written lines. Proposed: "Turn it off in Profile and your current report, your dish labels and your Digested, with any lines the AI wrote, are deleted straight away. Digested then carries on with our own lines." Waits for the owner (a data-use statement beyond a verbatim sync).
 4. **App-side doc drift (for the app repo, not applied here):** `feature-status.md` headings for the 2026-12-24 work still say "NOT merged".
 
-## Applied (commits on `task/sync-app-20261226`)
+## Applied (commits on `task/digested-update`)
 
 | Commit    | Class        | What                                                                                                                                                               |
 | --------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

@@ -190,7 +190,7 @@ Owner feedback: one very long page, crammed, too many words, not intuitive. Bran
 - **`.claude/settings.local.json`** is untracked and git-ignored (it holds the local `APP_REPO_PATH`); the local file is kept.
 - **Rollback.** Cloudflare Pages dashboard → the project → Deployments → pick the last good production deployment → Rollback to this deployment (instant, no rebuild). Or revert the merge commit on `main` (`git revert -m 1 <merge sha>`, by the owner) and let Pages redeploy. If only the app's links matter, `/content-guidelines` can stay up; the older privacy and terms are in git history.
 
-## 2026-12-26 — App sync to `dbcbd11` (`task/sync-app-20261226`)
+## 2026-12-26 — App sync to `dbcbd11` (committed on `task/digested-update`; approved and merged with `eaa48e3`)
 
 - **App repo path.** `APP_REPO_PATH` was unset; the owner confirmed the sibling `DishDiary` checkout. Read-only throughout.
 - **Colour roles follow App UI v1.15 / v1.17.** Stars and Taste dots use `--rating`; Value dots, TRIED, DeltaStat up and green chips use the accent greens; `DietMark` (glyph + word, vegan leaf) replaces `DietaryMark`. `--herb*` and `--brown` are removed, as in the app. Decorative tints moved to the brand palette (`--g-leaf`, `--g-dough`). The site's word in `DietMark` is 12 px (app 10 px). The site's tinted friend initials are its own (the app now shows a user icon) and stay, on the new roles.

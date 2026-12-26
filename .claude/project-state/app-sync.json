@@ -186,7 +186,7 @@
     {
       "date": "2026-12-26",
       "kind": "sync: App UI v1.15-v1.22 colour roles and DietMark, Try out Today rename and v1.22 replica, Pick for me Polaroid, new /digested page, up to three dish photos, Gallery rings; notifications, currency conversion and a Digested data-use line left as STOP",
-      "task_branch": "task/sync-app-20261226",
+      "task_branch": "task/digested-update",
       "app_commit": "dbcbd1109f276336a3ba65277de4deb51affaede",
       "report": ".claude/project-state/app-sync-report-20261226.md"
     }

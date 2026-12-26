@@ -1,6 +1,6 @@
 # Current state (2026-11-13)
 
-- **2026-12-26:** app sync on `task/sync-app-20261226` (committed, not pushed, awaiting "approved"): App UI v1.15-v1.22 colour roles and `DietMark`, Try out Today rename and v1.22 replica, Pick for me Polaroid, new `/digested`, up to three dish photos, Gallery rings. Gates 13/13, axe clean, Lighthouse 100 everywhere. STOP items in `app-sync-report-20261226.md`.
+- **2026-12-26:** app sync committed on `task/digested-update` (with the Play-readiness session's `eaa48e3`), approved by the owner and merged into `work-branch`: App UI v1.15-v1.22 colour roles and `DietMark`, Try out Today rename and v1.22 replica, Pick for me Polaroid, new `/digested`, up to three dish photos, Gallery rings. Gates 13/13, axe clean, Lighthouse 100 everywhere. STOP items in `app-sync-report-20261226.md`.
 
 - **2026-12-24:** legal refresh on `task/legal-guidelines` (committed, not pushed): privacy and terms re-synced @ `16fc606` / `5b30305`, new `/content-guidelines` @ `16fc606` (0 TODOs, no Draft banner), effective date is the only date shown. See `active-work.md`.
 
