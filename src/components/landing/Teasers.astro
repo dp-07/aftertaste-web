@@ -1,11 +1,13 @@
 ---
 /**
  * Home teaser row (web revamp 2026-11-27): one card per feature page, each a
- * single link with a tiny token-built illustration (no screenshots, no stock).
- * Samples are invented. Hover lifts the card and tilts its illustration.
+ * single link with a tiny illustration built from tokens and demo-diary photos
+ * (src/config/demo.ts; invented places). Hover lifts the card and tilts its
+ * illustration.
  */
 import { features } from '../../config/features';
 import Thumb from '../app/Thumb.astro';
+import { dishes, places } from '../../config/demo';
 import Icon from '../ui/Icon.astro';
 ---
 
@@ -22,14 +24,14 @@ import Icon from '../ui/Icon.astro';
               {f.href === '/log' && (
                 <span class="mini-rows">
                   <span class="mini-row">
-                    <Thumb kind="sprout" class="mini-thumb" />
+                    <Thumb photo={dishes.dalMakhani.photo} size={20} decorative class="mini-thumb" />
                     <span class="mini-lines">
                       <span class="l1" />
                       <span class="l2" />
                     </span>
                   </span>
                   <span class="mini-row">
-                    <Thumb kind="noodle" class="mini-thumb" />
+                    <Thumb photo={dishes.cuttingChai.photo} size={20} decorative class="mini-thumb" />
                     <span class="mini-lines">
                       <span class="l1" />
                       <span class="l2" />
@@ -39,7 +41,7 @@ import Icon from '../ui/Icon.astro';
               )}
               {f.href === '/today' && (
                 <span class="mini-pick">
-                  <Thumb kind="mushroom" class="mini-photo" />
+                  <Thumb photo={places.pleat.photo} widths={[200, 400]} sizes="12rem" decorative class="mini-photo" />
                   <span class="mini-pill">TRY OUT TODAY</span>
                 </span>
               )}

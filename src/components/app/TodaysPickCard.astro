@@ -14,14 +14,14 @@
  * the old print out and drops the next one in, tilted the other way, and
  * announces it; the caption is today's date. Without JavaScript the first
  * place shows, with no caption, and the link is hidden. The buttons are drawn,
- * not buttons, and hidden from assistive tech. Every place is made up; food
- * glyphs stand in for photos.
+ * not buttons, and hidden from assistive tech. Every place is made up (demo
+ * diary, src/config/demo.ts). Only the first print loads with the page.
  */
 import Icon from '../ui/Icon.astro';
 import Polaroid from './Polaroid.astro';
 import Thumb from './Thumb.astro';
+import type { DemoPhoto } from '../../config/demo';
 
-type Kind = 'mushroom' | 'sprout' | 'noodle' | 'cinnamon';
 export interface Pick {
   name: string;
   /** Area and city, as the app prints them. */
@@ -34,7 +34,7 @@ export interface Pick {
   hours?: string;
   /** An own pick with a review: the sheet also offers "See rating". */
   own?: boolean;
-  kind: Kind;
+  photo: DemoPhoto;
 }
 
 interface Props {
@@ -57,7 +57,7 @@ const { picks, label } = Astro.props;
       <div class="pick" data-pick-panel hidden={n > 0 ? true : undefined}>
         <span class="print-wrap">
           <Polaroid class="print" rating={p.dish?.rating ?? null}>
-            <Thumb kind={p.kind} />
+            <Thumb photo={p.photo} widths={[340, 480, 680]} sizes="(width >= 30rem) 21rem, 70vw" priority={n === 0} />
           </Polaroid>
         </span>
         <div class="body">

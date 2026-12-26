@@ -3,23 +3,22 @@
  * The app's DishCard (SPEC): 88 px photo, name, taste and value as 5-dot
  * meters (Taste in the rating amber, Value in the accent green, v1.15 / v1.17),
  * mono price, the diet mark with its word, and the MUST-TRY stamp in the price row.
+ * Data comes from the demo diary (src/config/demo.ts).
  */
 import Stamp from '../brand/Stamp.astro';
 import DietMark from '../ui/DietMark.astro';
 import Thumb from './Thumb.astro';
+import { rupees, type DemoDish } from '../../config/demo';
 
 interface Props {
-  name: string;
-  taste: number;
-  value: number;
-  price: string;
-  diet: 'veg' | 'nonVeg' | 'vegan';
-  mustTry?: boolean;
-  kind?: 'mushroom' | 'sprout' | 'noodle' | 'cinnamon';
+  dish: DemoDish;
   /** The name's tag. A card right under a page's h1 passes 'p' so no heading level is skipped. */
   nameTag?: 'h3' | 'p';
+  /** Above the fold (a page head): load the photo straight away. */
+  eager?: boolean;
 }
-const { name, taste, value, price, diet, mustTry = false, kind = 'noodle', nameTag: Name = 'h3' } = Astro.props;
+const { dish, nameTag: Name = 'h3', eager = false } = Astro.props;
+const { name, taste, value, price, diet, mustTry = false, photo } = dish;
 const meters = [
   { label: 'Taste', n: taste },
   { label: 'Value', n: value },
@@ -27,7 +26,7 @@ const meters = [
 ---
 
 <article class="dish-card">
-  <Thumb kind={kind} class="dish-photo" />
+  <Thumb photo={photo} size={88} eager={eager} class="dish-photo" />
   <div class="body">
     <Name class="t-card-title">{name}</Name>
     <dl class="meters">
@@ -46,7 +45,7 @@ const meters = [
       ))}
     </dl>
     <div class="price-row">
-      <span class="t-mono">{price}</span>
+      <span class="t-mono">{rupees(price)}</span>
       <span class="marks">
         {mustTry && <Stamp variant="mustTry" size="sm" />}
         <DietMark kind={diet} />

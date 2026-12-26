@@ -16,6 +16,7 @@ import DishCard from '../components/app/DishCard.astro';
 import GalleryMock from '../components/app/GalleryMock.astro';
 import Receipt from '../components/brand/Receipt.astro';
 import InkLink from '../components/ui/InkLink.astro';
+import { dishes, places, receiptDishes, visitTotal, visits } from '../config/demo';
 import { site } from '../config/site';
 import { faqPageLd } from '../lib/schema';
 import type { FaqItem } from '../lib/schema';
@@ -30,13 +31,13 @@ const faq: FaqItem[] = [
   {
     q: 'Is it a diet or health app?',
     a: [
-      'No. It is a food diary for remembering what you ate and how it tasted. If you track food for health reasons, a calorie tracker is the right tool for that.',
+      'No. It is a food diary for remembering what you had and how it tasted. If you track food for health reasons, a calorie tracker is the right tool for that.',
     ],
   },
   {
     q: 'What do I write down for each dish?',
     a: [
-      'Up to three photos, a taste rating and a value rating out of 5, the price and a note. You can also mark it veg, non-veg or vegan and add quick tags.',
+      'Up to three photos, a taste rating and a value rating out of 5, the price and a note. You can also mark it food, drink or dessert, mark it veg, non-veg or vegan, and add quick tags.',
     ],
   },
   {
@@ -46,7 +47,7 @@ const faq: FaqItem[] = [
   {
     q: 'Is the taste report a calorie summary?',
     a: [
-      'No. It is an optional look at how you have eaten over the last 30 days: your go-to dishes, your rhythm, your best-value bite. It is off until you turn it on.',
+      'No. It is an optional look at what you have had over the last 30 days: your go-to dishes, your rhythm, your best-value bite. It is off until you turn it on.',
     ],
   },
 ];
@@ -56,7 +57,7 @@ const faq: FaqItem[] = [
   coffeeLink
   title="A food diary without calories"
   titleSuffix={site.descriptor}
-  description="A food diary for the taste of things, not the numbers. Aftertaste keeps the places you eat, the dishes you loved and what they cost, with no calorie counting."
+  description="A food diary for the taste of things, not the numbers. Aftertaste keeps the places you go, the dishes you loved and what they cost, with no calorie counting."
   jsonLd={[faqPageLd(faq)]}
 >
   <FeatureHead
@@ -65,17 +66,7 @@ const faq: FaqItem[] = [
     title="A food diary that doesn’t count calories."
     line="Some food diaries measure what you eat. Aftertaste keeps what it tasted like, so you can find the good bits again."
   >
-    <DishCard
-      slot="visual"
-      nameTag="p"
-      name="Cinnamon roll"
-      taste={5}
-      value={4}
-      price="₹120"
-      diet="veg"
-      mustTry
-      kind="cinnamon"
-    />
+    <DishCard slot="visual" nameTag="p" dish={dishes.cinnamonRoll} eager />
   </FeatureHead>
 
   <GuideSection id="two-kinds" title="Two kinds of food diary">
@@ -93,9 +84,9 @@ const faq: FaqItem[] = [
   <GuideSection id="what-you-write" title="What you write down instead">
     <p>
       You log the place, and every visit stays under it. For each dish you add up to three photos, a taste rating out of
-      5, a value rating out of 5, the price and a note to your future self. Each dish also carries a veg, non-veg or
-      vegan mark, and you can add quick tags such as spicy, sweet, shareable, overpriced or must-try. Here is how{' '}
-      <InkLink href="/log">logging a place and rating a dish</InkLink> works.
+      5, a value rating out of 5, the price and a note to your future self. Each dish is food, drink or dessert, carries
+      a veg, non-veg or vegan mark, and can take quick tags such as spicy, sweet, shareable, overpriced or must-try.
+      Here is how <InkLink href="/log">logging a place and rating a dish</InkLink> works.
     </p>
     <p>
       That is the whole diary. Nothing asks you to weigh anything or hit a target, and nothing turns a meal into a score
@@ -113,12 +104,13 @@ const faq: FaqItem[] = [
 
   <GuideSection id="looking-back" title="Looking back, no scoreboard">
     <p>
-      The Gallery keeps every dish photo in one mosaic, month by month. On this day shows what you ate on this date in
-      earlier months or years. It is a diary you will want to open, not one you have to feed.
+      The Gallery keeps every dish photo in one mosaic, month by month. On this day shows what you had on this date in
+      earlier months or years, and Filters find just the desserts or just your Taste 4+ plates. It is a diary you will
+      want to open, not one you have to feed.
     </p>
     <p>
-      If you want a summary, the optional <InkLink href="/taste-report">taste report</InkLink> looks at how you have
-      eaten over the last 30 days: your go-to dishes, your rhythm, your best-value bite. Our code works out every number
+      If you want a summary, the optional <InkLink href="/taste-report">taste report</InkLink> looks at what you have
+      had over the last 30 days: your go-to dishes, your rhythm, your best-value bite. Our code works out every number
       from your diary, and an AI model writes the short lines around them. The numbers are about your dishes, not your
       body. It is off until you turn it on. The report never sends your notes, photos or place names to the AI. The
       Digested lines that come with it can use a few place names;{' '}
@@ -128,16 +120,16 @@ const faq: FaqItem[] = [
       slot="visual"
       label="Example Gallery (sample photos)"
       onThisDay={[
-        { kind: 'noodle', when: '1 year ago', dish: 'Jhol momo' },
-        { kind: 'cinnamon', when: '3 months ago', dish: 'Cinnamon roll' },
+        { dish: dishes.dalMakhani, when: '1 month ago' },
+        { dish: dishes.cuttingChai, when: '2 months ago' },
       ]}
-      month="October"
+      month="November"
       count={14}
       tiles={[
-        { kind: 'noodle', tall: true },
-        { kind: 'sprout' },
-        { kind: 'cinnamon', wide: true, mustTry: true },
-        { kind: 'mushroom' },
+        { dish: dishes.jholMomo, tall: true },
+        { dish: dishes.jalebi },
+        { dish: dishes.samosa, wide: true },
+        { dish: dishes.gingerLemonTea },
       ]}
     />
   </GuideSection>
@@ -150,12 +142,12 @@ const faq: FaqItem[] = [
     </p>
     <Receipt
       slot="visual"
-      placeName="Clock Tower Tea Stall"
-      area="Dehradun"
-      date="14 Nov 2026"
-      dishes={[{ name: 'Cutting chai', rating: 5, value: 5, price: '₹40' }]}
-      total="₹40"
-      overall={5}
+      placeName={places[visits.kettleNov.place].name}
+      area={places[visits.kettleNov.place].city}
+      date={visits.kettleNov.date}
+      dishes={receiptDishes(visits.kettleNov.dishes)}
+      total={visitTotal(visits.kettleNov.dishes)}
+      overall={visits.kettleNov.overall}
     />
   </GuideSection>
 

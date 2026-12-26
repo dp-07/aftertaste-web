@@ -18,6 +18,9 @@ import Faq from '../components/support/Faq.astro';
 import DigestStory from '../components/app/DigestStory.astro';
 import DigestReceipt from '../components/app/DigestReceipt.astro';
 import DigestedRow from '../components/app/DigestedRow.astro';
+import { dishes, november as m, owner, places } from '../config/demo';
+
+const plate = (id: (typeof m.mostHad)[number]) => ({ name: dishes[id].name, place: places[dishes[id].place].name });
 
 const faq: FaqItem[] = [
   {
@@ -46,11 +49,11 @@ const faq: FaqItem[] = [
   titleSuffix={site.descriptor}
   jsonLd={[faqPageLd(faq)]}
   title="Digested"
-  description="Digested turns your last month into a short story: your eating style, a number to compare, your best bite and a dare. Everyone gets it once they’ve logged a visit."
+  description="Digested turns your last month into a short story: your food personality, a number to compare, your best bite and a dare. Everyone gets it once they’ve logged a visit."
 >
   <FeatureHead
     title="Your month, digested."
-    line="A short story of your last month: your eating style, a number to compare, your best bite and a dare for the week."
+    line="A short story of your last month: your food personality, a number to compare, your best bite and a dare for the week."
   >
     <DigestStory slot="visual" label="Example Digested story (sample month)" />
   </FeatureHead>
@@ -63,15 +66,11 @@ const faq: FaqItem[] = [
   >
     <DigestReceipt
       slot="visual"
-      owner="Alex"
-      month="November 2026"
-      stamp="SPICE CHASER"
-      dishes={[
-        { name: 'Jhol momo', place: 'Hill Road Momos' },
-        { name: 'Dal makhani', place: 'Banyan Tree Dhaba' },
-        { name: 'Cutting chai', place: 'Clock Tower Tea Stall' },
-      ]}
-      best={{ name: 'Jhol momo', place: 'Hill Road Momos' }}
+      owner={owner}
+      month={m.long}
+      stamp={m.style.toUpperCase()}
+      dishes={m.mostHad.map(plate)}
+      best={plate(m.bestBite)}
     />
   </Block>
 
@@ -80,7 +79,7 @@ const faq: FaqItem[] = [
     title="Nothing to turn on."
     line="Log a visit and Digested is yours. It updates itself when you open the app, and Profile marks a new month NEW."
   >
-    <DigestedRow slot="visual" month="November" style="Spice Chaser" dishes={14} />
+    <DigestedRow slot="visual" month={m.label} style={m.style} dishes={m.dishes} />
   </Block>
 
   <Faq items={faq} id="faq" title="Questions" />

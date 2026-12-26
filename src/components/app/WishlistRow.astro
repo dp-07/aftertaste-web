@@ -6,19 +6,20 @@
 import Stamp from '../brand/Stamp.astro';
 import Icon from '../ui/Icon.astro';
 import Thumb from './Thumb.astro';
+import type { DemoPhoto } from '../../config/demo';
 
 interface Props {
   name: string;
   meta: string;
   source: string;
-  kind: 'mushroom' | 'sprout' | 'noodle' | 'cinnamon';
+  photo: DemoPhoto;
   tried?: string;
 }
-const { name, meta, source, kind, tried } = Astro.props;
+const { name, meta, source, photo, tried } = Astro.props;
 ---
 
 <li class:list={['wish', { 'wish--tried': tried }]}>
-  <Thumb kind={kind} class="wish-photo" />
+  <Thumb photo={photo} size={64} class="wish-photo" />
   <div class="text">
     <p class="t-card-title name">{name}</p>
     <p class="t-mono muted">{tried ? `Tried ${tried} · ${meta}` : meta}</p>

@@ -1,11 +1,11 @@
 ---
 /**
- * The app's Polaroid (App UI v1.21, shared by the "What should we eat?" result
+ * The app's Polaroid (App UI v1.21, shared by the "What are we having?" result
  * and Try out Today): a paper frame with paper elevation, a square picture, an
  * italic caption under it, torn washi tape across the top, and an optional
  * rating pill on the picture's top right (scrim, cream mono number, mustard
- * star). Built from the site's tokens; the picture is the default slot (food
- * glyphs stand in for photos). The tilt is --tilt (default −3°, leaning left).
+ * star). Built from the site's tokens; the picture is the default slot (a
+ * demo-diary photo, see Thumb). The tilt is --tilt (default −3°, leaning left).
  * Decorative frame: the host labels the picture.
  */
 interface Props {
@@ -56,10 +56,6 @@ const { caption, rating = null, class: className } = Astro.props;
     inline-size: 100%;
     block-size: 100%;
     border-radius: 0;
-  }
-  .pic :global(.thumb .food) {
-    inline-size: 46%;
-    block-size: 46%;
   }
   .rate {
     position: absolute;

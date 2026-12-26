@@ -1,6 +1,6 @@
 ---
 /**
- * The app's Gallery (SPEC v1.10, v1.17 and v1.20), drawn with glyph tiles: the
+ * The app's Gallery (SPEC v1.10, v1.17 and v1.20), with demo-diary photos: the
  * "On this day" strip with its calendar and label in the accent green (v1.17),
  * a month section head (Prata month, mono count) and a mosaic of unequal tiles
  * with the Must-try stamp, each tile ringed in a brand colour muted with 20%
@@ -11,14 +11,14 @@
 import Stamp from '../brand/Stamp.astro';
 import Icon from '../ui/Icon.astro';
 import Thumb from './Thumb.astro';
+import type { DemoDish } from '../../config/demo';
 
-type Kind = 'mushroom' | 'sprout' | 'noodle' | 'cinnamon';
 interface Props {
   label: string;
-  onThisDay: Array<{ kind: Kind; when: string; dish: string }>;
+  onThisDay: Array<{ dish: DemoDish; when: string }>;
   month: string;
   count: number;
-  tiles: Array<{ kind: Kind; tall?: boolean; wide?: boolean; mustTry?: boolean }>;
+  tiles: Array<{ dish: DemoDish; tall?: boolean; wide?: boolean }>;
 }
 const { label, onThisDay, month, count, tiles } = Astro.props;
 ---
@@ -31,9 +31,9 @@ const { label, onThisDay, month, count, tiles } = Astro.props;
   <ul class="strip">
     {onThisDay.map((e) => (
       <li>
-        <Thumb kind={e.kind} class="strip-photo" />
+        <Thumb photo={e.dish.photo} size={140} class="strip-photo" />
         <span class="t-mono muted">{e.when}</span>
-        <span class="visually-hidden">: {e.dish}</span>
+        <span class="visually-hidden">: {e.dish.name}</span>
       </li>
     ))}
   </ul>
@@ -43,9 +43,9 @@ const { label, onThisDay, month, count, tiles } = Astro.props;
   </p>
   <div class="mosaic" aria-hidden="true">
     {tiles.map((t) => (
-      <span class:list={['tile', { 'tile--tall': t.tall, 'tile--wide': t.wide, 'tile--stamped': t.mustTry }]}>
-        <Thumb kind={t.kind} class="tile-photo" />
-        {t.mustTry && <Stamp variant="mustTry" size="sm" class="tile-stamp" />}
+      <span class:list={['tile', { 'tile--tall': t.tall, 'tile--wide': t.wide }]}>
+        <Thumb photo={t.dish.photo} size={t.wide ? 280 : 140} decorative class="tile-photo" />
+        {t.dish.mustTry && <Stamp variant="mustTry" size="sm" class="tile-stamp" />}
       </span>
     ))}
   </div>
@@ -132,20 +132,6 @@ const { label, onThisDay, month, count, tiles } = Astro.props;
     position: absolute;
     inset: 0;
     border-radius: var(--r-sm);
-  }
-  /* Fixed glyph sizes: a percentage height does not resolve inside the tile's grid. */
-  .tile :global(.tile-photo .food) {
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
-  }
-  .tile--tall :global(.tile-photo .food) {
-    inline-size: 3.75rem;
-    block-size: 3.75rem;
-  }
-  /* The stamp takes the start corner; the glyph moves to the end so they don't collide. */
-  .tile--stamped :global(.tile-photo) {
-    justify-items: end;
-    padding-inline-end: 12%;
   }
   .tile :global(.tile-stamp) {
     position: absolute;

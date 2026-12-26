@@ -1,0 +1,99 @@
+---
+/**
+ * Add dish's Type and Diet rows (app task/wording-type-gallery, 2026-12-27):
+ * a "Type" segmented control (Food, Drink, Dessert; Food is the default) just
+ * above Diet (Veg, Non-veg, Vegan). Drawn, not a form: one labelled image,
+ * showing the dish beside it. Demo data (src/config/demo.ts).
+ */
+import { dietLabel, dishTypeLabel, type DemoDish, type Diet, type DishType } from '../../config/demo';
+
+interface Props {
+  dish: DemoDish;
+}
+const { dish } = Astro.props;
+const types = Object.keys(dishTypeLabel) as DishType[];
+const diets = Object.keys(dietLabel) as Diet[];
+---
+
+<div
+  class="add-dish"
+  role="img"
+  aria-label={`Example Add dish form: Type ${dishTypeLabel[dish.type]}, Diet ${dietLabel[dish.diet]}`}
+>
+  <div class="field" aria-hidden="true">
+    <span class="t-label muted">Type</span>
+    <span class="segmented">
+      {types.map((t) => (
+        <span class:list={['seg', { on: t === dish.type }]}>{dishTypeLabel[t]}</span>
+      ))}
+    </span>
+  </div>
+  <div class="field" aria-hidden="true">
+    <span class="t-label muted">Diet</span>
+    <span class="diets">
+      {diets.map((d) => (
+        <span class:list={['diet', { on: d === dish.diet }]}>{dietLabel[d]}</span>
+      ))}
+    </span>
+  </div>
+</div>
+
+<style>
+  .add-dish {
+    display: grid;
+    gap: var(--s-12);
+    max-inline-size: 100%;
+    padding: var(--s-16);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    box-shadow: var(--elevation);
+  }
+  .field {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .segmented {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 3px;
+    border-radius: var(--r-pill);
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .seg {
+    display: grid;
+    place-items: center;
+    min-block-size: 36px;
+    padding-inline: var(--s-8);
+    border-radius: var(--r-pill);
+    color: var(--muted);
+    font-size: var(--fs-body-sm);
+    font-weight: 500;
+  }
+  .seg.on {
+    background: var(--raised);
+    color: var(--text);
+    box-shadow: var(--elevation);
+  }
+  .diets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-8);
+  }
+  .diet {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 32px;
+    padding-inline: var(--s-12);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    color: var(--text);
+    font-size: var(--fs-body-sm);
+    font-weight: 500;
+  }
+  .diet.on {
+    border-color: var(--primary-ink);
+    background: var(--primary-soft);
+    color: var(--primary-ink);
+  }
+</style>

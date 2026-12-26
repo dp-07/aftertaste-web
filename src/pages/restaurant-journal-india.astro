@@ -19,6 +19,7 @@ import PlaceList from '../components/app/PlaceList.astro';
 import FriendRow from '../components/app/FriendRow.astro';
 import WishlistRow from '../components/app/WishlistRow.astro';
 import InkLink from '../components/ui/InkLink.astro';
+import { dishes, friends, placeMeta, places } from '../config/demo';
 import { site } from '../config/site';
 import { faqPageLd } from '../lib/schema';
 import type { FaqItem } from '../lib/schema';
@@ -70,23 +71,22 @@ const faq: FaqItem[] = [
     crumb="Guide"
     crumbHref={null}
     title="A restaurant journal for cafés, dhabas and bakeries."
-    line="A place to keep every spot you have eaten at and every dish worth ordering again, with prices in ₹."
+    line="A place to keep every spot you have been to and every dish worth ordering again, with prices in ₹."
   >
     <PlaceList
       slot="visual"
       label="Example: searching for a place"
-      query="hill road"
+      query="rajpur road"
       items={[
-        { name: 'Hill Road Momos', meta: 'Restaurant · 450 m' },
-        { name: 'Banyan Tree Dhaba', meta: 'Dhaba · 540 m' },
-        { name: 'Hill Road Bakehouse', meta: 'Bakery · 1.1 km' },
+        { name: places.pleat.name, meta: placeMeta('pleat') },
+        { name: places.fernhouse.name, meta: placeMeta('fernhouse') },
       ]}
     />
   </FeatureHead>
 
   <GuideSection id="not-only-restaurants" title="Not only restaurants">
     <p>
-      A lot of the food worth remembering is not in a restaurant. It is the chai stall near the clock tower, the dhaba
+      A lot of the food worth remembering is not in a restaurant. It is the chai stall on your way to work, the dhaba
       you stop at on a long drive, the bakery with the cinnamon rolls you keep going back for. A restaurant journal that
       only knows restaurants misses most of them.
     </p>
@@ -120,12 +120,12 @@ const faq: FaqItem[] = [
       out of 5 next to the taste, and next time you know which ₹40 chai and which ₹400 dinner earned their place. See{' '}
       <InkLink href="/log#rate">how rating a dish works</InkLink>.
     </p>
-    <DishCard slot="visual" name="Jhol momo" taste={5} value={4} price="₹180" diet="nonVeg" mustTry kind="noodle" />
+    <DishCard slot="visual" dish={dishes.jholMomo} />
   </GuideSection>
 
-  <GuideSection id="all-your-meals" title="Everything you ate, in one place">
+  <GuideSection id="all-your-meals" title="Everything you had, in one place">
     <p>
-      Your dish photos go into the Gallery, month by month, and On this day throws back what you ate on this date in
+      Your dish photos go into the Gallery, month by month, and On this day throws back what you had on this date in
       earlier months or years. Open any place and you can see what you had, what it cost and whether you would go back.
       That is handy for the city you live in, and for the next one you visit.
     </p>
@@ -139,7 +139,7 @@ const faq: FaqItem[] = [
     <p>
       Good tips usually come from friends. Save a place you keep hearing about to your Want to try list, from search or
       from a friend’s diary. When you have been, it moves to Tried. If friends share their diaries, you can see where
-      they ate and their must-try dish, read-only.
+      they went and their must-try dish, read-only.
     </p>
     <p>
       Your own diary stays private unless you switch on sharing, and your notes, favourites and Want to try list stay
@@ -147,8 +147,19 @@ const faq: FaqItem[] = [
       those lists.
     </p>
     <ul class="rows" slot="visual" aria-label="Example Want to try and From friends rows">
-      <WishlistRow name="Little Ladoo Bakery" meta="Bakery · 800 m" source="From Ronnie’s diary" kind="cinnamon" />
-      <FriendRow friend="Meera" place="Banyan Tree Dhaba" rating={4} when="3 days ago" tone="mustard" />
+      <WishlistRow
+        name={places.fernhouse.name}
+        meta={placeMeta('fernhouse')}
+        source={`From ${friends.meera.name}’s diary`}
+        photo={places.fernhouse.photo}
+      />
+      <FriendRow
+        friend={friends.ronnie.name}
+        place={places.pleat.name}
+        rating={5}
+        when="Yesterday"
+        mustTry={dishes.jholMomo.name}
+      />
     </ul>
   </GuideSection>
 

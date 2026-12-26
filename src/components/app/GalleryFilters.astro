@@ -1,0 +1,330 @@
+---
+/**
+ * The app's Gallery Filters sheet (app task/wording-type-gallery, 2026-12-27),
+ * as a small working replica over the demo diary's photos: Type (Food, Drink,
+ * Dessert) and Diet (Veg, Non-veg, Vegan) as multi-select chips (any choice in
+ * a group matches), Taste 4+ ("Rated 4 or 5 for taste") and Must-try as
+ * switches; groups combine. The grid under the sheet shows the photos that
+ * pass, the sheet's "Show N photos" count follows, and with nothing left the
+ * app's "Nothing matches" state offers Clear filters.
+ *
+ * Enhanced by src/scripts/gallery-filters.ts. Without JavaScript the replica
+ * shows one preset (Food, Taste 4+) with its five photos, and the controls stay
+ * disabled. Every place and dish is made up (src/config/demo.ts).
+ */
+import Icon from '../ui/Icon.astro';
+import Thumb from './Thumb.astro';
+import { dietLabel, dishTypeLabel, dishes, type Diet, type DishType } from '../../config/demo';
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+
+const preset = { types: ['food'] as DishType[], diets: [] as Diet[], taste4: true, mustTry: false };
+const all = Object.values(dishes);
+const passes = (d: (typeof all)[number]) =>
+  (preset.types.length === 0 || preset.types.includes(d.type)) &&
+  (preset.diets.length === 0 || preset.diets.includes(d.diet)) &&
+  (!preset.taste4 || d.taste >= 4) &&
+  (!preset.mustTry || d.mustTry === true);
+const count = all.filter(passes).length;
+const showLabel = (n: number) => (n === 1 ? 'Show 1 photo' : `Show ${n} photos`);
+const groups = [
+  {
+    key: 'type',
+    title: 'Type',
+    options: (Object.keys(dishTypeLabel) as DishType[]).map((v) => ({
+      v,
+      label: dishTypeLabel[v],
+      on: preset.types.includes(v),
+    })),
+  },
+  {
+    key: 'diet',
+    title: 'Diet',
+    options: (Object.keys(dietLabel) as Diet[]).map((v) => ({ v, label: dietLabel[v], on: preset.diets.includes(v) })),
+  },
+];
+---
+
+<figure class="gf" aria-label={label} data-gallery-filters>
+  <div class="sheet">
+    <p class="t-card-title title">Filters</p>
+    {groups.map((g) => (
+      <div class="group" role="group" aria-labelledby={`gf-${g.key}`}>
+        <p id={`gf-${g.key}`} class="t-label muted">
+          {g.title}
+        </p>
+        <div class="chips">
+          {g.options.map((o) => (
+            <button
+              type="button"
+              class="chip"
+              aria-pressed={o.on ? 'true' : 'false'}
+              data-group={g.key}
+              data-value={o.v}
+              disabled
+            >
+              <Icon name="check" size={14} class="tick" />
+              {o.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+    <div class="rows">
+      <button
+        type="button"
+        class="row"
+        role="switch"
+        aria-checked={preset.taste4 ? 'true' : 'false'}
+        data-switch="taste4"
+        disabled
+      >
+        <span class="row-text">
+          <span class="row-title">Taste 4+</span>
+          <span class="t-body-sm muted">Rated 4 or 5 for taste</span>
+        </span>
+        <span class="track" aria-hidden="true">
+          <span class="knob"></span>
+        </span>
+      </button>
+      <button
+        type="button"
+        class="row"
+        role="switch"
+        aria-checked={preset.mustTry ? 'true' : 'false'}
+        data-switch="mustTry"
+        disabled
+      >
+        <span class="row-text">
+          <span class="row-title">Must-try</span>
+        </span>
+        <span class="track" aria-hidden="true">
+          <span class="knob"></span>
+        </span>
+      </button>
+    </div>
+    <div class="foot">
+      <button type="button" class="clear" data-clear disabled>
+        Clear all
+      </button>
+      <span class="show" aria-hidden="true" data-show>
+        {showLabel(count)}
+      </span>
+    </div>
+  </div>
+
+  <ul class="grid" aria-label="Matching photos">
+    {all.map((d) => (
+      <li
+        class="tile"
+        hidden={passes(d) ? undefined : true}
+        data-type={d.type}
+        data-diet={d.diet}
+        data-taste={d.taste}
+        data-must={String(d.mustTry === true)}
+      >
+        <Thumb photo={d.photo} size={128} class="tile-photo" />
+        <span class="visually-hidden">{d.name}</span>
+      </li>
+    ))}
+  </ul>
+  <div class="empty" data-empty hidden>
+    <p class="t-card-title">Nothing matches</p>
+    <button type="button" class="clear" data-clear disabled>
+      Clear filters
+    </button>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-gf-status></p>
+</figure>
+
+<style>
+  .gf {
+    display: grid;
+    gap: var(--s-12);
+    inline-size: min(100%, 26rem);
+    margin: 0;
+  }
+  .sheet {
+    display: grid;
+    gap: var(--s-16);
+    padding: var(--s-20);
+    border-radius: var(--r-xl);
+    background: var(--raised);
+    box-shadow: var(--elevation);
+  }
+  .title,
+  .group p {
+    margin: 0;
+  }
+  .group {
+    display: grid;
+    gap: var(--s-8);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-8);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-4);
+    min-block-size: var(--chip-h);
+    padding-inline: var(--s-16);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    background: var(--raised);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-body-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+  .chip :global(.tick) {
+    display: none;
+  }
+  .chip[aria-pressed='true'] {
+    border-color: var(--primary-ink);
+    background: var(--primary-soft);
+    color: var(--primary-ink);
+  }
+  .chip[aria-pressed='true'] :global(.tick) {
+    display: block;
+  }
+  .rows {
+    display: grid;
+    border-block: 1px solid var(--line);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-12);
+    min-block-size: 56px;
+    padding: var(--s-8) 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  .row + .row {
+    border-block-start: 1px solid var(--line);
+  }
+  .row-text {
+    display: grid;
+  }
+  .row-title {
+    font-weight: 500;
+  }
+  .track {
+    position: relative;
+    flex: none;
+    inline-size: 44px;
+    block-size: 26px;
+    border-radius: var(--r-pill);
+    background: var(--line-strong);
+    transition: background-color var(--dur-base) var(--ease-out);
+  }
+  .knob {
+    position: absolute;
+    inset-block-start: 3px;
+    inset-inline-start: 3px;
+    inline-size: 20px;
+    block-size: 20px;
+    border-radius: 50%;
+    background: var(--raised);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .row[aria-checked='true'] .track {
+    background: var(--btn-bg);
+  }
+  .row[aria-checked='true'] .knob {
+    transform: translateX(18px);
+  }
+  .foot {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s-8);
+  }
+  .clear,
+  .show {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--control-h);
+    padding-inline: var(--s-16);
+    border-radius: var(--r-pill);
+    font: inherit;
+    font-size: var(--fs-button);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .clear {
+    border: 1px solid var(--line-strong);
+    background: var(--raised);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .show {
+    background: var(--btn-bg);
+    color: var(--on-primary);
+  }
+  .chip:focus-visible,
+  .row:focus-visible,
+  .clear:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+  /* Without JavaScript the controls show the preset and do nothing. */
+  .gf button:disabled {
+    cursor: default;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tile[hidden] {
+    display: none;
+  }
+  .tile :global(.tile-photo) {
+    inline-size: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--r-sm);
+  }
+  .empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-12);
+    padding: var(--s-24) var(--s-16);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    text-align: center;
+  }
+  .empty[hidden] {
+    display: none;
+  }
+  .empty p {
+    margin: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chip,
+    .track,
+    .knob {
+      transition: none;
+    }
+  }
+</style>

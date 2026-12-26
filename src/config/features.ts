@@ -20,7 +20,7 @@ export const features: Feature[] = [
   {
     href: '/taste-report',
     label: 'Taste report',
-    line: 'A look at how you’ve eaten over the last 30 days. Off until you turn it on.',
+    line: 'A look at what you’ve had over the last 30 days. Off until you turn it on.',
   },
 ];
 
