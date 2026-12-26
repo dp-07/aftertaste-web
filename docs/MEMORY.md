@@ -166,6 +166,10 @@ Durable lessons so future sessions do not repeat mistakes. Each entry: what happ
 
 `Thumb` (the dish photo) never sizes itself: the host gives the slot a width and height or an aspect ratio, and the picture fills it with `object-fit: cover`, so the photo cannot shift the layout. Replica states that start hidden (another Try out Today pick, the other "What are we having?" samples, a later Digested card) are lazy `<img>`s inside `hidden` / `display: none` parents, so they download only when shown; switch them by toggling `hidden`, not opacity. The above-the-fold photo that is a page's LCP (the first Try out Today print on `/today`) needs `priority` (eager plus `fetchpriority="high"`): without it mobile LCP was 2.03 s, with it 1.81 s. Astro's `<Picture>` also writes a full-size JPEG fallback (1200 px) that modern browsers never download; that is expected. The old FoodMark glyph gotcha (percentage heights in grid tiles) went with FoodMark.
 
+## The compact scale and `.scale-classic` (2026-12-27)
+
+The type, inner spacing, radius and control tokens were made compact in `tokens.css`; `.scale-classic` re-declares the first values (and its own `font-size` / `line-height`, so inherited text does not pick up the compact body size). The header and beta banner carry the class, and `LegalPage` passes `classicScale` so `<body>` carries it on `/privacy`, `/terms` and `/content-guidelines`. A new token that changes size must be declared in both places, or those pages drift. Hard-coded sizes in shared components that appear on legal pages (the footer numerals, for example) were left alone for the same reason. Check with a pixel diff of before and after screenshots (the 2026-12-27 run: privacy and terms identical at 4 widths × 2 themes, header band identical on every page).
+
 ## Smaller gotchas
 
 - **Scoped styles and child components:** a class passed to a child component needs `:global()` in the parent's scoped style.

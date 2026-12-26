@@ -38,27 +38,29 @@ Each colour is one `light-dark(light, dark)` declaration. `:root` follows the sy
 
 ### Type
 
-| Role (CSS)                    | Face               | Size (web)                            |
-| ----------------------------- | ------------------ | ------------------------------------- |
-| `--fs-wordmark`               | Prata, glyphs      | clamp 4 → 10 rem                      |
-| `--fs-display`                | Prata 400          | clamp 2 → 3.75 rem, lh 1.1            |
-| `--fs-title`                  | Prata              | clamp 1.5 → 2 rem                     |
-| `--fs-card-title`             | Prata              | 1.25 rem                              |
-| `--fs-heading`                | DM Sans 600        | 1.125 rem                             |
-| `--fs-body` / `--fs-lede`     | DM Sans 400        | clamp 1 → 1.125 rem / 1.125 → 1.5 rem |
-| `--fs-body-sm`, `--fs-button` | DM Sans            | 0.875 rem, 1 rem (500)                |
-| `--fs-label`                  | DM Sans 500, upper | 0.75 rem, tracking 0.1 em             |
-| `--fs-mono`                   | DM Mono            | 0.8125 rem                            |
+Compact scale since 2026-12-27 (owner: pages felt crowded). The first scale is kept in `.scale-classic` (tokens.css), which the site header, the beta banner and the legal pages (`LegalPage` sets it on `<body>`) use, so they look exactly as before. Body never goes under 16 px on phones, labels never under 12 px.
+
+| Role (CSS)                    | Face               | Size (web), compact                 | Classic (header, legal)               |
+| ----------------------------- | ------------------ | ----------------------------------- | ------------------------------------- |
+| `--fs-wordmark`               | Prata, glyphs      | clamp 3.25 → 7.75 rem               | clamp 4 → 10 rem                      |
+| `--fs-display`                | Prata 400          | clamp 1.625 → 2.875 rem, lh 1.1     | clamp 2 → 3.75 rem                    |
+| `--fs-title`                  | Prata              | clamp 1.25 → 1.625 rem              | clamp 1.5 → 2 rem                     |
+| `--fs-card-title`             | Prata              | 1.125 rem                           | 1.25 rem                              |
+| `--fs-heading`                | DM Sans 600        | 1 rem                               | 1.125 rem                             |
+| `--fs-body` / `--fs-lede`     | DM Sans 400        | clamp 1 → 1.0625 rem / 1 → 1.25 rem | clamp 1 → 1.125 rem / 1.125 → 1.5 rem |
+| `--fs-body-sm`, `--fs-button` | DM Sans            | 0.8125 rem, 0.9375 rem (500)        | 0.875 rem, 1 rem                      |
+| `--fs-label`                  | DM Sans 500, upper | 0.75 rem, tracking 0.1 em           | same                                  |
+| `--fs-mono`                   | DM Mono            | 0.75 rem                            | 0.8125 rem                            |
 
 ### Space, radius, motion
 
-| Group     | Tokens                                                                                                                                                                                                         |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Space     | `--s-4` … `--s-40` (0.25–2.5 rem); fluid `--gutter` (20 → 48 px), `--space-section` (4.5 → 10 rem), `--space-block`; `--measure` 34 rem, `--page-max` 84 rem                                                   |
-| Radius    | `--r-sm` 8, `--r-md` 14, `--r-lg` 20, `--r-xl` 28, `--r-pill` 999 px; `--control-h` 52, `--touch` 44                                                                                                           |
-| Motion    | `--dur-fast/base/slow` 120/200/320 ms; `--ease-out`, `--ease-enter`, `--ease-standard`, `--ease-press` (0.3, 1.3, 0.5, 1); `--press-scale` 0.97; `--stagger` 40 ms; `--enter-y` 8 px                           |
-| Elevation | `--elevation`: one soft shadow in light; no shadow and a 1 px line in dark. `--elevation-paper` (v1.17): inset top highlight, soft warm shadow, hairline; hero cards only (Polaroid, taste report, place card) |
-| Pattern   | `--pattern-opacity` 0.1: the app's `balanced` paper-pattern opacity (v1.10). Mirrored for parity; no site object carries the pattern since v1.12 retired the printed Today's pick card                         |
+| Group     | Tokens                                                                                                                                                                                                                                                                                                                                                                                |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Space     | `--s-4` … `--s-40` (compact: 4, 8, 10, 14, 16, 20, 26, 32 px; classic: 0.25–2.5 rem), the inner spacing of cards, demos and controls; fluid `--gutter` (20 → 48 px), `--space-section` (4.5 → 10 rem) and `--space-block` unchanged, so sections keep their room; `--measure` 34 rem, `--page-max` 84 rem; replica widths `--mock-w` 23 rem, `--mock-w-wide` 25 rem (classic 26 / 28) |
+| Radius    | `--r-sm` 8, `--r-md` 14, `--r-lg` 16 (classic 20), `--r-xl` 22 (classic 28), `--r-pill` 999 px; `--control-h` 44 (classic 52), `--chip-h` 34 (interactive chips 44 on touch), `--icon-tile` 32, `--touch` 44                                                                                                                                                                          |
+| Motion    | `--dur-fast/base/slow` 120/200/320 ms; `--ease-out`, `--ease-enter`, `--ease-standard`, `--ease-press` (0.3, 1.3, 0.5, 1); `--press-scale` 0.97; `--stagger` 40 ms; `--enter-y` 8 px                                                                                                                                                                                                  |
+| Elevation | `--elevation`: one soft shadow in light; no shadow and a 1 px line in dark. `--elevation-paper` (v1.17): inset top highlight, soft warm shadow, hairline; hero cards only (Polaroid, taste report, place card)                                                                                                                                                                        |
+| Pattern   | `--pattern-opacity` 0.1: the app's `balanced` paper-pattern opacity (v1.10). Mirrored for parity; no site object carries the pattern since v1.12 retired the printed Today's pick card                                                                                                                                                                                                |
 
 ## Contrast deviations from the app
 

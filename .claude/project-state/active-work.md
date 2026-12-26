@@ -1,3 +1,9 @@
+# Active work: compact type and components (`task/digested-update`, 2026-12-27) — pushed for a preview, awaiting "approved"
+
+Shared tokens made compact (type, inner spacing, radius, controls, replica widths), `.scale-classic` keeps the header, banner and legal pages exactly as before, a few replica headline and photo sizes follow, 44 px touch rows on `/support` topics and the 404 link, `/patron` linked only from the 404 (gate). Before and after screenshots of all 15 pages × 4 widths × 2 themes in `reports/before` and `reports/after` (git-ignored). Decisions 2026-12-27.
+
+---
+
 # Active work: demo diary, photos and app wording (`task/digested-update`, 2026-12-27) — pushed for a preview, awaiting "approved"
 
 On top of the 11 commits already on the branch (the approved 2026-12-26 sync and `eaa48e3`; merged into `work-branch` at `b753787`). Demo diary and photos (`src/config/demo.ts`, `src/assets/demo/`, `docs/DEMO-PHOTOS.md`), `Thumb` is now a real photo, `FoodMark` removed, `GalleryFilters` and `DishTypeRow` replicas, wording from the app's unmerged `task/wording-type-gallery` @ `ff03643`, no `/patron` link on `/` (gate extended). Nothing merged: `work-branch` needs a new `--no-ff` merge after "approved". Do not promote to `main` before the app merges and ships dish type and Gallery filters. Decisions 2026-12-27.
