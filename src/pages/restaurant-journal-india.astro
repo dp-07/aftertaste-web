@@ -61,7 +61,6 @@ const faq: FaqItem[] = [
 ---
 
 <BaseLayout
-  coffeeLink
   title="A restaurant journal for India"
   titleSuffix={site.descriptor}
   description="A private restaurant journal for cafés, dhabas and bakeries, with prices in ₹ and a Near you list. Keep every place you have eaten and every dish worth ordering again."
@@ -183,7 +182,7 @@ const faq: FaqItem[] = [
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-8);
-    inline-size: min(100%, 28rem);
+    inline-size: min(100%, var(--mock-w-wide));
     margin: 0;
     padding: 0;
     list-style: none;

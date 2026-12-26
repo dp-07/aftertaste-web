@@ -57,7 +57,7 @@ const { picks, label } = Astro.props;
       <div class="pick" data-pick-panel hidden={n > 0 ? true : undefined}>
         <span class="print-wrap">
           <Polaroid class="print" rating={p.dish?.rating ?? null}>
-            <Thumb photo={p.photo} widths={[340, 480, 680]} sizes="(width >= 30rem) 21rem, 70vw" priority={n === 0} />
+            <Thumb photo={p.photo} widths={[320, 480, 640]} sizes="(width >= 30rem) 17rem, 64vw" priority={n === 0} />
           </Polaroid>
         </span>
         <div class="body">
@@ -113,7 +113,7 @@ const { picks, label } = Astro.props;
 
 <style>
   .sheet {
-    inline-size: min(100%, 26rem);
+    inline-size: min(100%, var(--mock-w));
     margin: 0;
     padding: 0 var(--s-20) var(--s-16);
     border-radius: var(--r-xl);
@@ -162,7 +162,7 @@ const { picks, label } = Astro.props;
   }
   .print-wrap {
     display: block;
-    inline-size: min(82%, 400px);
+    inline-size: min(74%, 320px);
     margin: var(--s-16) auto 0;
   }
   .print-wrap :global(.print) {
@@ -171,7 +171,7 @@ const { picks, label } = Astro.props;
   .back-print {
     align-self: start;
     justify-self: center;
-    inline-size: min(82%, 400px);
+    inline-size: min(74%, 320px);
     aspect-ratio: 1 / 1.13;
     margin-block-start: var(--s-16);
     background: color-mix(in srgb, var(--polaroid-paper), var(--line-strong) 60%);
@@ -188,7 +188,7 @@ const { picks, label } = Astro.props;
   }
   .name {
     font-family: var(--font-display);
-    font-size: 1.75rem;
+    font-size: 1.375rem;
     line-height: 1.15;
     color: var(--text);
   }

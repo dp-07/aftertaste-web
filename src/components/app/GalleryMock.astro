@@ -55,7 +55,7 @@ const { label, onThisDay, month, count, tiles } = Astro.props;
   .gallery {
     display: grid;
     gap: var(--s-12);
-    max-inline-size: 28rem;
+    max-inline-size: var(--mock-w-wide);
     padding: var(--s-16);
     border-radius: var(--r-lg);
     background: var(--surface);
@@ -96,7 +96,7 @@ const { label, onThisDay, month, count, tiles } = Astro.props;
   .mosaic {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: 4.5rem;
+    grid-auto-rows: 4rem;
     grid-auto-flow: dense;
     gap: 4px;
   }

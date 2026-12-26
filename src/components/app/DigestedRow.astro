@@ -37,7 +37,7 @@ const { month, style, dishes } = Astro.props;
     display: flex;
     align-items: center;
     gap: var(--s-12);
-    inline-size: min(100%, 24rem);
+    inline-size: min(100%, calc(var(--mock-w) - 1.5rem));
     padding: var(--s-16);
     border-radius: var(--r-lg);
     background: var(--surface);

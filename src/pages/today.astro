@@ -42,7 +42,6 @@ const faq: FaqItem[] = [
 ---
 
 <BaseLayout
-  coffeeLink
   titleSuffix={site.descriptor}
   jsonLd={[faqPageLd(faq)]}
   title="Try out Today"
@@ -165,7 +164,7 @@ const faq: FaqItem[] = [
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-8);
-    inline-size: min(100%, 28rem);
+    inline-size: min(100%, var(--mock-w-wide));
     margin: 0;
     padding: 0;
     list-style: none;
