@@ -1,21 +1,66 @@
 ---
 /**
  * "What should we eat?" — the app's DecisionCard as a small working demo.
- * "Pick for me" reveals one of a few sample places with the app's reveal
- * (scale 1.08 → 1, −3° → 0, fade, 320 ms). The result is announced through a
- * polite live region. Without JS the first sample is shown and the button is
- * hidden. Logic: src/scripts/landing.ts.
+ * "Pick for me" reveals one of a few sample picks as the app's v1.22 result:
+ * dish first, a Polaroid (48% of the row) beside the words, a small green
+ * memory line ("Your favourite", "Loved by Ronnie") above the dish, "at
+ * <Place>" in italic, then the meta line. A Want to try place has no dish or
+ * memory line; its caption says "On your list". The Polaroid drops in (app
+ * POLAROID_* timings: from 16 px above and −6°, 400 ms); reduced motion fades.
+ * The result is announced through a polite live region. Without JS the first
+ * sample is shown and the button is hidden. Logic: src/scripts/landing.ts.
  */
 import FoodMark from '../brand/FoodMark.astro';
 import Loader from '../brand/Loader.astro';
 import Icon from '../ui/Icon.astro';
+import Polaroid from '../app/Polaroid.astro';
 
 const samples = [
-  { name: 'Hill Road Momos', meta: 'Restaurant · 1.2 km', reason: 'From your Want to try', kind: 'mushroom' },
-  { name: 'Banyan Tree Dhaba', meta: 'Dhaba · 3.4 km', reason: 'One of your favourites', kind: 'sprout' },
-  { name: 'Little Ladoo Bakery', meta: 'Bakery · 800 m', reason: 'Loved by Ronnie', kind: 'cinnamon' },
-  { name: 'Saffron & Salt', meta: 'Restaurant · 2.1 km', reason: 'From your Want to try', kind: 'noodle' },
-  { name: 'Mosaic Café', meta: 'Café · 650 m', reason: 'One of your favourites', kind: 'sprout' },
+  {
+    title: 'Hill Road Momos',
+    at: '',
+    meta: 'Restaurant, 1.2 km',
+    memory: '',
+    caption: 'On your list',
+    rating: 0,
+    kind: 'mushroom',
+  },
+  {
+    title: 'Dal makhani',
+    at: 'Banyan Tree Dhaba',
+    meta: 'Dhaba, 3.4 km',
+    memory: 'Your favourite',
+    caption: 'March',
+    rating: 5,
+    kind: 'sprout',
+  },
+  {
+    title: 'Cinnamon roll',
+    at: 'Little Ladoo Bakery',
+    meta: 'Bakery, 800 m',
+    memory: 'Loved by Ronnie',
+    caption: 'via Ronnie · November',
+    rating: 5,
+    kind: 'cinnamon',
+  },
+  {
+    title: 'Saffron & Salt',
+    at: '',
+    meta: 'Restaurant, 2.1 km',
+    memory: '',
+    caption: 'On your list',
+    rating: 0,
+    kind: 'noodle',
+  },
+  {
+    title: 'Cold coffee',
+    at: 'Mosaic Café',
+    meta: 'Café, 650 m',
+    memory: 'Your favourite',
+    caption: 'October',
+    rating: 4,
+    kind: 'sprout',
+  },
 ] as const;
 const first = samples[0];
 ---
@@ -29,20 +74,27 @@ const first = samples[0];
   </div>
   <p class="t-body-sm muted idle-copy">We'll pick from your list, your favourites and friends' top spots.</p>
 
-  <div class="pick" data-pick data-kind={first.kind}>
-    <span class="photo">
-      <FoodMark kind="mushroom" />
-      <FoodMark kind="sprout" />
-      <FoodMark kind="noodle" />
-      <FoodMark kind="cinnamon" />
+  <div class="pick" data-pick data-kind={first.kind} data-rated={String(first.rating > 0)}>
+    <span class="print">
+      <Polaroid caption={first.caption} rating={first.rating || 5}>
+        <span class="photo">
+          <FoodMark kind="mushroom" />
+          <FoodMark kind="sprout" />
+          <FoodMark kind="noodle" />
+          <FoodMark kind="cinnamon" />
+        </span>
+      </Polaroid>
     </span>
     <span class="pick-text">
-      <span class="t-label reason" data-reason>
-        {first.reason}
-      </span>{' '}
+      <span class="memory" data-memory hidden={first.memory ? undefined : true}>
+        {first.memory}
+      </span>
       <span class="t-card-title name" data-name>
-        {first.name}
-      </span>{' '}
+        {first.title}
+      </span>
+      <span class="at" data-at hidden={first.at ? undefined : true}>
+        at <span data-at-place>{first.at}</span>
+      </span>
       <span class="t-mono muted" data-meta>
         {first.meta}
       </span>
@@ -91,11 +143,19 @@ const first = samples[0];
   .pick {
     display: flex;
     align-items: center;
-    gap: var(--s-12);
-    padding: var(--s-12);
-    border: 1px solid var(--line);
-    border-radius: var(--r-md);
-    background: var(--bg);
+    gap: var(--s-16);
+    padding-block: var(--s-12) var(--s-4);
+  }
+
+  .print {
+    display: block;
+    flex: 0 0 48%;
+    min-inline-size: 0;
+  }
+
+  /* A Want to try place has no dish, so no rating on the picture. */
+  .pick[data-rated='false'] :global([data-polaroid-rate]) {
+    display: none;
   }
 
   /* With JS: hidden until the first pick, so the button does the reveal. */
@@ -110,17 +170,13 @@ const first = samples[0];
   .photo {
     display: grid;
     place-items: center;
-    inline-size: 64px;
-    block-size: 64px;
-    border-radius: var(--r-md);
     background: var(--primary-soft);
-    flex: none;
   }
 
   .photo :global(.food) {
     grid-area: 1 / 1;
-    inline-size: 40px;
-    block-size: 40px;
+    inline-size: 46%;
+    block-size: 46%;
     display: none;
   }
 
@@ -132,41 +188,69 @@ const first = samples[0];
   }
 
   .pick[data-kind='sprout'] .photo {
-    background: var(--herb-soft);
+    background: var(--accent-green-tint);
   }
   .pick[data-kind='noodle'] .photo {
     background: color-mix(in srgb, var(--mustard) 22%, var(--surface));
   }
   .pick[data-kind='cinnamon'] .photo {
-    background: color-mix(in srgb, var(--brown) 20%, var(--surface));
+    background: color-mix(in srgb, var(--g-dough) 20%, var(--surface));
   }
 
   .pick-text {
     display: grid;
-    gap: 2px;
+    gap: var(--s-4);
     min-inline-size: 0;
+    overflow-wrap: break-word;
   }
 
-  .reason {
-    color: var(--primary-ink);
+  .pick-text [hidden] {
+    display: none;
+  }
+
+  .memory {
+    color: var(--accent-green);
+    font-size: var(--fs-body-sm);
+    font-weight: 500;
+  }
+
+  .at {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* Narrow cards: the Polaroid moves above the words rather than squeezing a word. */
+  @media (max-width: 22rem) {
+    .pick {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .print {
+      inline-size: min(70%, 14rem);
+      margin-inline: auto;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .pick.is-revealing {
-      animation: reveal var(--dur-slow) var(--ease-out) both;
+    .pick.is-revealing .print {
+      animation: reveal 400ms var(--ease-out) both;
+    }
+    .pick.is-revealing .pick-text {
+      animation: fade 200ms var(--ease-out) 150ms both;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .pick.is-revealing {
-      animation: fade var(--dur-base) linear both;
+      animation: fade 120ms linear both;
     }
   }
 
   @keyframes reveal {
     from {
       opacity: 0;
-      transform: scale(1.08) rotate(-3deg);
+      transform: translateY(-16px) rotate(-3deg);
     }
   }
 

@@ -1,0 +1,74 @@
+---
+/**
+ * The app's DietMark (App UI v1.17, replaces DietaryMark): the glyph always with
+ * its word, in the same ink, so the meaning never rests on colour. Veg = square
+ * outline + dot, non-veg = square outline + triangle, vegan = a leaf. The word
+ * is 12 px here (the app uses 10 px; the site keeps 12 px as its smallest text).
+ */
+interface Props {
+  kind: 'veg' | 'nonVeg' | 'vegan';
+}
+const { kind } = Astro.props;
+const WORDS = { veg: 'VEG', nonVeg: 'NON-VEG', vegan: 'VEGAN' } as const;
+const LABELS = { veg: 'Vegetarian', nonVeg: 'Non-vegetarian', vegan: 'Vegan' } as const;
+---
+
+<span class:list={['diet', `diet--${kind}`]} role="img" aria-label={LABELS[kind]}>
+  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+    {kind === 'vegan' ? (
+      <>
+        <path class="fill" d="M2.6 13.4C2.2 7.4 6.2 2.8 13.4 2.6C13.8 8.8 9.4 13.4 2.6 13.4Z" />
+        <path class="vein" d="M3.4 12.6 8.8 7.2" />
+      </>
+    ) : (
+      <>
+        <rect x="1" y="1" width="14" height="14" rx="2.5" stroke-width="1.5" />
+        {kind === 'veg' ? (
+          <circle class="fill" cx="8" cy="8" r="3.5" />
+        ) : (
+          <path class="fill" d="M8 4.2 L11.8 11 H4.2 Z" />
+        )}
+      </>
+    )}
+  </svg>
+  <span class="word" aria-hidden="true">
+    {WORDS[kind]}
+  </span>
+</span>
+
+<style>
+  .diet {
+    --ink: var(--diet-veg);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+    color: var(--ink);
+  }
+  .diet--nonVeg {
+    --ink: var(--diet-non-veg);
+  }
+  svg {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+  rect {
+    fill: none;
+    stroke: var(--ink);
+  }
+  .fill {
+    fill: var(--ink);
+  }
+  .vein {
+    fill: none;
+    stroke: var(--surface);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+  }
+  .word {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    line-height: 1;
+    letter-spacing: 0.08em;
+  }
+</style>

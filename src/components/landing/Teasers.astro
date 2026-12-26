@@ -40,7 +40,7 @@ import Icon from '../ui/Icon.astro';
               {f.href === '/today' && (
                 <span class="mini-pick">
                   <Thumb kind="mushroom" class="mini-photo" />
-                  <span class="mini-pill">TODAY’S PICK</span>
+                  <span class="mini-pill">TRY OUT TODAY</span>
                 </span>
               )}
               {f.href === '/receipt' && (
@@ -51,6 +51,19 @@ import Icon from '../ui/Icon.astro';
                   <span class="r-line w70" />
                   <span class="r-rule" />
                   <span class="r-stamp">LOGGED</span>
+                </span>
+              )}
+              {f.href === '/digested' && (
+                <span class="mini-story">
+                  <span class="s-bars">
+                    <span class="s-bar on" />
+                    <span class="s-bar on" />
+                    <span class="s-bar" />
+                  </span>
+                  <span class="s-stamp">
+                    <span>SPICE</span>
+                    <span>CHASER</span>
+                  </span>
                 </span>
               )}
               {f.href === '/taste-report' && (
@@ -302,16 +315,61 @@ import Icon from '../ui/Icon.astro';
     opacity: 0.5;
   }
 
+  .mini-story {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    inline-size: 70%;
+  }
+  .s-bars {
+    display: flex;
+    gap: 3px;
+    inline-size: 100%;
+  }
+  .s-bar {
+    flex: 1;
+    block-size: 3px;
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+  .s-bar.on {
+    background: var(--primary);
+  }
+  .s-stamp {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    inline-size: 58%;
+    aspect-ratio: 1;
+    border: 2px solid var(--primary-ink);
+    border-radius: 50%;
+    outline: 1px solid var(--primary-ink);
+    outline-offset: -5px;
+    color: var(--primary-ink);
+    font-size: 6px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    transform: rotate(-6deg);
+  }
+
+  /* Five cards: two columns with the last one full width, then one row of five on wide screens. */
   @media (width >= 40rem) {
     .cards {
       grid-template-columns: repeat(2, 1fr);
+    }
+    .cards > li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
   }
 
   @media (width >= 64rem) {
     .cards {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: var(--s-16);
+    }
+    .cards > li:last-child:nth-child(odd) {
+      grid-column: auto;
     }
     .card {
       grid-template-columns: 1fr;

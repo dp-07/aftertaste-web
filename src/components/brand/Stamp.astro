@@ -3,8 +3,8 @@
  * Ink stamps from the app:
  *   placeStrong  RECOMMENDED · WOULD RETURN (VerdictStamp; stacks at `sm`)
  *   mustTry      MUST-TRY
- *   tried        TRIED (herb ink; a status mark, not a verdict)
- *   todaysPick   TODAY'S PICK (the app-open card, v1.10)
+ *   tried        TRIED (accent green, v1.17; a status mark, not a verdict)
+ *   todaysPick   TRY OUT TODAY (renamed from TODAY'S PICK in the app, 2026-12-24)
  *   logged       LOGGED + date (the receipt stamp, −12°, 0.88 opacity)
  *   seat         SEAT SAVED (the beta form's confirmation; site only)
  *   later        COMING LATER (features that are not built yet; site only)
@@ -35,7 +35,7 @@ const copy = {
   placeStrong: { lines: ['RECOMMENDED', 'WOULD RETURN'], label: 'Recommended, would return' },
   mustTry: { lines: ['MUST-TRY'], label: 'Must-try' },
   tried: { lines: ['TRIED'], label: 'Tried' },
-  todaysPick: { lines: ['TODAY’S PICK'], label: 'Today’s pick' },
+  todaysPick: { lines: ['TRY OUT TODAY'], label: 'Try out Today' },
   logged: { lines: ['LOGGED'], label: `Logged ${date}`.trim() },
   seat: { lines: ['SEAT SAVED'], label: 'Seat saved' },
   later: { lines: ['COMING LATER'], label: 'Coming later' },
@@ -91,7 +91,7 @@ const lines = variant === 'placeStrong' && size !== 'sm' ? [copy.lines.join(' ·
   }
 
   .stamp--tried {
-    --ink: var(--herb);
+    --ink: var(--accent-green);
   }
 
   .stamp-inner {

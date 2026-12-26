@@ -1,6 +1,7 @@
 ---
 /**
- * /today (web revamp 2026-11-27): Today's pick, What should we eat? (Pick for
+ * /today (web revamp 2026-11-27): Try out Today (Today's pick until the app's
+ * 2026-12-24 rename), What should we eat? (Pick for
  * me), Want to try and From friends: the ways Aftertaste helps you choose.
  * Claims mapped in sync/feature-map.json (todays-pick, what-should-we-eat,
  * want-to-try, from-friends).
@@ -20,12 +21,12 @@ import FriendRow from '../components/app/FriendRow.astro';
 
 const faq: FaqItem[] = [
   {
-    q: 'Where does Today’s pick come from?',
+    q: 'Where does Try out Today come from?',
     a: ['One place from your Want to try list, a place you would go back to, or a friend’s favourite.'],
   },
   {
     q: 'Does the pick change during the day?',
-    a: ['It stays the same all day. You can open the place, say not today, or ask for another pick.'],
+    a: ['It stays the same all day. You can head there with Take me there, or ask for another pick.'],
   },
   {
     q: 'Will it keep picking the same place?',
@@ -42,37 +43,44 @@ const faq: FaqItem[] = [
   coffeeLink
   titleSuffix={site.descriptor}
   jsonLd={[faqPageLd(faq)]}
-  title="Today’s pick"
-  description="Today’s pick hands you one place a day from your own lists. Can’t decide? Pick for me answers the group chat in one tap."
+  title="Try out Today"
+  description="Try out Today hands you one place a day from your own lists. Can’t decide? Pick for me answers the group chat in one tap."
 >
   <FeatureHead
     title="One place a day, picked for you."
-    line="Open Today’s pick in the app: one place from your list, a spot you’d go back to, or a friend’s fave."
+    line="Open Try out Today in the app: one place from your list, a spot you’d go back to, or a friend’s fave."
   >
     <TodaysPickCard
       slot="visual"
-      label="Example Today’s pick card (sample places)"
+      label="Example Try out Today card (sample places)"
       picks={[
         {
           name: 'Hill Road Momos',
-          meta: 'Restaurant • Dehradun',
-          rating: 4.6,
-          reason: 'You rated this 5★ in March',
-          photos: ['noodle', 'mushroom', 'sprout', 'cinnamon'],
+          area: 'Rajpur Road, Dehradun',
+          category: 'Restaurant',
+          mustTry: 'Your must-try',
+          dish: { name: 'Jhol momo', rating: 5 },
+          distance: '1.2 km',
+          hours: 'Open · closes 10 pm',
+          own: true,
+          kind: 'noodle',
         },
         {
           name: 'Little Ladoo Bakery',
-          meta: 'Bakery • Dehradun',
-          rating: null,
-          reason: 'On your Want to try',
-          photos: ['cinnamon', 'sprout', 'noodle'],
+          area: 'Paltan Bazaar, Dehradun',
+          category: 'Bakery',
+          distance: '800 m',
+          hours: 'Open · closes 9 pm',
+          kind: 'cinnamon',
         },
         {
           name: 'Banyan Tree Dhaba',
-          meta: 'Dhaba • Dehradun',
-          rating: 4.8,
-          reason: 'Meera’s must-try',
-          photos: ['sprout', 'noodle', 'mushroom'],
+          area: 'Sahastradhara Road, Dehradun',
+          category: 'Dhaba',
+          mustTry: 'Meera’s must-try',
+          dish: { name: 'Dal makhani', rating: 5 },
+          distance: '3.4 km',
+          kind: 'sprout',
         },
       ]}
     />

@@ -1,0 +1,304 @@
+---
+/**
+ * The app's Digested story (src/screens/digest in the app), as a small
+ * replica: a card with a segmented progress bar, "November, digested" and a
+ * drawn close button, then one card at a time with a drawn Share button.
+ * Cards: the eating-style stamp, the headline number, the best bite (the
+ * shared Polaroid) and the dare. Lines are the app's own built-in lines (the
+ * ones it uses without the taste report). Everything else is sample data.
+ *
+ * Enhanced by src/scripts/digest.ts: Previous / Next step through the cards
+ * with a short crossfade (instant under reduced motion) and announce the card.
+ * Without JavaScript the first card shows and the buttons are hidden. The app
+ * moves on by itself; the replica waits for you.
+ */
+import Icon from '../ui/Icon.astro';
+import SealMark from '../brand/SealMark.astro';
+import Polaroid from './Polaroid.astro';
+import Thumb from './Thumb.astro';
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+const cards = ['Your eating style', 'Places visited', 'Best bite', 'This week’s dare'];
+---
+
+<figure class="story" aria-label={label} data-digest>
+  <div class="bars" aria-hidden="true">
+    {cards.map((_, i) => (
+      <span class:list={['bar', { on: i === 0 }]} data-digest-bar />
+    ))}
+  </div>
+  <div class="top" aria-hidden="true">
+    <SealMark class="story-seal" />
+    <span class="t-label month">November, digested</span>
+    <span class="close">
+      <Icon name="x" size={18} />
+    </span>
+  </div>
+
+  <div class="cards">
+    <div class="card on" role="group" data-digest-card aria-label={cards[0]}>
+      <p class="kicker">Your November</p>
+      <div class="stamp" aria-label="Spice Chaser, November 2026" role="img">
+        <span class="stamp-month" aria-hidden="true">
+          NOV 2026
+        </span>
+        <span class="stamp-title" aria-hidden="true">
+          SPICE CHASER
+        </span>
+        <span class="stamp-fact" aria-hidden="true">
+          9 SPICY DISHES
+        </span>
+      </div>
+      <p class="line">You keep reaching for the heat, and the heat keeps answering.</p>
+      <p class="chips">
+        <span class="chip">14 dishes</span>
+        <span class="chip">5 new places</span>
+      </p>
+    </div>
+
+    <div class="card" role="group" data-digest-card aria-label={cards[1]}>
+      <p class="kicker">Places visited</p>
+      <p class="number">
+        11<span class="visually-hidden"> places this month</span>
+      </p>
+      <p class="delta t-mono">
+        <Icon name="arrow-up" size={14} /> 6 last month
+      </p>
+      <p class="line">Your month at the table, counted in places.</p>
+    </div>
+
+    <div class="card" role="group" data-digest-card aria-label={cards[2]}>
+      <p class="kicker">Best bite</p>
+      <span class="bite">
+        <Polaroid caption="Jhol momo" rating={5}>
+          <Thumb kind="noodle" />
+        </Polaroid>
+      </span>
+      <p class="line">at Hill Road Momos</p>
+    </div>
+
+    <div class="card" role="group" data-digest-card aria-label={cards[3]}>
+      <p class="kicker">This week’s dare</p>
+      <p class="dare-place">Saffron &amp; Salt</p>
+      <p class="t-mono muted">On your list since August</p>
+      <p class="line">It has been on your list long enough. Make it this week.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <button type="button" class="nav" data-digest-prev aria-label="Previous card" disabled>
+      <Icon name="chevron-left" size={20} />
+    </button>
+    <span class="share" aria-hidden="true">
+      <Icon name="share" size={16} /> Share
+    </span>
+    <button type="button" class="nav" data-digest-next aria-label="Next card">
+      <Icon name="chevron-right" size={20} />
+    </button>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-digest-status></p>
+</figure>
+
+<style>
+  .story {
+    display: grid;
+    gap: var(--s-12);
+    inline-size: min(100%, 24rem);
+    margin: 0;
+    padding: var(--s-12) var(--s-16) var(--s-16);
+    border-radius: var(--r-xl);
+    background: var(--surface);
+    box-shadow: var(--elevation-paper);
+  }
+  .bars {
+    display: flex;
+    gap: 4px;
+  }
+  .bar {
+    flex: 1;
+    block-size: 3px;
+    border-radius: 2px;
+    background: var(--line);
+    transition: background-color var(--dur-base) var(--ease-out);
+  }
+  .bar.on {
+    background: var(--primary);
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    gap: var(--s-8);
+    min-block-size: 32px;
+  }
+  .top :global(.story-seal) {
+    inline-size: 28px;
+    block-size: 28px;
+    flex: none;
+  }
+  .month {
+    flex: 1;
+    color: var(--muted);
+  }
+  .close {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 32px;
+    block-size: 32px;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* Every card sits in the same cell, so the story keeps the height of its tallest card. */
+  .cards {
+    display: grid;
+  }
+  .card {
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--s-12);
+    min-block-size: 22rem;
+    padding: var(--s-16) var(--s-8);
+    text-align: center;
+  }
+  .card:not(.on) {
+    visibility: hidden;
+  }
+  .card p {
+    margin: 0;
+  }
+  .kicker {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--muted);
+  }
+  .line {
+    max-inline-size: 18rem;
+    font-size: var(--fs-body-sm);
+    line-height: var(--lh-body-sm);
+    color: var(--text);
+  }
+
+  /* The eating-style stamp: a round double rule in paprika ink, pressed at a slight angle. */
+  .stamp {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--s-4);
+    inline-size: 11rem;
+    aspect-ratio: 1;
+    border: 3px solid var(--primary-ink);
+    border-radius: 50%;
+    outline: 1px solid var(--primary-ink);
+    outline-offset: -9px;
+    color: var(--primary-ink);
+    transform: rotate(-6deg);
+  }
+  .stamp-month,
+  .stamp-fact {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    letter-spacing: 0.14em;
+  }
+  .stamp-title {
+    max-inline-size: 7rem;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-8);
+  }
+  .chip {
+    padding: var(--s-4) var(--s-12);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    font-size: var(--fs-body-sm);
+  }
+
+  .number {
+    font-family: var(--font-display);
+    font-size: 6rem;
+    line-height: 1;
+    color: var(--primary);
+  }
+  .delta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-4);
+    color: var(--accent-green);
+  }
+
+  .bite {
+    display: block;
+    inline-size: 11rem;
+    margin-block-start: var(--s-8);
+  }
+
+  .dare-place {
+    font-family: var(--font-display);
+    font-size: var(--fs-title);
+    line-height: var(--lh-title);
+  }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-8);
+  }
+  .share {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-8);
+    min-block-size: 40px;
+    padding-inline: var(--s-16);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    font-size: var(--fs-body-sm);
+    font-weight: 500;
+  }
+  .nav {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--touch);
+    block-size: var(--touch);
+    border: 0;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary-ink);
+    cursor: pointer;
+  }
+  .nav:disabled {
+    background: transparent;
+    color: var(--faint);
+    cursor: default;
+  }
+  .nav:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+  :global(html:not(.js)) .nav {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card.on {
+      animation: digest-card-in var(--dur-base) var(--ease-out) both;
+    }
+  }
+  @keyframes digest-card-in {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

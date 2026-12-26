@@ -1,9 +1,12 @@
 ---
 /**
- * The app's Gallery (SPEC v1.10), drawn with glyph tiles: the "On this day"
- * strip, a month section head (Prata month, mono count) and a mosaic of unequal
- * tiles with the Must-try stamp. Web deviation: the strip's "1 year ago" label
- * sits under the photo, not on a scrim over it (cream on the scrim is below AA).
+ * The app's Gallery (SPEC v1.10, v1.17 and v1.20), drawn with glyph tiles: the
+ * "On this day" strip with its calendar and label in the accent green (v1.17),
+ * a month section head (Prata month, mono count) and a mosaic of unequal tiles
+ * with the Must-try stamp, each tile ringed in a brand colour muted with 20%
+ * paprika (v1.20; the app draws a lit edge that fades, the site a plain 1.5 px
+ * ring). Web deviation: the strip's "1 year ago" label sits under the photo,
+ * not in a stamp or scrim over it.
  */
 import Stamp from '../brand/Stamp.astro';
 import Icon from '../ui/Icon.astro';
@@ -21,7 +24,7 @@ const { label, onThisDay, month, count, tiles } = Astro.props;
 ---
 
 <div class="gallery" role="group" aria-label={label}>
-  <p class="t-label muted strip-title">
+  <p class="t-label strip-title">
     <Icon name="calendar" size={16} />
     On this day
   </p>
@@ -63,9 +66,7 @@ const { label, onThisDay, month, count, tiles } = Astro.props;
     align-items: center;
     gap: var(--s-8);
     margin: 0;
-  }
-  .strip-title :global(.icon) {
-    color: var(--primary);
+    color: var(--accent-green);
   }
   .strip {
     display: grid;
@@ -100,7 +101,26 @@ const { label, onThisDay, month, count, tiles } = Astro.props;
     gap: 4px;
   }
   .tile {
+    --ring: var(--primary);
     position: relative;
+  }
+  /* v1.20 brand rings: red, green, mustard, caramel in turn, each muted with 20% paprika, over the photo. */
+  .tile:nth-child(4n + 2) {
+    --ring: var(--g-leaf);
+  }
+  .tile:nth-child(4n + 3) {
+    --ring: var(--g-noodle);
+  }
+  .tile:nth-child(4n + 4) {
+    --ring: var(--g-dough);
+  }
+  .tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-sm);
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ring) 80%, var(--primary));
+    pointer-events: none;
   }
   .tile--tall {
     grid-row: span 2;

@@ -1,7 +1,8 @@
 ---
 /**
- * The app's RatingInline: a small filled star and a mono value. (The app uses
- * the Ionicons star here; this is an equivalent five-point star.)
+ * The app's RatingInline: a small filled star in the rating amber (v1.15) and a
+ * mono value. (The app uses the Ionicons star here; this is an equivalent
+ * five-point star.)
  */
 interface Props {
   value: number;
@@ -30,6 +31,6 @@ const { value } = Astro.props;
   svg {
     inline-size: 14px;
     block-size: 14px;
-    fill: var(--primary);
+    fill: var(--rating);
   }
 </style>

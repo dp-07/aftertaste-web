@@ -25,7 +25,7 @@ src/
   assets/               subset woff2 fonts, placeholder screenshot, diary/ (photos for "From the diary")
   components/
     brand/              Wordmark, Glyph, SealMark, Stamp, Receipt, PhoneFrame, Loader, FoodMark
-    ui/                 Button, InkLink, Icon, ThemeToggle, StoreBadge, Rating, DietaryMark
+    ui/                 Button, InkLink, Icon, ThemeToggle, StoreBadge, Rating, DietMark
     landing/            home: Hero, HeroSeal, Steps, Teasers, PrivacyLine, JoinBeta; DecisionDemo (on /today)
     feature/            feature pages: FeatureHead, Block, NextUp, ReceiptPrinter
     support/            Faq: the accordion on /support and at the end of each feature page and guide
@@ -40,7 +40,7 @@ src/
   layouts/BaseLayout.astro
   lib/schema.ts         JSON-LD builders: Organization, SoftwareApplication, FAQPage
   lib/remark-legal.mjs  remark plugin for the legal pages
-  pages/                index, log, today, receipt, taste-report, the three guides, privacy, terms, content-guidelines, support, patron, 404
+  pages/                index, log, today, receipt, digested, taste-report, the three guides, privacy, terms, content-guidelines, support, patron, 404
   scripts/              theme.js (inline: theme, beta banner, header menus); modules: landing.ts (stamps,
                         printers, Pick for me, beta form), seal.ts, pick.ts, count-up.ts, moved-anchors.ts
   styles/               tokens.css, fonts.css, base.css, brand.css

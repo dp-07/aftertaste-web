@@ -1,0 +1,115 @@
+---
+/**
+ * The app's Polaroid (App UI v1.21, shared by the "What should we eat?" result
+ * and Try out Today): a paper frame with paper elevation, a square picture, an
+ * italic caption under it, torn washi tape across the top, and an optional
+ * rating pill on the picture's top right (scrim, cream mono number, mustard
+ * star). Built from the site's tokens; the picture is the default slot (food
+ * glyphs stand in for photos). The tilt is --tilt (default −3°, leaning left).
+ * Decorative frame: the host labels the picture.
+ */
+interface Props {
+  caption?: string | null;
+  rating?: number | null;
+  class?: string;
+}
+const { caption, rating = null, class: className } = Astro.props;
+---
+
+<span class:list={['polaroid', className]}>
+  <span class="pic">
+    <slot />
+    {rating !== null && (
+      <span class="rate t-mono" aria-hidden="true" data-polaroid-rate>
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" />
+        </svg>
+        <span data-polaroid-rating>{rating.toFixed(1)}</span>
+      </span>
+    )}
+  </span>
+  <span class="caption" data-polaroid-caption>
+    {caption}
+  </span>
+  <span class="tape" aria-hidden="true"></span>
+</span>
+
+<style>
+  .polaroid {
+    position: relative;
+    display: block;
+    padding: var(--s-8) var(--s-8) 0;
+    background: var(--polaroid-paper);
+    box-shadow: var(--elevation-paper);
+    transform: rotate(var(--tilt, -3deg));
+  }
+  .pic {
+    position: relative;
+    display: grid;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  .pic > :global(*) {
+    grid-area: 1 / 1;
+  }
+  .pic :global(.thumb) {
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 0;
+  }
+  .pic :global(.thumb .food) {
+    inline-size: 46%;
+    block-size: 46%;
+  }
+  .rate {
+    position: absolute;
+    inset-block-start: var(--s-8);
+    inset-inline-end: var(--s-8);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px var(--s-8);
+    border-radius: var(--r-pill);
+    /* The app's scrim twice over, so the cream number holds on a light picture. */
+    background: linear-gradient(var(--scrim), var(--scrim)), var(--scrim);
+    color: var(--on-primary);
+    font-size: var(--fs-label);
+    line-height: 1.33;
+  }
+  .rate svg {
+    inline-size: 12px;
+    block-size: 12px;
+    fill: var(--mustard);
+  }
+  .caption {
+    display: block;
+    min-block-size: 1.25rem;
+    padding-block: var(--s-8);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-style: italic;
+    line-height: 1.25rem;
+    color: var(--paper-ink);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  /* Washi tape: torn (zigzag) ends, translucent paprika with faint stripes, tilted against the print. */
+  .tape {
+    position: absolute;
+    inset-block-start: -9px;
+    inset-inline-start: calc(50% - 29px);
+    inline-size: 58px;
+    block-size: 16px;
+    background:
+      repeating-linear-gradient(
+        -60deg,
+        transparent 0 7px,
+        color-mix(in srgb, var(--on-primary) 30%, transparent) 7px 9px
+      ),
+      color-mix(in srgb, var(--primary) 42%, transparent);
+    clip-path: polygon(0 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 0 100%, 4% 75%, 0 50%, 4% 25%);
+    transform: rotate(calc(4deg - var(--tilt, -3deg)));
+  }
+</style>
