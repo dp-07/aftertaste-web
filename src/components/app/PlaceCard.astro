@@ -7,21 +7,22 @@
 import Stamp from '../brand/Stamp.astro';
 import Rating from '../ui/Rating.astro';
 import Thumb from './Thumb.astro';
+import type { DemoPhoto } from '../../config/demo';
 
 interface Props {
   name: string;
   meta: string;
   rating: number;
   visits: number;
-  kind?: 'mushroom' | 'sprout' | 'noodle' | 'cinnamon';
+  photo: DemoPhoto;
   pressStamp?: boolean;
 }
-const { name, meta, rating, visits, kind = 'mushroom', pressStamp = false } = Astro.props;
+const { name, meta, rating, visits, photo, pressStamp = false } = Astro.props;
 ---
 
 <article class="place-card">
   <div class="photo">
-    <Thumb kind={kind} class="photo-fill" />
+    <Thumb photo={photo} sizes="(width >= 64rem) 26rem, 90vw" widths={[400, 800]} class="photo-fill" />
     <Stamp variant="placeStrong" size="md" press={pressStamp} class="card-stamp" />
   </div>
   <div class="body">
@@ -54,10 +55,6 @@ const { name, meta, rating, visits, kind = 'mushroom', pressStamp = false } = As
     position: absolute;
     inset: 0;
     border-radius: 0;
-  }
-  .photo :global(.photo-fill .food) {
-    inline-size: 44%;
-    block-size: 44%;
   }
   .photo :global(.card-stamp) {
     position: absolute;

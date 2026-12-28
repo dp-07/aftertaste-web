@@ -1,7 +1,7 @@
 /*
  * Aftertaste design tokens for the web.
  *
- * Values are transcribed from the app's App UI v1.10 tokens
+ * Values are transcribed from the app's App UI v1.23 tokens
  * (design/app-ui-v1/SPEC.md §1) and the locked brand pack
  * (design/aftertaste-v1/tokens/brand.json). The mapping table lives in
  * .claude/project-state/active-work.md. Do not invent new colours here:
@@ -27,11 +27,19 @@
   --primary-pressed: light-dark(#a8361f, #a8361f);
   --on-primary: #fff8f0;
   --primary-soft: light-dark(#f3ded6, #3a2219);
-  --herb: light-dark(#5e7f3a, #8daa5e);
-  --herb-soft: light-dark(#e4ead6, #26301c);
   --mustard: light-dark(#c99a2e, #e0b54e);
+  /* v1.15: stars and Taste dots (a graphic, never small text: 3.73:1 on bg in light). */
+  --rating: light-dark(#9e7319, #e0b54e);
   --danger: light-dark(#b42318, #f5786e);
-  --brown: light-dark(#8a5a3b, #b98a63);
+  /* v1.17 accent greens: memory, value and confirmation (red stays the action colour).
+     They replace the retired herb / herbSoft / herbInk and brown / vegan. */
+  --accent-green: light-dark(#2f5d46, #8fc0a5);
+  --accent-green-ink: light-dark(#24503b, #cfe6d8);
+  --accent-green-tint: light-dark(#e2ebe3, #22352c);
+  --accent-green-line: light-dark(rgb(47 93 70 / 0.4), rgb(143 192 165 / 0.4));
+  --accent-green-solid: light-dark(#2f5d46, #437360);
+  --diet-veg: light-dark(#2f7a4a, #74c08f);
+  --diet-non-veg: light-dark(#7a3b22, #d08a6a);
   --scrim: light-dark(rgb(31 27 22 / 0.45), rgb(0 0 0 / 0.6));
 
   /* ── Web accessibility roles (WCAG AA; existing app/brand values only) ── */
@@ -40,8 +48,6 @@
   /* Primary button fill (app: primaryFill #C2412D in both themes, 4.88:1 with cream). The site keeps the stricter #A8361F in dark (7:1). */
   --btn-bg: light-dark(#c2412d, #a8361f);
   --btn-bg-hover: light-dark(#a8361f, #c2412d);
-  /* Herb as small text on herbSoft: light uses the brand's olive stamp ink. */
-  --herb-ink: light-dark(#4e6b2f, #8daa5e);
   /* Stamp paper: dark uses surface (paprika on raised is 4.10:1). */
   --stamp-paper: light-dark(#fffdf9, #1f1b16);
   /* "To do" tag on primarySoft. */
@@ -53,6 +59,8 @@
   --paper-meta: #5e5548;
   --paper-rule: #b9ae9f;
   --stamp-logged: #c2412d;
+  /* The Polaroid frame (app `paper`, v1.13): cream in light, a warmer #ECE4D6 in dark; ink stays --paper-ink. */
+  --polaroid-paper: light-dark(#fffdf8, #ece4d6);
   /* The visit receipt's cream paper (app v1.13, ReceiptPapers.cream), the same in both themes. */
   --receipt-paper: #f6eedd;
   --receipt-ink: #2a2019;
@@ -91,18 +99,20 @@
      preloaded DM Sans never stands in for DM Mono while it loads (layout shift). */
   --font-mono: 'DM Mono', 'DM Mono fallback', 'DM Sans', ui-monospace, monospace;
 
-  /* App roles at 375 px, growing to editorial sizes by 1440 px. */
-  --fs-wordmark: clamp(4rem, 1.65rem + 11.75vw, 10rem);
-  --fs-display: clamp(2rem, 1.47rem + 2.63vw, 3.75rem);
-  --fs-title: clamp(1.5rem, 1.38rem + 0.6vw, 2rem);
-  --fs-card-title: 1.25rem;
-  --fs-heading: 1.125rem;
-  --fs-button: 1rem;
-  --fs-body: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);
-  --fs-body-sm: 0.875rem;
+  /* App roles at 375 px, growing to editorial sizes by 1440 px. Compact scale (2026-12-27): headings
+     about 20% below the first scale, other text about 10%, body never under 16 px on phones and
+     labels never under 12 px. The first scale lives on in .scale-classic (header, legal pages). */
+  --fs-wordmark: clamp(3.25rem, 1.4rem + 9.25vw, 7.75rem);
+  --fs-display: clamp(1.625rem, 1.25rem + 1.9vw, 2.875rem);
+  --fs-title: clamp(1.25rem, 1.16rem + 0.45vw, 1.625rem);
+  --fs-card-title: 1.125rem;
+  --fs-heading: 1rem;
+  --fs-button: 0.9375rem;
+  --fs-body: clamp(1rem, 0.98rem + 0.09vw, 1.0625rem);
+  --fs-body-sm: 0.8125rem;
   --fs-label: 0.75rem;
-  --fs-mono: 0.8125rem;
-  --fs-lede: clamp(1.125rem, 1.02rem + 0.53vw, 1.5rem);
+  --fs-mono: 0.75rem;
+  --fs-lede: clamp(1rem, 0.95rem + 0.3vw, 1.25rem);
 
   --lh-display: 1.1;
   --lh-title: 1.25;
@@ -118,28 +128,32 @@
   /* ── Space ─────────────────────────────────────────────────────────── */
   --s-4: 0.25rem;
   --s-8: 0.5rem;
-  --s-12: 0.75rem;
-  --s-16: 1rem;
-  --s-20: 1.25rem;
-  --s-24: 1.5rem;
-  --s-32: 2rem;
-  --s-40: 2.5rem;
+  /* Compact (2026-12-27): the inner spacing of cards, demos and controls; section spacing below is unchanged. */
+  --s-12: 0.625rem;
+  --s-16: 0.875rem;
+  --s-20: 1rem;
+  --s-24: 1.25rem;
+  --s-32: 1.625rem;
+  --s-40: 2rem;
   --gutter: clamp(1.25rem, 0.6rem + 3.25vw, 3rem); /* screenPadding 20 → 48 */
   --space-section: clamp(4.5rem, 2.9rem + 8vw, 10rem);
   --space-block: clamp(2.5rem, 1.9rem + 3vw, 5rem);
   --measure: 34rem;
   --page-max: 84rem;
+  /* App replicas (phone cards, demos): the usual and the wide width. */
+  --mock-w: 23rem;
+  --mock-w-wide: 25rem;
 
   /* ── Shape ─────────────────────────────────────────────────────────── */
   --r-sm: 8px;
   --r-md: 14px;
-  --r-lg: 20px;
-  --r-xl: 28px;
+  --r-lg: 16px;
+  --r-xl: 22px;
   --r-pill: 999px;
-  --control-h: 52px;
+  --control-h: 44px; /* still a 44 px tap target */
   --touch: 44px;
-  --chip-h: 40px;
-  --icon-tile: 36px;
+  --chip-h: 34px;
+  --icon-tile: 32px;
 
   /* Paper pattern ink opacity: the app's patternOpacity `balanced` preset (v1.10). */
   --pattern-opacity: 0.1;
@@ -157,6 +171,11 @@
 
   /* Light: one soft shadow. Dark: no shadow, a 1 px line border instead. */
   --elevation: 0 2px 8px light-dark(rgb(31 27 22 / 0.1), transparent), 0 0 0 1px light-dark(transparent, #3a332b);
+  /* v1.17 paper elevation (hero cards only, app elevationPaper): a 1 px inset top highlight, a soft warm
+     shadow, the card hairline kept. */
+  --elevation-paper:
+    inset 0 1px 0 light-dark(#fff, #3a3029), 0 12px 26px -16px light-dark(rgb(107 74 42 / 0.4), rgb(0 0 0 / 0.6)),
+    0 0 0 1px var(--line);
 
   /* ── Motion ────────────────────────────────────────────────────────── */
   --dur-fast: 120ms;
@@ -177,4 +196,38 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
+}
+
+/* The first type, spacing and shape scale (before 2026-12-27), kept exactly for the parts that must
+   not change: the site header and beta banner (SiteHeader, BetaBanner) and the whole Privacy, Terms
+   and Content guidelines pages (LegalPage sets it on <body>). The element re-declares the tokens and
+   its own font, so nothing inside inherits the compact scale. */
+.scale-classic {
+  --fs-wordmark: clamp(4rem, 1.65rem + 11.75vw, 10rem);
+  --fs-display: clamp(2rem, 1.47rem + 2.63vw, 3.75rem);
+  --fs-title: clamp(1.5rem, 1.38rem + 0.6vw, 2rem);
+  --fs-card-title: 1.25rem;
+  --fs-heading: 1.125rem;
+  --fs-button: 1rem;
+  --fs-body: clamp(1rem, 0.96rem + 0.19vw, 1.125rem);
+  --fs-body-sm: 0.875rem;
+  --fs-label: 0.75rem;
+  --fs-mono: 0.8125rem;
+  --fs-lede: clamp(1.125rem, 1.02rem + 0.53vw, 1.5rem);
+  --s-12: 0.75rem;
+  --s-16: 1rem;
+  --s-20: 1.25rem;
+  --s-24: 1.5rem;
+  --s-32: 2rem;
+  --s-40: 2.5rem;
+  --mock-w: 26rem;
+  --mock-w-wide: 28rem;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --control-h: 52px;
+  --chip-h: 40px;
+  --icon-tile: 36px;
+
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }

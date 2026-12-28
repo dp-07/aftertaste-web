@@ -138,9 +138,9 @@ Aftertaste is a native app for Android, with iOS coming later. During the beta t
 3. Retire the beta copy: hero eyebrow and buttons, [BetaBanner.astro](../src/components/BetaBanner.astro), the FAQ answers "Can I use it now?", "When can I get it?" and "Is there an iPhone app?" in [Faq.astro](../src/components/support/Faq.astro) (on /support), the footer colophon, and the taste-report "(still cooking)" if it has shipped. Consider adding `downloadUrl` to the `SoftwareApplication` JSON-LD in [src/lib/schema.ts](../src/lib/schema.ts) (its free `offers` is already there; `operatingSystem` is "Android" until iOS ships).
 4. `npm run gates`.
 
-### Diary photos (retired)
+### Demo diary and photos
 
-The "From the diary" strip was cut in the web revamp (2026-11-27, see decisions.md) with its config. To bring real diary photos back, add them as a section on a feature page and keep the old rules: food only, no faces or personal details, location metadata stripped, real alt text, `astro:assets` for AVIF/WebP. `src/assets/diary/` is kept empty for that.
+Every sample place, dish, price, rating, friend and photo in the replicas comes from [src/config/demo.ts](../src/config/demo.ts); pages never hard-code one. To change a dish, change it there and every page follows. To add a photo, follow the rules and steps in [DEMO-PHOTOS](DEMO-PHOTOS.md) (free licence, no credit, food only, square 1200 px master in `src/assets/demo/`, a row in that file). `src/assets/diary/` stays empty for real diary photos, if the owner ever provides them.
 
 ## Beta list
 

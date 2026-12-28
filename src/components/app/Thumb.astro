@@ -1,40 +1,73 @@
 ---
-/** A photo slot stand-in: a tinted panel with one food glyph (see FoodMark). */
-import FoodMark from '../brand/FoodMark.astro';
+/**
+ * A dish photo in an app replica (demo diary, src/config/demo.ts). The host
+ * sizes the slot (inline-size and block-size, or an aspect ratio), so the
+ * photo never shifts the layout; the picture fills it with object-fit: cover.
+ * Astro emits AVIF and WebP at 1x and 2x of `size` (or the given `widths`) with
+ * a JPEG fallback. Lazy by default; hidden replica states (another pick, a
+ * later story card) only download when shown.
+ *
+ * `decorative` empties the alt where the dish is already named next to it and
+ * the photo would be read twice.
+ */
+import { Picture } from 'astro:assets';
+import type { DemoPhoto } from '../../config/demo';
 
 interface Props {
-  kind: 'mushroom' | 'sprout' | 'noodle' | 'cinnamon';
+  photo: DemoPhoto;
+  /** Rendered CSS width in px, for a fixed slot (thumbnails). */
+  size?: number;
+  /** For a fluid slot: the `sizes` attribute and candidate widths. */
+  sizes?: string;
+  widths?: number[];
+  decorative?: boolean;
+  /** Above the fold: load at once. `priority` also raises its fetch priority (the page's LCP image). */
+  eager?: boolean;
+  priority?: boolean;
   class?: string;
 }
-const { kind, class: className } = Astro.props;
+const {
+  photo,
+  size = 160,
+  sizes,
+  widths,
+  decorative = false,
+  eager = false,
+  priority = false,
+  class: className,
+} = Astro.props;
+const candidates = (widths ?? [size, size * 2]).map((w) => Math.min(1200, Math.round(w)));
 ---
 
-<span class:list={['thumb', `thumb--${kind}`, className]}>
-  <FoodMark kind={kind} />
+<span class:list={['thumb', className]}>
+  <Picture
+    src={photo.src}
+    alt={decorative ? '' : photo.alt}
+    widths={[...new Set(candidates)]}
+    sizes={sizes ?? `${size}px`}
+    formats={['avif', 'webp']}
+    loading={eager || priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding={priority ? undefined : 'async'}
+  />
 </span>
 
 <style>
   .thumb {
-    display: grid;
-    place-items: center;
+    display: block;
     flex: none;
     overflow: hidden;
     border-radius: var(--r-md);
+    /* The slot's colour while the photo loads. */
+    background: var(--line);
   }
-  .thumb :global(.food) {
-    inline-size: 62%;
-    block-size: 62%;
+  .thumb :global(picture),
+  .thumb :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
   }
-  .thumb--mushroom {
-    background: var(--primary-soft);
-  }
-  .thumb--sprout {
-    background: var(--herb-soft);
-  }
-  .thumb--noodle {
-    background: color-mix(in srgb, var(--mustard) 22%, var(--surface));
-  }
-  .thumb--cinnamon {
-    background: color-mix(in srgb, var(--brown) 20%, var(--surface));
+  .thumb :global(img) {
+    object-fit: cover;
   }
 </style>

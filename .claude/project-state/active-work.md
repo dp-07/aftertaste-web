@@ -1,3 +1,27 @@
+# Active work: compact type and components (`task/digested-update`, 2026-12-27) — pushed for a preview, awaiting "approved"
+
+Shared tokens made compact (type, inner spacing, radius, controls, replica widths), `.scale-classic` keeps the header, banner and legal pages exactly as before, a few replica headline and photo sizes follow, 44 px touch rows on `/support` topics and the 404 link, `/patron` linked only from the 404 (gate). Before and after screenshots of all 15 pages × 4 widths × 2 themes in `reports/before` and `reports/after` (git-ignored). Decisions 2026-12-27.
+
+---
+
+# Active work: demo diary, photos and app wording (`task/digested-update`, 2026-12-27) — pushed for a preview, awaiting "approved"
+
+On top of the 11 commits already on the branch (the approved 2026-12-26 sync and `eaa48e3`; merged into `work-branch` at `b753787`). Demo diary and photos (`src/config/demo.ts`, `src/assets/demo/`, `docs/DEMO-PHOTOS.md`), `Thumb` is now a real photo, `FoodMark` removed, `GalleryFilters` and `DishTypeRow` replicas, wording from the app's unmerged `task/wording-type-gallery` @ `ff03643`, no `/patron` link on `/` (gate extended). Nothing merged: `work-branch` needs a new `--no-ff` merge after "approved". Do not promote to `main` before the app merges and ships dish type and Gallery filters. Decisions 2026-12-27.
+
+---
+
+# Active work: `task/digested-update` — approved by the owner and merged into `work-branch` (2026-12-26)
+
+Branched from `origin/work-branch` @ `7a22a19` by the app's Play-readiness session at 02:30. Another session's app sync (below) was running in the same checkout and its 8 commits (`80fdb43`..`b66ca56`) landed on this branch, not on `task/sync-app-20261226` (still at `7a22a19`); the owner approved both as one branch. On top: `eaa48e3` (FAQ drops the planned in-app tip; decisions 2026-12-26). Gates 13/13. Pushed only this branch: preview https://task-digested-update.aftertaste-web.pages.dev (Cloudflare Pages build passed). The app-opened pages (/privacy, /terms, /content-guidelines, /support) link to /patron nowhere (checked on the preview). No real screenshots added (none clean; decisions 2026-12-26). Nothing merged.
+
+---
+
+# App sync (on `task/digested-update`) — approved and merged 2026-12-26
+
+Branched from `origin/work-branch` @ `7a22a19`; app @ `dbcbd11`. Colour roles (v1.15/v1.17), `DietMark`, Try out Today rename and v1.22 replica, shared `Polaroid`, Pick for me result, `/digested` (new page), up to three dish photos, Gallery v1.17/v1.20. Report: `app-sync-report-20261226.md`; decisions 2026-12-26. STOP for the owner: notifications, currency conversion, one Digested line on `/taste-report`.
+
+---
+
 # Active work: legal refresh and /content-guidelines (`task/legal-guidelines`) — committed locally, awaiting "approved"
 
 Branched from `work-branch` @ `ca4d4d0`. Re-synced privacy and terms, new `/content-guidelines`, one date (effective date) on legal pages, deletion steps and Digested place-name wording corrected, sync skill needs "approved", `settings.local.json` untracked. Report: `app-sync-report-20261224-legal.md`; decisions 2026-12-24 (includes the rollback note).
