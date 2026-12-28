@@ -6,19 +6,20 @@
 import Stamp from '../brand/Stamp.astro';
 import Icon from '../ui/Icon.astro';
 import Thumb from './Thumb.astro';
+import type { DemoPhoto } from '../../config/demo';
 
 interface Props {
   name: string;
   meta: string;
   source: string;
-  kind: 'mushroom' | 'sprout' | 'noodle' | 'cinnamon';
+  photo: DemoPhoto;
   tried?: string;
 }
-const { name, meta, source, kind, tried } = Astro.props;
+const { name, meta, source, photo, tried } = Astro.props;
 ---
 
 <li class:list={['wish', { 'wish--tried': tried }]}>
-  <Thumb kind={kind} class="wish-photo" />
+  <Thumb photo={photo} size={56} class="wish-photo" />
   <div class="text">
     <p class="t-card-title name">{name}</p>
     <p class="t-mono muted">{tried ? `Tried ${tried} · ${meta}` : meta}</p>
@@ -43,8 +44,8 @@ const { name, meta, source, kind, tried } = Astro.props;
     background: var(--surface);
   }
   .wish :global(.wish-photo) {
-    inline-size: 64px;
-    block-size: 64px;
+    inline-size: 56px;
+    block-size: 56px;
   }
   .text {
     flex: 1;
@@ -52,7 +53,7 @@ const { name, meta, source, kind, tried } = Astro.props;
   }
   .name {
     overflow: hidden;
-    font-size: 1.125rem;
+    font-size: 1rem;
     white-space: nowrap;
     text-overflow: ellipsis;
   }

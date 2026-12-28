@@ -14,6 +14,7 @@
  */
 import Wordmark from './Wordmark.astro';
 import Stamp from './Stamp.astro';
+import { barcode } from '../../lib/barcode';
 
 export interface ReceiptDish {
   name: string;
@@ -68,22 +69,8 @@ const subline = (area ? `${area} · ${date}` : date).toUpperCase();
 const dots = [1, 2, 3, 4, 5];
 const starPath = 'M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z';
 
-// Decorative barcode: deterministic bar widths from the seed (FNV-1a + xorshift).
-let h = 0x811c9dc5;
-for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 0x01000193) >>> 0;
-const rand = () => {
-  h ^= h << 13;
-  h ^= h >>> 17;
-  h ^= h << 5;
-  return (h >>> 0) / 0xffffffff;
-};
-const bars: { x: number; w: number }[] = [];
-for (let x = 0; x < 196;) {
-  const w = 1 + Math.floor(rand() * 3);
-  bars.push({ x, w });
-  x += w + 1 + Math.floor(rand() * 2);
-}
-const span = bars.length ? bars[bars.length - 1]!.x + bars[bars.length - 1]!.w : 0;
+// Decorative barcode (src/lib/barcode.ts).
+const { bars, span } = barcode(seed);
 
 const zigzag = `M0 0 ${Array.from({ length: 33 }, (_, i) => `L${i * 10 + 5} ${i % 2 === 0 ? 10 : 0}`).join(' ')} L330 0 Z`;
 ---

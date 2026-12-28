@@ -14,12 +14,13 @@ export interface Feature {
 
 export const features: Feature[] = [
   { href: '/log', label: 'Log a place', line: 'Places, dishes, photos and the spots near you.' },
-  { href: '/today', label: 'Today’s pick', line: 'One place a day, picked from your own lists.' },
+  { href: '/today', label: 'Try out Today', line: 'One place a day, picked from your own lists.' },
   { href: '/receipt', label: 'The receipt', line: 'Any visit, printed and ready to share.' },
+  { href: '/digested', label: 'Digested', line: 'Your last month as a short story. Nothing to turn on.' },
   {
     href: '/taste-report',
     label: 'Taste report',
-    line: 'A look at how you’ve eaten over the last 30 days. Off until you turn it on.',
+    line: 'A look at what you’ve had over the last 30 days. Off until you turn it on.',
   },
 ];
 

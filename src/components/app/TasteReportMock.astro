@@ -2,8 +2,10 @@
 /**
  * The app's taste report screen (App UI v1.12, screens/tasteReport/*), the top
  * of it: the "Taste report · <period>" label, the display headline the AI
- * writes, the "Last 30 days" number strip of DeltaStat tiles (up = herb, down =
- * muted, never red), and two Highlights tiles. Sample data, labelled as such.
+ * writes, the "Last 30 days" number strip of DeltaStat tiles (up = accent green, down =
+ * muted, never red), and two Highlights tiles. Sample data from the demo
+ * diary's November (src/config/demo.ts, the same month Digested shows),
+ * labelled as such.
  *
  * Numbers count up the first time the card is half in view
  * (src/scripts/count-up.ts). Without JavaScript, or with reduced motion, they
@@ -11,6 +13,7 @@
  * tech and read as one sentence instead, so nothing is announced mid-count.
  */
 import Icon from '../ui/Icon.astro';
+import { dishes, november as m, places, rupees } from '../../config/demo';
 
 interface Stat {
   label: string;
@@ -21,12 +24,19 @@ interface Stat {
 }
 
 const stats: Stat[] = [
-  { label: 'Places', value: 6, change: { direction: 'up', text: '+2' } },
-  { label: 'Dishes', value: 19, change: { direction: 'up', text: '+5' } },
-  { label: 'New spots', value: 3, change: { direction: 'up', text: '+1' } },
-  { label: 'Avg rating', value: 4.3, decimals: 1, change: { direction: 'flat', text: 'same' } },
-  { label: 'Spend', value: 2860, prefix: '₹', change: { direction: 'down', text: '−₹340' } },
+  { label: 'Places', value: m.places, change: { direction: 'up', text: `+${m.places - m.placesBefore}` } },
+  { label: 'Dishes', value: m.dishes, change: { direction: 'up', text: `+${m.dishes - m.dishesBefore}` } },
+  { label: 'New spots', value: m.newPlaces, change: { direction: 'up', text: `+${m.newPlaces - m.newPlacesBefore}` } },
+  { label: 'Avg rating', value: m.avgRating, decimals: 1, change: { direction: 'flat', text: 'same' } },
+  {
+    label: 'Spend',
+    value: m.spend,
+    prefix: '₹',
+    change: { direction: 'down', text: `−${rupees(m.spendBefore - m.spend)}` },
+  },
 ];
+const best = dishes[m.bestBite];
+const returned = places[m.mostReturned];
 
 const fmt = (s: Stat) =>
   `${s.prefix ?? ''}${s.value.toLocaleString('en-IN', {
@@ -85,8 +95,10 @@ const said = (s: Stat) =>
       </span>
       <span class="hl-text">
         <span class="t-label muted">Best bite</span>
-        <span class="hl-title">Jhol momo</span>
-        <span class="t-body-sm muted">Hill Road Momos · 5/5</span>
+        <span class="hl-title">{best.name}</span>
+        <span class="t-body-sm muted">
+          {places[best.place].name} · {best.taste}/5
+        </span>
       </span>
     </li>
     <li class="hl">
@@ -95,8 +107,8 @@ const said = (s: Stat) =>
       </span>
       <span class="hl-text">
         <span class="t-label muted">Most returned</span>
-        <span class="hl-title">Hill Road Momos</span>
-        <span class="t-body-sm muted">4 visits</span>
+        <span class="hl-title">{returned.name}</span>
+        <span class="t-body-sm muted">{returned.visits} visits</span>
       </span>
     </li>
   </ul>
@@ -106,7 +118,7 @@ const said = (s: Stat) =>
   .report {
     display: grid;
     gap: var(--s-16);
-    inline-size: min(100%, 26rem);
+    inline-size: min(100%, var(--mock-w));
     margin: 0;
     padding: var(--s-20);
     border-radius: var(--r-xl);
@@ -122,7 +134,7 @@ const said = (s: Stat) =>
 
   .headline {
     font-family: var(--font-display);
-    font-size: 1.75rem;
+    font-size: 1.375rem;
     line-height: 1.15;
     color: var(--text);
   }
@@ -157,7 +169,7 @@ const said = (s: Stat) =>
 
   .value {
     font-family: var(--font-display);
-    font-size: 1.75rem;
+    font-size: 1.375rem;
     line-height: 1.1;
     color: var(--text);
     font-variant-numeric: tabular-nums;
@@ -178,7 +190,7 @@ const said = (s: Stat) =>
   }
 
   .change--up {
-    color: var(--herb-ink);
+    color: var(--accent-green);
   }
 
   .highlights {

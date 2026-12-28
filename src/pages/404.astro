@@ -47,6 +47,15 @@ import InkLink from '../components/ui/InkLink.astro';
     font-family: var(--font-mono);
   }
 
+  /* Touch screens: the text link gets a 44 px tap height beside the button. */
+  @media (pointer: coarse) {
+    .actions :global(.ink-link) {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--touch);
+    }
+  }
+
   .actions {
     display: flex;
     flex-wrap: wrap;

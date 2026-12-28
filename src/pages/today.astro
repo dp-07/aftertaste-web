@@ -1,9 +1,11 @@
 ---
 /**
- * /today (web revamp 2026-11-27): Today's pick, What should we eat? (Pick for
- * me), Want to try and From friends: the ways Aftertaste helps you choose.
- * Claims mapped in sync/feature-map.json (todays-pick, what-should-we-eat,
- * want-to-try, from-friends).
+ * /today (web revamp 2026-11-27): Try out Today (Today's pick until the app's
+ * 2026-12-24 rename), What are we having? (What should we eat? until the app's
+ * 2026-12-27 wording change; Pick for me), Want to try and From friends: the
+ * ways Aftertaste helps you choose. Claims mapped in sync/feature-map.json
+ * (todays-pick, what-should-we-eat, want-to-try, from-friends). Sample data:
+ * src/config/demo.ts.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config/site';
@@ -17,15 +19,16 @@ import TodaysPickCard from '../components/app/TodaysPickCard.astro';
 import DecisionDemo from '../components/landing/DecisionDemo.astro';
 import WishlistRow from '../components/app/WishlistRow.astro';
 import FriendRow from '../components/app/FriendRow.astro';
+import { dishes, friends, placeMeta, places } from '../config/demo';
 
 const faq: FaqItem[] = [
   {
-    q: 'Where does Today’s pick come from?',
+    q: 'Where does Try out Today come from?',
     a: ['One place from your Want to try list, a place you would go back to, or a friend’s favourite.'],
   },
   {
     q: 'Does the pick change during the day?',
-    a: ['It stays the same all day. You can open the place, say not today, or ask for another pick.'],
+    a: ['It stays the same all day. You can head there with Take me there, or ask for another pick.'],
   },
   {
     q: 'Will it keep picking the same place?',
@@ -39,40 +42,47 @@ const faq: FaqItem[] = [
 ---
 
 <BaseLayout
-  coffeeLink
   titleSuffix={site.descriptor}
   jsonLd={[faqPageLd(faq)]}
-  title="Today’s pick"
-  description="Today’s pick hands you one place a day from your own lists. Can’t decide? Pick for me answers the group chat in one tap."
+  title="Try out Today"
+  description="Try out Today hands you one place a day from your own lists. Can’t decide what you’re having? Pick for me answers the group chat in one tap."
 >
   <FeatureHead
     title="One place a day, picked for you."
-    line="Open Today’s pick in the app: one place from your list, a spot you’d go back to, or a friend’s fave."
+    line="Open Try out Today in the app: one place from your list, a spot you’d go back to, or a friend’s fave."
   >
     <TodaysPickCard
       slot="visual"
-      label="Example Today’s pick card (sample places)"
+      label="Example Try out Today card (sample places)"
       picks={[
         {
-          name: 'Hill Road Momos',
-          meta: 'Restaurant • Dehradun',
-          rating: 4.6,
-          reason: 'You rated this 5★ in March',
-          photos: ['noodle', 'mushroom', 'sprout', 'cinnamon'],
+          name: places.pleat.name,
+          area: `${places.pleat.area}, ${places.pleat.city}`,
+          category: places.pleat.category,
+          mustTry: 'Your must-try',
+          dish: { name: dishes.jholMomo.name, rating: dishes.jholMomo.taste },
+          distance: places.pleat.distance,
+          hours: places.pleat.hours,
+          own: true,
+          photo: places.pleat.photo,
         },
         {
-          name: 'Little Ladoo Bakery',
-          meta: 'Bakery • Dehradun',
-          rating: null,
-          reason: 'On your Want to try',
-          photos: ['cinnamon', 'sprout', 'noodle'],
+          name: places.coconut.name,
+          area: `${places.coconut.area}, ${places.coconut.city}`,
+          category: places.coconut.category,
+          distance: places.coconut.distance,
+          hours: places.coconut.hours,
+          photo: places.coconut.photo,
         },
         {
-          name: 'Banyan Tree Dhaba',
-          meta: 'Dhaba • Dehradun',
-          rating: 4.8,
-          reason: 'Meera’s must-try',
-          photos: ['sprout', 'noodle', 'mushroom'],
+          name: places.fernhouse.name,
+          area: `${places.fernhouse.area}, ${places.fernhouse.city}`,
+          category: places.fernhouse.category,
+          mustTry: `${friends.meera.name}’s must-try`,
+          dish: { name: 'Cold coffee', rating: 5 },
+          distance: places.fernhouse.distance,
+          hours: places.fernhouse.hours,
+          photo: places.fernhouse.photo,
         },
       ]}
     />
@@ -80,7 +90,7 @@ const faq: FaqItem[] = [
 
   <Block
     id="pick-for-me"
-    title="Can’t decide? Let it pick."
+    title="What are we having? Let it pick."
     line="The group chat question, answered in one tap: from your list, your favourites and friends’ top spots."
     flip
   >
@@ -93,21 +103,50 @@ const faq: FaqItem[] = [
     line="Save a place from search or a friend’s diary. Went? It moves to Tried. Nobody else sees it."
   >
     <ul class="rows" slot="visual" aria-label="Example Want to try list">
-      <WishlistRow name="Saffron & Salt" meta="Restaurant · 2.1 km" source="Saved from search" kind="noodle" />
-      <WishlistRow name="Little Ladoo Bakery" meta="Bakery · 800 m" source="From Ronnie’s diary" kind="cinnamon" />
-      <WishlistRow name="Mosaic Café" meta="Café · Rajpur Road" source="Added by you" kind="sprout" tried="yesterday" />
+      <WishlistRow
+        name={places.coconut.name}
+        meta={placeMeta('coconut')}
+        source="Saved from search"
+        photo={places.coconut.photo}
+      />
+      <WishlistRow
+        name={places.fernhouse.name}
+        meta={placeMeta('fernhouse')}
+        source={`From ${friends.meera.name}’s diary`}
+        photo={places.fernhouse.photo}
+      />
+      <WishlistRow
+        name={places.butterpaper.name}
+        meta={placeMeta('butterpaper')}
+        source={`From ${friends.ronnie.name}’s diary`}
+        photo={places.butterpaper.photo}
+        tried="last week"
+      />
     </ul>
   </Block>
 
   <Block
     id="from-friends"
-    title="See where your friends ate."
+    title="See where your friends went."
     line="Friends who share their diary show up with a must-try dish. Read-only, and notes stay private."
     flip
   >
     <ul class="rows" slot="visual" aria-label="Example From friends list">
-      <FriendRow friend="Ronnie" place="Hill Road Momos" rating={5} when="Yesterday" mustTry="Jhol momo" />
-      <FriendRow friend="Meera" place="Banyan Tree Dhaba" rating={4} when="3 days ago" tone="mustard" />
+      <FriendRow
+        friend={friends.ronnie.name}
+        place={places.pleat.name}
+        rating={5}
+        when="Yesterday"
+        mustTry={dishes.jholMomo.name}
+      />
+      <FriendRow
+        friend={friends.meera.name}
+        place={places.fernhouse.name}
+        rating={5}
+        when="3 days ago"
+        mustTry="Cold coffee"
+        tone="mustard"
+      />
     </ul>
   </Block>
 
@@ -125,7 +164,7 @@ const faq: FaqItem[] = [
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-8);
-    inline-size: min(100%, 28rem);
+    inline-size: min(100%, var(--mock-w-wide));
     margin: 0;
     padding: 0;
     list-style: none;

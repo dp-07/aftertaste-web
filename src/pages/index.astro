@@ -11,7 +11,7 @@ import { organizationLd, softwareApplicationLd } from '../lib/schema';
 const jsonLd = [organizationLd(), softwareApplicationLd()];
 ---
 
-<BaseLayout description={site.description} og="home" jsonLd={jsonLd} coffeeLink>
+<BaseLayout description={site.description} og="home" jsonLd={jsonLd}>
   <Hero />
   <Steps />
   <Teasers />

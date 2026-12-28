@@ -12,7 +12,7 @@ export const site = {
   /** Brand descriptor (2026-12-06): the home title and the feature-page title suffix. og:site_name stays `name`. */
   descriptor: 'Aftertaste food diary',
   description:
-    'Aftertaste is a private food diary for Android, iOS coming later. Log every place and dish you eat, with a photo and a rating, and know what to order next time.',
+    'Aftertaste is a private food diary for Android, iOS coming later. Log every place and dish you try, with a photo and a rating, and know what to order next time.',
   contactEmail: 'hello@theaftertaste.app',
   /**
    * Store listing URLs, one per platform (Aftertaste is a native app for
