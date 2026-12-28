@@ -16,6 +16,7 @@ import DishCard from '../components/app/DishCard.astro';
 import PlaceList from '../components/app/PlaceList.astro';
 import Receipt from '../components/brand/Receipt.astro';
 import InkLink from '../components/ui/InkLink.astro';
+import { dishes, placeMeta, places, receiptDishes, visitTotal, visits } from '../config/demo';
 import { site } from '../config/site';
 import { faqPageLd } from '../lib/schema';
 import type { FaqItem } from '../lib/schema';
@@ -24,7 +25,7 @@ const faq: FaqItem[] = [
   {
     q: 'How do I remember what I ordered at a restaurant?',
     a: [
-      'Log the place and each dish as you eat: up to three photos, taste and value ratings out of 5, the price and a note. Aftertaste keeps every visit under the place, so you can open it later and see what you had.',
+      'Log the place and each dish while you are there: up to three photos, taste and value ratings out of 5, the price and a note. Aftertaste keeps every visit under the place, so you can open it later and see what you had.',
     ],
   },
   {
@@ -49,7 +50,6 @@ const faq: FaqItem[] = [
 ---
 
 <BaseLayout
-  coffeeLink
   title="Remember what you ordered"
   titleSuffix={site.descriptor}
   description="Forgot which dish was the good one? Aftertaste is a private food diary that keeps what you ordered at each place, with a photo, a rating and the price."
@@ -61,22 +61,12 @@ const faq: FaqItem[] = [
     title="Remember what you ordered, and where."
     line="A good dish is easy to forget. Aftertaste keeps the place, the dish, the price and how it tasted, so next time you know what to order."
   >
-    <DishCard
-      slot="visual"
-      nameTag="p"
-      name="Jhol momo"
-      taste={5}
-      value={4}
-      price="₹180"
-      diet="nonVeg"
-      mustTry
-      kind="noodle"
-    />
+    <DishCard slot="visual" nameTag="p" dish={dishes.jholMomo} eager />
   </FeatureHead>
 
   <GuideSection id="forgetting" title="Good dishes are easy to lose">
     <p>
-      Most of us have done this. You eat somewhere and one dish is so good that you tell the whole table to try it. You
+      Most of us have done this. You go somewhere and one dish is so good that you tell the whole table to try it. You
       promise yourself you will order it again. A month later you are back at the counter, or scrolling a map, and you
       can’t remember what it was called. Was it the jhol momo or the thukpa?
     </p>
@@ -94,17 +84,17 @@ const faq: FaqItem[] = [
       There is more on <InkLink href="/log">logging a place</InkLink>.
     </p>
     <p>
-      Then you add what you ate. Snap the dish, rate its taste and its value out of 5, add the price, and leave a note
+      Then you add what you had. Snap the dish, rate its taste and its value out of 5, add the price, and leave a note
       for future you, like “ask for the spicy chutney”. The two ratings are separate because a dish can taste great and
       still cost too much, and next time you will want to know both.
     </p>
     <PlaceList
       slot="visual"
       label="Example: searching for a place"
-      query="hill road"
+      query="rajpur road"
       items={[
-        { name: 'Hill Road Momos', meta: 'Restaurant · 450 m' },
-        { name: 'Hill Road Bakehouse', meta: 'Bakery · 1.1 km' },
+        { name: places.pleat.name, meta: placeMeta('pleat') },
+        { name: places.fernhouse.name, meta: placeMeta('fernhouse') },
       ]}
     />
   </GuideSection>
@@ -121,16 +111,13 @@ const faq: FaqItem[] = [
     </p>
     <Receipt
       slot="visual"
-      placeName="Hill Road Momos"
-      area="Dehradun"
-      date="12 Nov 2026"
-      dishes={[
-        { name: 'Jhol momo', rating: 5, value: 4, price: '₹180', mustTry: true },
-        { name: 'Thukpa', rating: 4, value: 4, price: '₹220' },
-      ]}
-      notes="Ask for the spicy chutney."
-      total="₹400"
-      overall={5}
+      placeName={places[visits.pleatNov.place].name}
+      area={places[visits.pleatNov.place].city}
+      date={visits.pleatNov.date}
+      dishes={receiptDishes(visits.pleatNov.dishes)}
+      notes={visits.pleatNov.notes}
+      total={visitTotal(visits.pleatNov.dishes)}
+      overall={visits.pleatNov.overall}
     />
   </GuideSection>
 
@@ -138,7 +125,8 @@ const faq: FaqItem[] = [
     <p>
       The diary matters most when you are hungry. Open a place and you can see what you had, what it cost and whether
       you would go back. The Gallery keeps every dish photo in one mosaic, month by month, and On this day shows what
-      you ate on this date in earlier months or years.
+      you had on this date in earlier months or years. Filters narrow it to food, drinks or desserts, a diet, your Taste
+      4+ dishes or your must-tries.
     </p>
     <p>
       If you haven’t decided where to eat, Try out Today offers one place a day from your own lists: a spot from your

@@ -49,15 +49,14 @@ interface Sample {
   /** The place, when the title is a dish; empty for a Want to try place. */
   at: string;
   meta: string;
-  /** "Your favourite", "Loved by Ronnie"; empty for a Want to try place. */
+  /** "Your favourite", "Loved by Meera"; empty for a Want to try place. */
   memory: string;
   caption: string;
   /** The dish's taste rating; 0 = no dish. */
   rating: number;
-  kind: string;
 }
 
-/** "What should we eat?" demo: a random sample that is never the last one. */
+/** "What are we having?" demo: a random sample that is never the last one. */
 function decisionDemo() {
   const root = document.querySelector<HTMLElement>('[data-decision]');
   if (!root) return;
@@ -67,6 +66,7 @@ function decisionDemo() {
   const label = root.querySelector<HTMLElement>('[data-pick-label]');
   const status = root.querySelector<HTMLElement>('[data-status]');
   const field = (name: string) => root.querySelector<HTMLElement>(`[data-${name}]`);
+  const photos = [...root.querySelectorAll<HTMLElement>('[data-photo]')];
   if (!pick || !button || !label || !status || samples.length < 2) return;
 
   let last = -1;
@@ -88,7 +88,7 @@ function decisionDemo() {
       field('polaroid-caption')!.textContent = s.caption;
       field('polaroid-rating')!.textContent = s.rating ? s.rating.toFixed(1) : '';
       pick.dataset.rated = String(s.rating > 0);
-      pick.dataset.kind = s.kind;
+      photos.forEach((p) => (p.hidden = p.dataset.photo !== String(i)));
       root.classList.add('has-pick');
       pick.classList.remove('is-revealing');
       void pick.offsetWidth; // restart the reveal

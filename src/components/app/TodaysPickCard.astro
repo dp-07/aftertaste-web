@@ -14,14 +14,14 @@
  * the old print out and drops the next one in, tilted the other way, and
  * announces it; the caption is today's date. Without JavaScript the first
  * place shows, with no caption, and the link is hidden. The buttons are drawn,
- * not buttons, and hidden from assistive tech. Every place is made up; food
- * glyphs stand in for photos.
+ * not buttons, and hidden from assistive tech. Every place is made up (demo
+ * diary, src/config/demo.ts). Only the first print loads with the page.
  */
 import Icon from '../ui/Icon.astro';
 import Polaroid from './Polaroid.astro';
 import Thumb from './Thumb.astro';
+import type { DemoPhoto } from '../../config/demo';
 
-type Kind = 'mushroom' | 'sprout' | 'noodle' | 'cinnamon';
 export interface Pick {
   name: string;
   /** Area and city, as the app prints them. */
@@ -34,7 +34,7 @@ export interface Pick {
   hours?: string;
   /** An own pick with a review: the sheet also offers "See rating". */
   own?: boolean;
-  kind: Kind;
+  photo: DemoPhoto;
 }
 
 interface Props {
@@ -57,7 +57,7 @@ const { picks, label } = Astro.props;
       <div class="pick" data-pick-panel hidden={n > 0 ? true : undefined}>
         <span class="print-wrap">
           <Polaroid class="print" rating={p.dish?.rating ?? null}>
-            <Thumb kind={p.kind} />
+            <Thumb photo={p.photo} widths={[320, 480, 640]} sizes="(width >= 30rem) 17rem, 64vw" priority={n === 0} />
           </Polaroid>
         </span>
         <div class="body">
@@ -113,7 +113,7 @@ const { picks, label } = Astro.props;
 
 <style>
   .sheet {
-    inline-size: min(100%, 26rem);
+    inline-size: min(100%, var(--mock-w));
     margin: 0;
     padding: 0 var(--s-20) var(--s-16);
     border-radius: var(--r-xl);
@@ -162,7 +162,7 @@ const { picks, label } = Astro.props;
   }
   .print-wrap {
     display: block;
-    inline-size: min(82%, 400px);
+    inline-size: min(74%, 320px);
     margin: var(--s-16) auto 0;
   }
   .print-wrap :global(.print) {
@@ -171,7 +171,7 @@ const { picks, label } = Astro.props;
   .back-print {
     align-self: start;
     justify-self: center;
-    inline-size: min(82%, 400px);
+    inline-size: min(74%, 320px);
     aspect-ratio: 1 / 1.13;
     margin-block-start: var(--s-16);
     background: color-mix(in srgb, var(--polaroid-paper), var(--line-strong) 60%);
@@ -188,7 +188,7 @@ const { picks, label } = Astro.props;
   }
   .name {
     font-family: var(--font-display);
-    font-size: 1.75rem;
+    font-size: 1.375rem;
     line-height: 1.15;
     color: var(--text);
   }

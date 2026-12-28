@@ -162,9 +162,13 @@ Durable lessons so future sessions do not repeat mistakes. Each entry: what happ
 
 `scripts/check-contrast.mjs` hard-codes token values instead of reading `tokens.css`. The v1.9 alignment changed `tokens.css` but not the script, so the gate kept passing on old values (light `muted` #6B6257, dark `primary-ink` #E0573D) until the 2026-11-17 sync. Whenever a colour token changes, change it in the script too. Text on the paper pattern is checked against a computed composite (`bgPattern` = `muted` at `--pattern-opacity` over `bg`).
 
-## Percentage glyph sizes inside grid tiles
+## Demo photos: sized slots, lazy hidden states (2026-12-27)
 
-`Thumb` centres a `FoodMark` with `display: grid` and sizes it at 62 %. In a tile whose height comes from the parent grid (the Gallery mosaic's spanning tiles), that percentage height does not resolve and the glyph grows to its width-derived size and spills out. Mosaic tiles use fixed rem sizes instead.
+`Thumb` (the dish photo) never sizes itself: the host gives the slot a width and height or an aspect ratio, and the picture fills it with `object-fit: cover`, so the photo cannot shift the layout. Replica states that start hidden (another Try out Today pick, the other "What are we having?" samples, a later Digested card) are lazy `<img>`s inside `hidden` / `display: none` parents, so they download only when shown; switch them by toggling `hidden`, not opacity. The above-the-fold photo that is a page's LCP (the first Try out Today print on `/today`) needs `priority` (eager plus `fetchpriority="high"`): without it mobile LCP was 2.03 s, with it 1.81 s. Astro's `<Picture>` also writes a full-size JPEG fallback (1200 px) that modern browsers never download; that is expected. The old FoodMark glyph gotcha (percentage heights in grid tiles) went with FoodMark.
+
+## The compact scale and `.scale-classic` (2026-12-27)
+
+The type, inner spacing, radius and control tokens were made compact in `tokens.css`; `.scale-classic` re-declares the first values (and its own `font-size` / `line-height`, so inherited text does not pick up the compact body size). The header and beta banner carry the class, and `LegalPage` passes `classicScale` so `<body>` carries it on `/privacy`, `/terms` and `/content-guidelines`. A new token that changes size must be declared in both places, or those pages drift. Hard-coded sizes in shared components that appear on legal pages (the footer numerals, for example) were left alone for the same reason. Check with a pixel diff of before and after screenshots (the 2026-12-27 run: privacy and terms identical at 4 widths × 2 themes, header band identical on every page).
 
 ## Smaller gotchas
 

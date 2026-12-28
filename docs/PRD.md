@@ -18,7 +18,7 @@ The app lives in a separate repo. This site only reads brand assets, fonts, toke
 
 ## Goals
 
-- Explain the product in one scroll: log places and dishes, a Want to try list, "What should we eat?", Near you, From friends, shareable receipts.
+- Explain the product in one scroll: log places and dishes, a Want to try list, "What are we having?" (was "What should we eat?"), Near you, From friends, shareable receipts.
 - Make the privacy position obvious and honest ("Free. Private by default. No ads, no tracking.") and consistent with the legal pages.
 - Look like the app: the "tactile editorial" direction in [DESIGN](DESIGN.md).
 - Meet the quality bar below on every page.

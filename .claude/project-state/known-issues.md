@@ -5,13 +5,16 @@
 - **Store badges:** hidden during the beta; each returns in the hero when `site.playStoreUrl` / `site.appStoreUrl` is set, with the store's official artwork.
 - **Both D1 databases need the tables**: confirm `aftertaste-beta-preview` was set up in its Console as well as production.
 - **No-JS sign-ups skip the minimum-time check** (by design; honeypot, rate limit and validation still apply).
-- **Diary entries are placeholders** (`src/config/diary.ts`, `sample: true`), labelled on the page.
+- **Sample data is the demo diary** (`src/config/demo.ts`, 2026-12-27): invented places and friends, real free-licence food photos (sources in `docs/DEMO-PHOTOS.md`), labelled as sample on every page.
 - **`www.theaftertaste.app` → apex** needs a Cloudflare Bulk Redirect plus a proxied `www` DNS record (`_redirects` cannot match hostnames); steps in README "Domain".
 - **`hello@theaftertaste.app` must receive mail** (e.g. Cloudflare Email Routing) before launch.
 - **Legal contact resolved:** the app repo's legal drafts (commit `95d7fbb`) use `hello@theaftertaste.app`; synced, no old-domain rewrites needed.
 - **`.well-known/assetlinks.json`** absent on purpose: needs the release signing certificate SHA-256 fingerprint.
 - **Node 22.23.5** (2026-11-11, security release) can replace 22.23.4 once it is 14 days old (2026-11-25).
-- **Sample content:** place names in the demos (Hill Road Momos, Banyan Tree Dhaba, Little Ladoo Bakery, Saffron & Salt, Mosaic Café, Hill Road Bakehouse, Clock Tower Tea Stall), the sample receipts, the diary placeholders and the taste-report numbers and friend names (Ronnie, Meera, Kabir) are invented examples; the demo says so.
+- **Sample content:** place names in the demos (Pleat & Broth, Second Kettle, Peepal Chhaon Dhaba, Butterpaper Bakery, Fernhouse Café, Coconut Tiffin Room; checked against real restaurants on 2026-12-27), the receipts, Digested and taste-report numbers and the friends (Ronnie, Meera) are invented; the pages say so.
+- **Dish type and Gallery filters are on the site before the app merges them (2026-12-27):** both are built on the app's `task/wording-type-gallery`, not on its work-branch or in production. Merge the website to `main` only after the app ships them, or remove the `/log` #filters block, the DishTypeRow and the guide lines first.
+- **`docs/DEMO-PHOTOS.md` is public on GitHub** (the repo is public), though never on the site. It holds only photo links, photographers' public names and licences.
+- **`/patron` is reachable only from the 404 and by its URL** (2026-12-27: the feature pages and guides dropped the footer link because the app's website link reaches them in one tap). Promote it again only through a page the app cannot reach in one tap.
 - **Full-page screenshots** must set `content-visibility: visible` on `.defer-render` (the audit script does), or Chrome leaves offscreen sections blank in the capture. Real browsing is unaffected.
 - **Policy wording (2026-11-26):** the app's privacy policy §8 says both "a monthly look" and that the report "refreshes once a week", and the weekly refresh is not scheduled yet (app feature-status: cron not run). The site says "monthly" only. Fix the wording in the app repo later, then re-sync.
 - **Privacy policy still says "for iOS and Android" (2026-12-06):** synced verbatim, so the site and the policy disagree on platform order and on iOS status. Reword in the app repo, then `npm run sync:legal`.

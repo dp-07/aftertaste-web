@@ -3,9 +3,10 @@
  * The app's Digested story (src/screens/digest in the app), as a small
  * replica: a card with a segmented progress bar, "November, digested" and a
  * drawn close button, then one card at a time with a drawn Share button.
- * Cards: the eating-style stamp, the headline number, the best bite (the
+ * Cards: the food-personality stamp, the headline number, the best bite (the
  * shared Polaroid) and the dare. Lines are the app's own built-in lines (the
- * ones it uses without the taste report). Everything else is sample data.
+ * ones it uses without the taste report). Everything else is the demo diary's
+ * November (src/config/demo.ts).
  *
  * Enhanced by src/scripts/digest.ts: Previous / Next step through the cards
  * with a short crossfade (instant under reduced motion) and announce the card.
@@ -16,12 +17,15 @@ import Icon from '../ui/Icon.astro';
 import SealMark from '../brand/SealMark.astro';
 import Polaroid from './Polaroid.astro';
 import Thumb from './Thumb.astro';
+import { dishes, november as m, places } from '../../config/demo';
 
 interface Props {
   label: string;
 }
 const { label } = Astro.props;
-const cards = ['Your eating style', 'Places visited', 'Best bite', 'This week’s dare'];
+const cards = ['Your food personality', 'Places visited', 'Best bite', 'This week’s dare'];
+const best = dishes[m.bestBite];
+const dare = places[m.dare];
 ---
 
 <figure class="story" aria-label={label} data-digest>
@@ -32,7 +36,7 @@ const cards = ['Your eating style', 'Places visited', 'Best bite', 'This week’
   </div>
   <div class="top" aria-hidden="true">
     <SealMark class="story-seal" />
-    <span class="t-label month">November, digested</span>
+    <span class="t-label month">{m.label}, digested</span>
     <span class="close">
       <Icon name="x" size={18} />
     </span>
@@ -40,32 +44,33 @@ const cards = ['Your eating style', 'Places visited', 'Best bite', 'This week’
 
   <div class="cards">
     <div class="card on" role="group" data-digest-card aria-label={cards[0]}>
-      <p class="kicker">Your November</p>
-      <div class="stamp" aria-label="Spice Chaser, November 2026" role="img">
+      <p class="kicker">Your {m.label}</p>
+      <div class="stamp" aria-label={`${m.style}, ${m.long}`} role="img">
         <span class="stamp-month" aria-hidden="true">
-          NOV 2026
+          {m.short}
         </span>
         <span class="stamp-title" aria-hidden="true">
-          SPICE CHASER
+          {m.style.toUpperCase()}
         </span>
         <span class="stamp-fact" aria-hidden="true">
-          9 SPICY DISHES
+          {m.spicyDishes} SPICY DISHES
         </span>
       </div>
       <p class="line">You keep reaching for the heat, and the heat keeps answering.</p>
       <p class="chips">
-        <span class="chip">14 dishes</span>
-        <span class="chip">5 new places</span>
+        <span class="chip">{m.dishes} dishes</span>
+        <span class="chip">{m.newPlaces} new places</span>
       </p>
     </div>
 
     <div class="card" role="group" data-digest-card aria-label={cards[1]}>
       <p class="kicker">Places visited</p>
       <p class="number">
-        11<span class="visually-hidden"> places this month</span>
+        {m.places}
+        <span class="visually-hidden"> places this month</span>
       </p>
       <p class="delta t-mono">
-        <Icon name="arrow-up" size={14} /> 6 last month
+        <Icon name="arrow-up" size={14} /> {m.placesBefore} last month
       </p>
       <p class="line">Your month at the table, counted in places.</p>
     </div>
@@ -73,17 +78,17 @@ const cards = ['Your eating style', 'Places visited', 'Best bite', 'This week’
     <div class="card" role="group" data-digest-card aria-label={cards[2]}>
       <p class="kicker">Best bite</p>
       <span class="bite">
-        <Polaroid caption="Jhol momo" rating={5}>
-          <Thumb kind="noodle" />
+        <Polaroid caption={best.name} rating={best.taste}>
+          <Thumb photo={best.photo} widths={[176, 352]} sizes="11rem" />
         </Polaroid>
       </span>
-      <p class="line">at Hill Road Momos</p>
+      <p class="line">at {places[best.place].name}</p>
     </div>
 
     <div class="card" role="group" data-digest-card aria-label={cards[3]}>
       <p class="kicker">This week’s dare</p>
-      <p class="dare-place">Saffron &amp; Salt</p>
-      <p class="t-mono muted">On your list since August</p>
+      <p class="dare-place">{dare.name}</p>
+      <p class="t-mono muted">On your list since {m.dareSince}</p>
       <p class="line">It has been on your list long enough. Make it this week.</p>
     </div>
   </div>
@@ -106,7 +111,7 @@ const cards = ['Your eating style', 'Places visited', 'Best bite', 'This week’
   .story {
     display: grid;
     gap: var(--s-12);
-    inline-size: min(100%, 24rem);
+    inline-size: min(100%, calc(var(--mock-w) - 1.5rem));
     margin: 0;
     padding: var(--s-12) var(--s-16) var(--s-16);
     border-radius: var(--r-xl);
@@ -184,7 +189,7 @@ const cards = ['Your eating style', 'Places visited', 'Best bite', 'This week’
     color: var(--text);
   }
 
-  /* The eating-style stamp: a round double rule in paprika ink, pressed at a slight angle. */
+  /* The food-personality stamp: a round double rule in paprika ink, pressed at a slight angle. */
   .stamp {
     display: grid;
     place-content: center;
@@ -208,7 +213,7 @@ const cards = ['Your eating style', 'Places visited', 'Best bite', 'This week’
   .stamp-title {
     max-inline-size: 7rem;
     font-family: var(--font-display);
-    font-size: 1.375rem;
+    font-size: 1.25rem;
     line-height: 1.1;
     letter-spacing: 0.04em;
   }
@@ -227,7 +232,7 @@ const cards = ['Your eating style', 'Places visited', 'Best bite', 'This week’
 
   .number {
     font-family: var(--font-display);
-    font-size: 6rem;
+    font-size: 4.75rem;
     line-height: 1;
     color: var(--primary);
   }

@@ -1,87 +1,99 @@
 ---
 /**
- * "What should we eat?" — the app's DecisionCard as a small working demo.
- * "Pick for me" reveals one of a few sample picks as the app's v1.22 result:
- * dish first, a Polaroid (48% of the row) beside the words, a small green
- * memory line ("Your favourite", "Loved by Ronnie") above the dish, "at
+ * "What are we having?" (called "What should we eat?" until the app's
+ * 2026-12-27 wording change): the app's DecisionCard as a small working demo.
+ * "Pick for me" reveals one of a few demo-diary picks as the app's v1.22
+ * result: dish first, a Polaroid (48% of the row) beside the words, a small
+ * green memory line ("Your favourite", "Loved by Meera") above the dish, "at
  * <Place>" in italic, then the meta line. A Want to try place has no dish or
  * memory line; its caption says "On your list". The Polaroid drops in (app
  * POLAROID_* timings: from 16 px above and −6°, 400 ms); reduced motion fades.
  * The result is announced through a polite live region. Without JS the first
- * sample is shown and the button is hidden. Logic: src/scripts/landing.ts.
+ * sample is shown and the button is hidden. Each sample has its own photo; only
+ * the shown one is downloaded. Logic: src/scripts/landing.ts.
  */
-import FoodMark from '../brand/FoodMark.astro';
 import Loader from '../brand/Loader.astro';
 import Icon from '../ui/Icon.astro';
 import Polaroid from '../app/Polaroid.astro';
+import Thumb from '../app/Thumb.astro';
+import { dishes, friends, places, type DemoPhoto, type DishId, type PlaceId } from '../../config/demo';
+
+interface Sample {
+  title: string;
+  at: string;
+  meta: string;
+  memory: string;
+  caption: string;
+  rating: number;
+}
+
+const meta = (id: PlaceId) => `${places[id].category}, ${places[id].distance}`;
+const listed = (id: PlaceId): Sample & { photo: DemoPhoto } => ({
+  title: places[id].name,
+  at: '',
+  meta: meta(id),
+  memory: '',
+  caption: 'On your list',
+  rating: 0,
+  photo: places[id].photo,
+});
+const dish = (id: DishId, memory: string, caption: string): Sample & { photo: DemoPhoto } => {
+  const d = dishes[id];
+  return {
+    title: d.name,
+    at: places[d.place].name,
+    meta: meta(d.place),
+    memory,
+    caption,
+    rating: d.taste,
+    photo: d.photo,
+  };
+};
 
 const samples = [
-  {
-    title: 'Hill Road Momos',
-    at: '',
-    meta: 'Restaurant, 1.2 km',
-    memory: '',
-    caption: 'On your list',
-    rating: 0,
-    kind: 'mushroom',
-  },
-  {
-    title: 'Dal makhani',
-    at: 'Banyan Tree Dhaba',
-    meta: 'Dhaba, 3.4 km',
-    memory: 'Your favourite',
-    caption: 'March',
-    rating: 5,
-    kind: 'sprout',
-  },
-  {
-    title: 'Cinnamon roll',
-    at: 'Little Ladoo Bakery',
-    meta: 'Bakery, 800 m',
-    memory: 'Loved by Ronnie',
-    caption: 'via Ronnie · November',
-    rating: 5,
-    kind: 'cinnamon',
-  },
-  {
-    title: 'Saffron & Salt',
-    at: '',
-    meta: 'Restaurant, 2.1 km',
-    memory: '',
-    caption: 'On your list',
-    rating: 0,
-    kind: 'noodle',
-  },
+  listed('coconut'),
+  dish('dalMakhani', 'Your favourite', 'November'),
   {
     title: 'Cold coffee',
-    at: 'Mosaic Café',
-    meta: 'Café, 650 m',
-    memory: 'Your favourite',
-    caption: 'October',
-    rating: 4,
-    kind: 'sprout',
+    at: places.fernhouse.name,
+    meta: meta('fernhouse'),
+    memory: `Loved by ${friends.meera.name}`,
+    caption: `via ${friends.meera.name} · December`,
+    rating: 5,
+    photo: places.fernhouse.photo,
   },
-] as const;
-const first = samples[0];
+  dish('jholMomo', 'Your favourite', 'November'),
+  dish('cinnamonRoll', 'One of your favourites', 'December'),
+];
+const data: Sample[] = samples.map((x) => ({
+  title: x.title,
+  at: x.at,
+  meta: x.meta,
+  memory: x.memory,
+  caption: x.caption,
+  rating: x.rating,
+}));
+const first = samples[0]!;
 ---
 
-<div class="decision" data-decision data-samples={JSON.stringify(samples)}>
+<div class="decision" data-decision data-samples={JSON.stringify(data)}>
   <div class="title-row">
     <span class="tile">
       <Icon name="shuffle" size={18} />
     </span>
-    <h3 class="t-card-title">What should we eat?</h3>
+    <h3 class="t-card-title">What are we having?</h3>
   </div>
   <p class="t-body-sm muted idle-copy">We'll pick from your list, your favourites and friends' top spots.</p>
 
-  <div class="pick" data-pick data-kind={first.kind} data-rated={String(first.rating > 0)}>
+  <div class="pick" data-pick data-rated={String(first.rating > 0)}>
     <span class="print">
       <Polaroid caption={first.caption} rating={first.rating || 5}>
         <span class="photo">
-          <FoodMark kind="mushroom" />
-          <FoodMark kind="sprout" />
-          <FoodMark kind="noodle" />
-          <FoodMark kind="cinnamon" />
+          {samples.map((x, i) => (
+            <span class="photo-slot" data-photo={i} hidden={i > 0 ? true : undefined}>
+              <Thumb photo={x.photo} widths={[200, 400]} sizes="(width >= 30rem) 11rem, 40vw" />
+            </span>
+          ))}
         </span>
       </Polaroid>
     </span>
@@ -116,7 +128,7 @@ const first = samples[0];
   .decision {
     display: grid;
     gap: var(--s-12);
-    max-inline-size: 26rem;
+    max-inline-size: var(--mock-w);
     padding: var(--s-20);
     border-radius: var(--r-lg);
     background: var(--surface);
@@ -169,32 +181,23 @@ const first = samples[0];
 
   .photo {
     display: grid;
-    place-items: center;
-    background: var(--primary-soft);
+    inline-size: 100%;
+    block-size: 100%;
   }
 
-  .photo :global(.food) {
+  .photo-slot {
     grid-area: 1 / 1;
-    inline-size: 46%;
-    block-size: 46%;
-    display: none;
-  }
-
-  .pick[data-kind='mushroom'] :global(.food--mushroom),
-  .pick[data-kind='sprout'] :global(.food--sprout),
-  .pick[data-kind='noodle'] :global(.food--noodle),
-  .pick[data-kind='cinnamon'] :global(.food--cinnamon) {
     display: block;
   }
 
-  .pick[data-kind='sprout'] .photo {
-    background: var(--accent-green-tint);
+  .photo-slot[hidden] {
+    display: none;
   }
-  .pick[data-kind='noodle'] .photo {
-    background: color-mix(in srgb, var(--mustard) 22%, var(--surface));
-  }
-  .pick[data-kind='cinnamon'] .photo {
-    background: color-mix(in srgb, var(--g-dough) 20%, var(--surface));
+
+  .photo-slot :global(.thumb) {
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 0;
   }
 
   .pick-text {

@@ -31,6 +31,8 @@ interface Props {
   jsonLd?: object[];
   /** Footer "Buy us a coffee" link. Off by default: /privacy, /terms and /support must never carry it. */
   coffeeLink?: boolean;
+  /** Keep the whole page on the first type and spacing scale (.scale-classic in tokens.css): the legal pages. */
+  classicScale?: boolean;
 }
 
 const {
@@ -41,6 +43,7 @@ const {
   noindex = false,
   jsonLd = [],
   coffeeLink = false,
+  classicScale = false,
 } = Astro.props;
 const fullTitle = title ? `${title} · ${titleSuffix}` : `${site.descriptor}: ${site.tagline.toLowerCase()}`;
 const pathname = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
@@ -96,7 +99,7 @@ const ogAlt = `${site.name}: ${site.tagline}`;
     ))}
     <slot name="head" />
   </head>
-  <body>
+  <body class:list={[{ 'scale-classic': classicScale }]}>
     <a class="skip-link" href="#main">
       Skip to content
     </a>
