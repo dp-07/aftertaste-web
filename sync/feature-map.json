@@ -351,7 +351,7 @@
     {
       "id": "dish-type",
       "app_feature": "Dish type on Add dish: a 'Type' row (Food, Drink, Dessert; Food by default) just above Diet; Drink with no diet preselects Veg; edit shows the stored type; the export carries type and diet; never sent to any AI",
-      "status": "built-unmerged",
+      "status": "merged",
       "app_sources": [
         "src/constants/dishKinds.ts",
         "src/screens/addDish/AddDishScreen.tsx",
@@ -374,13 +374,13 @@
         }
       ],
       "claims": ["each dish is food, drink or dessert", "veg, non-veg or vegan stays a separate mark"],
-      "evidence": "App task/wording-type-gallery a267d3e (head ff03643), read with git show on 2026-12-27; pushed, not merged into the app's work-branch, migration not yet on prod.",
-      "notes": "Added at the owner's request (2026-12-27) ahead of the app merge. Do not promote the website to main before the app ships this (risk recorded in decisions 2026-12-27). The site does not claim the Veg preselect for drinks."
+      "evidence": "App task/wording-type-gallery a267d3e (head ff03643), read with git show on 2026-12-27; pushed, not merged into the app's work-branch, migration not yet on prod. 2026-12-29: a267d3e, 3353a17 and b2779fc are on the app's origin/work-branch (head 12de49b).",
+      "notes": "Merged in the app on or before 2026-12-29; the website shipped it to main the same day (PR #19)."
     },
     {
       "id": "gallery-filters",
       "app_feature": "Gallery filters: a Filters chip opens a sheet with Type (Food, Drink, Dessert) and Diet (Veg, Non-veg, Vegan) as multi-select chips (OR within a group), Taste 4+ ('Rated 4 or 5 for taste') and Must-try switches; groups combine (AND); live 'Show N photos', Clear all, removable chips, 'Nothing matches' with Clear filters; one filtered list feeds the grid, month counts, On this day and the viewer; filters are not saved",
-      "status": "built-unmerged",
+      "status": "merged",
       "app_sources": [
         "src/utils/galleryFilters.ts",
         "src/screens/gallery/GalleryFilterSheet.tsx",
@@ -405,8 +405,8 @@
         "filter the Gallery by type, diet, Taste 4+ or Must-try",
         "mix filters; Clear all shows every photo again"
       ],
-      "evidence": "App task/wording-type-gallery 3353a17 (head ff03643), read with git show on 2026-12-27; pushed, not merged.",
-      "notes": "Replica omits the removable chips row and the scope chips; the sheet and its result grid are shown together. Same merge caveat as dish-type."
+      "evidence": "App task/wording-type-gallery 3353a17 (head ff03643), read with git show on 2026-12-27; pushed, not merged. 2026-12-29: a267d3e, 3353a17 and b2779fc are on the app's origin/work-branch (head 12de49b).",
+      "notes": "Merged in the app on or before 2026-12-29; the website shipped it to main the same day (PR #19)."
     },
     {
       "id": "receipt",
@@ -847,5 +847,5 @@
     "branch": "task/web-seo-20261206",
     "note": "Website-only change (no app sync): platform wording, descriptor titles, JSON-LD, three guides, FAQ blocks, founder block. See seo-report-20261206.md."
   },
-  "updated": "2026-12-27"
+  "updated": "2026-12-29"
 }

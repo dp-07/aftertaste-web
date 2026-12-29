@@ -15,7 +15,7 @@
 | App sync 2026-11-17: Today’s pick, Gallery, More in Aftertaste index, booking FAQ, App UI v1.10                              | done (task/sync-app-20261117); policy wording proposed (STOP) |
 | Real app screenshot                                                                                                          | placeholder (human)                                           |
 | Diary photos and real entries                                                                                                | demo diary with free-licence photos (2026-12-27)              |
-| Dish type, Gallery filters (app task/wording-type-gallery, unmerged in the app)                                              | on the site, waiting for the app merge before `main`          |
+| Dish type, Gallery filters (app task/wording-type-gallery, unmerged in the app)                                              | live; merged in the app (2026-12-29)                          |
 | Store listing links + official badges (Google Play, App Store)                                                               | pending (launch)                                              |
 | assetlinks.json                                                                                                              | pending (needs signing fingerprint)                           |
 | SEO pass 2026-12-06: descriptor titles, JSON-LD, Android-first wording, three guides, feature-page FAQs, founder block       | done (task/web-seo-20261206, awaiting approval)               |

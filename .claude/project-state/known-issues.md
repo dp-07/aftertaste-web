@@ -12,7 +12,7 @@
 - **`.well-known/assetlinks.json`** absent on purpose: needs the release signing certificate SHA-256 fingerprint.
 - **Node 22.23.5** (2026-11-11, security release) can replace 22.23.4 once it is 14 days old (2026-11-25).
 - **Sample content:** place names in the demos (Pleat & Broth, Second Kettle, Peepal Chhaon Dhaba, Butterpaper Bakery, Fernhouse Café, Coconut Tiffin Room; checked against real restaurants on 2026-12-27), the receipts, Digested and taste-report numbers and the friends (Ronnie, Meera) are invented; the pages say so.
-- **Dish type and Gallery filters are on the site before the app merges them (2026-12-27):** both are built on the app's `task/wording-type-gallery`, not on its work-branch or in production. Merge the website to `main` only after the app ships them, or remove the `/log` #filters block, the DishTypeRow and the guide lines first.
+- **Dish type and Gallery filters (resolved 2026-12-29):** the app merged them into its work-branch (`12de49b`) the same day the site went live with them. Whether its production build carries them yet is the app's release status; the app is in private beta.
 - **`docs/DEMO-PHOTOS.md` is public on GitHub** (the repo is public), though never on the site. It holds only photo links, photographers' public names and licences.
 - **`/patron` is reachable only from the 404 and by its URL** (2026-12-27: the feature pages and guides dropped the footer link because the app's website link reaches them in one tap). Promote it again only through a page the app cannot reach in one tap.
 - **Full-page screenshots** must set `content-visibility: visible` on `.defer-render` (the audit script does), or Chrome leaves offscreen sections blank in the capture. Real browsing is unaffected.

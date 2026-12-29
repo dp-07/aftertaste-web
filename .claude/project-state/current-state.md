@@ -1,5 +1,7 @@
 # Current state (2026-11-13)
 
+- **2026-12-29:** `task/digested-update` (the 2026-12-26 app sync, the demo diary and photos, app wording, dish type and Gallery filters, the compact scale, `/patron` only from the 404) is approved, merged into `work-branch` (PR #18) and live on `main` (PR #19). The app merged its wording, dish type and Gallery filters into its work-branch (`12de49b`), so the feature map now marks them merged. Local `work-branch` fast-forwarded; gates 13/13.
+
 - **2026-12-27 (later):** compact type and components on `task/digested-update` (pushed for a preview): headings about 20% smaller, other text about 10%, tighter cards and controls, section spacing kept; header, banner and legal pages pinned to the first scale (`.scale-classic`, pixel-identical); `/patron` linked only from the 404. Decisions 2026-12-27.
 
 - **2026-12-27:** on `task/digested-update` (pushed for a preview, not merged): one demo diary (`src/config/demo.ts`) with eleven free-licence food photos in every replica, app wording from the unmerged `task/wording-type-gallery` ("What are we having?", had / tried instead of eat / ate), dish type and a working Gallery filters replica on `/log`, no `/patron` link on `/`. Gates 13/13, axe clean, Lighthouse 99-100 (all LCP < 2 s, CLS ≤ 0.003). Decisions 2026-12-27.
