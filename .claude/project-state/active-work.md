@@ -1,3 +1,19 @@
+# Active work: food moments on the homepage (`task/homepage-first`, 2026-12-30) — on branch, not live; pushed for a preview, awaiting "approved"
+
+On top of the homepage-first commits below (same branch, from `a7cab1f`). Paras asked for production-grade food animations after reviewing the preview; structure, demos, links, lid and dead-button fixes were not reopened. One commit per part:
+
+- **B** `23df401` one shared steam piece (`Steam.astro`): soft tapered wisps that rise, bend and thin out, then rest as a faint wisp. Hot dishes and the pots only.
+- **A** `c456f4a` real plates in the hero: tight crops so only food (or the thukpa's own bowl) fills the dish, thin porcelain rim, contact shadow; served with weight; side dishes nudge on Another pick; thukpa, chai and the jhol momo pick steam.
+- **C** `c00a245` the lid presses, lifts like a cloche, steam escapes, stamps come out of it one by one; closing is faster.
+- **D** `f9c78bc` "Still cooking" is now the kitchen (`Kitchen.astro`, keeps `#features`, just above Save your seat): red enamel pot on a lit stove, the four wordmark foods drop in with splashes, the lid lands and rattles, steam; the five features come out as READY tickets (links), replacing the feature cards; On the stove beside the pot; the pot stirs on tap. Privacy line moved above it.
+- **E** `06f10b8` meal story: "pleat" types in and the result is tapped; dots fill one at a time; the card gives under LOGGED.
+- **F** `beabd9d` the pick card keeps one height for every pick.
+- `2521bdb` LCP back to where it was (hidden picks fetch their photo only when shown, smaller plate files); kitchen never scrolls sideways.
+
+Validation: gates 13/13; axe 0 violations plus keyboard checks; browser checks 65/65 (the one legacy meal-check line is a test-script bug, the fixed check passes); 4× CPU scroll at 390 and 1440: p95 frame 16.8 ms, none over 50 ms; CLS 0.002 (390) / 0.005 (1440); Lighthouse home mobile perf 98-99, LCP 2.14-2.27 s (unchanged; target 2.0), desktop 100; phone page 7.20 screens at 390 × 844; first-load images about 31-45 KB. Leftovers (not in this round): Taste report text, desktop gaps on feature pages.
+
+---
+
 # Active work: homepage first (`task/homepage-first`, 2026-12-29) — on branch, not live; pushed for a preview, awaiting "approved"
 
 Branched from `work-branch` @ `989e391` (origin/main's content plus the 2026-12-29 state commit), no earlier `task/homepage-first` existed. One commit per part, so each can be reverted alone (A's seal stamps point at C's `#try-receipt` / `#try-digested`):

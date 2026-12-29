@@ -237,3 +237,16 @@ Owner feedback: one very long page, crammed, too many words, not intuitive. Bran
 - **Floating back-to-top seal** only from 88.5 rem, centred in the right margin (at 1024 to 1400 px its column crossed FAQ + icons, form fields and footer links); below that the footer has "Back to top ↑".
 - **Replicas:** no buttons that do nothing. Try out Today drops ✕, See rating, Take me there (Another pick is primary); Digested drops ✕ and Share (a "1 / 4" counter instead); "See November, digested" links to the story at card 1; "Show N photos" links to the photos; bookmarks are plain status marks.
 - **Skills:** the requested ponytail, motion and UI/UX skills are not installed in this environment; the work followed the repo's own DESIGN and RULES instead.
+
+## 2026-12-30 — Food moments on the homepage (`task/homepage-first`, owner brief)
+
+- **Few moments, each finished in under five seconds, then at rest:** steam, plates, the lid, the kitchen, two meal-story touches. Timing plan per moment in `docs/DESIGN.md` (motion inventory). Only transform and opacity animate; blur is static.
+- **One steam piece** (`Steam.astro`) for every hot thing: the jhol momo pick, the thukpa, the chai print, the lid, the pot. Not on the masala dosa pick (the brief's hot list), never on cold coffee. Cream over photos, theme ink over the page.
+- **Plates:** the momo and thukpa photos are cropped in CSS (no new image files); the thukpa's own white bowl is its rim, the momos get a thin porcelain rim. The chai photo shows its table, so it stays a print. No new photos.
+- **The kitchen replaces both the still cooking strip and the five feature cards**, keeps `#features` (feature-page breadcrumbs point there) and sits right above Save your seat, so the privacy line moved above it. Its h2 is "Still cooking."; the cards' h2 "Dish ratings, receipts, a daily pick." is gone (the ticket names carry the same words). Lede: "Five things are ready to taste. The rest is still on the stove."
+- **Kitchen colours:** the pot is red enamel (`--g-cap`), the lid cream (`--g-stem`), outlines `--paper-ink`: brand food tokens, no new colours. Tickets use the theme surfaces so their text and the green READY ink keep contrast in both themes.
+- **New `Stamp` variant `ready`** (READY, accent green like TRIED, site only).
+- **Phones:** ticket lines hidden (names only, two to a row, READY over the bottom edge) and the pot at 18 rem, to keep the page at 7.2 screens.
+- **Stir** is a real button ("Stir the pot"), disabled until the script runs, so it is never a dead control without JavaScript.
+- **Pick card height:** home card only (feature pages were out of scope); hidden picks keep their layout but fetch their photo only when shown, to protect LCP.
+- **Skills used:** fluid-ux-motion (synced plugin), frontend-design (official plugin) and ponytail (marketplace plugin), read in place; nothing installed or copied.
