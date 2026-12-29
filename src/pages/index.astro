@@ -3,8 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/landing/Hero.astro';
 import MealStory from '../components/landing/MealStory.astro';
 import TryItHere from '../components/landing/TryItHere.astro';
-import Teasers from '../components/landing/Teasers.astro';
-import StillCooking from '../components/landing/StillCooking.astro';
+import Kitchen from '../components/landing/Kitchen.astro';
 import PrivacyLine from '../components/landing/PrivacyLine.astro';
 import JoinBeta from '../components/landing/JoinBeta.astro';
 import { site } from '../config/site';
@@ -17,9 +16,8 @@ const jsonLd = [organizationLd(), softwareApplicationLd()];
   <Hero />
   <MealStory />
   <TryItHere />
-  <Teasers />
   <PrivacyLine />
-  <StillCooking />
+  <Kitchen />
   <JoinBeta />
 </BaseLayout>
 
@@ -28,6 +26,7 @@ const jsonLd = [organizationLd(), softwareApplicationLd()];
   import '../scripts/seal';
   import '../scripts/pick';
   import '../scripts/meal';
+  import '../scripts/kitchen';
   import '../scripts/digest';
   import '../scripts/moved-anchors';
 </script>
