@@ -1,3 +1,20 @@
+# Active work: homepage first (`task/homepage-first`, 2026-12-29) — on branch, not live; pushed for a preview, awaiting "approved"
+
+Branched from `work-branch` @ `989e391` (origin/main's content plus the 2026-12-29 state commit), no earlier `task/homepage-first` existed. One commit per part, so each can be reverted alone (A's seal stamps point at C's `#try-receipt` / `#try-digested`):
+
+- **F** `6a5f7a1` dead buttons out of the replicas (/today, /digested, /log, home): no ✕, See rating, Take me there, Share; Another pick is the primary button; "See November, digested" links to the story at card 1; "Show N photos" links to the photos; bookmarks are plain status marks.
+- **G** `3cc383c` + `bcfd077` floating seal only from 88.5rem, centred in the right margin; footer "Back to top" below that.
+- **A** `32c9a09` hero: compact working Try out Today card, plates landing (steamer, thukpa, chai print), smaller Lift the lid on the card's corner with stamps to the three home demos and a steam puff; "Private beta" said once.
+- **B** `63d2321` One meal, start to finish (`#how-it-works`, sticky phone on wide screens, a scene per step on phones).
+- **C** `9be88d6` Try it here: receipt with Print again, Digested story.
+- **D** `f961fc1` Still cooking strip; `body.home` section rhythm.
+- **E** `c0c4c7f` compact feature links and page-length trims (about 7.2 phone screens).
+- `04caf14` LOGGED contrast in the meal scene, lazy plates.
+
+Validation: gates 13/13, axe 0 violations (all pages, both themes, 375 and 1440) plus keyboard checks, Lighthouse home mobile perf 98-99 / LCP 2.14-2.27 s (target 2.0, see known issues), desktop 100. Leftovers (not in this round): Taste report text, desktop gaps on feature pages.
+
+---
+
 # Active work: compact type and components (`task/digested-update`, 2026-12-27) — approved; merged into `work-branch` (PR #18) and promoted to `main` (PR #19) by the owner on 2026-12-29
 
 Shared tokens made compact (type, inner spacing, radius, controls, replica widths), `.scale-classic` keeps the header, banner and legal pages exactly as before, a few replica headline and photo sizes follow, 44 px touch rows on `/support` topics and the 404 link, `/patron` linked only from the 404 (gate). Before and after screenshots of all 15 pages × 4 widths × 2 themes in `reports/before` and `reports/after` (git-ignored). Decisions 2026-12-27.

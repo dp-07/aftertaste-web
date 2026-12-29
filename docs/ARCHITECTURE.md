@@ -26,7 +26,7 @@ src/
   components/
     brand/              Wordmark, Glyph, SealMark, Stamp, Receipt, PhoneFrame, Loader
     ui/                 Button, InkLink, Icon, ThemeToggle, StoreBadge, Rating, DietMark
-    landing/            home: Hero, HeroSeal, Steps, Teasers, PrivacyLine, JoinBeta; DecisionDemo (on /today)
+    landing/            home: Hero, HeroSeal, MealStory, TryItHere, Teasers, PrivacyLine, StillCooking, JoinBeta; DecisionDemo (on /today)
     feature/            feature pages: FeatureHead, Block, NextUp, ReceiptPrinter
     support/            Faq: the accordion on /support and at the end of each feature page and guide
     guide/              GuideSection, GuideEnd (the guides: remember-what-you-ordered, food-diary-no-calories, restaurant-journal-india)
@@ -43,7 +43,8 @@ src/
   lib/remark-legal.mjs  remark plugin for the legal pages
   pages/                index, log, today, receipt, digested, taste-report, the three guides, privacy, terms, content-guidelines, support, patron, 404
   scripts/              theme.js (inline: theme, beta banner, header menus); modules: landing.ts (stamps,
-                        printers, Pick for me, beta form), seal.ts, pick.ts, count-up.ts, moved-anchors.ts
+                        printers and Print again, data-play, Pick for me, beta form), seal.ts, pick.ts,
+                        meal.ts, digest.ts, gallery-filters.ts, count-up.ts, moved-anchors.ts
   styles/               tokens.css, fonts.css, base.css, brand.css
 .claude/project-state/  live status and decisions (not duplicated here)
 wrangler.toml           Pages config: output dir, compatibility date, the D1 binding
@@ -52,7 +53,7 @@ wrangler.toml           Pages config: output dir, compatibility date, the D1 bin
 ## How pages, components, styles and tokens fit
 
 - Every page wraps its content in [BaseLayout.astro](../src/layouts/BaseLayout.astro): head (title, description, canonical, OG/Twitter, icons, manifest, theme script, font preloads, optional JSON-LD), skip link, beta banner, header, `<main id="main">`, footer.
-- Pages compose components. Home ([index.astro](../src/pages/index.astro)) is Hero → Steps → Teasers → PrivacyLine → JoinBeta and loads `landing.ts`, `seal.ts` and `moved-anchors.ts`. Each feature page is `FeatureHead` → `Block`s → `NextUp` and loads only what it uses. Legal, support and 404 pages ship no script files: the header menus are native `<details>`, enhanced by the inline theme script. `/privacy` and `/terms` are thin pages around `LegalPage.astro`. The privacy policy's section 13 covers the beta list.
+- Pages compose components. Home ([index.astro](../src/pages/index.astro)) is Hero → MealStory → TryItHere → Teasers → PrivacyLine → StillCooking → JoinBeta (2026-12-29) and loads `landing.ts`, `seal.ts`, `pick.ts`, `meal.ts`, `digest.ts` and `moved-anchors.ts`; `body.home` tightens `--space-section`. The demos on home reuse the feature pages' components (no copies); every script loops over its own components, so two demos never share state, and home ids use a `try-` prefix (old `#receipt` and `#todays-pick` fragments still move to the feature pages). Each feature page is `FeatureHead` → `Block`s → `NextUp` and loads only what it uses. Legal, support and 404 pages ship no script files: the header menus are native `<details>`, enhanced by the inline theme script. `/privacy` and `/terms` are thin pages around `LegalPage.astro`. The privacy policy's section 13 covers the beta list.
 - **Styles:** global CSS is imported by the layout in this order: [fonts.css](../src/styles/fonts.css) (self-hosted faces and metric-matched fallbacks), [tokens.css](../src/styles/tokens.css) (every custom property), [base.css](../src/styles/base.css) (reset, type roles, links, focus, layout primitives, view transitions, print), [brand.css](../src/styles/brand.css) (glyph colours, wordmark, seal, loader). Everything else is an Astro **scoped** style inside its component. A class passed to a child component must be targeted with `:global()`.
 - **Tokens** are the app's values as CSS custom properties; colours use `light-dark()` so both themes sit side by side. Components use tokens, never literal colours. See [DESIGN](DESIGN.md#tokens).
 - **Config:** change site facts (email, Play URL, tagline) in [src/config/site.ts](../src/config/site.ts), not in components.
@@ -99,6 +100,8 @@ Details and reduced-motion behaviour per effect are in [DESIGN](DESIGN.md#motion
 - **Receipt printing:** `ReceiptPrinter.astro` hides the paper under `html.js` (set before first paint) and `landing.ts` adds `.is-printing` when a third is in view: four timed feed steps, the stamp lands, a 3 px thud. Reduced motion or no JS: printed and stamped.
 - **Scroll reveal:** `.reveal` in `base.css`, a CSS `view()` timeline (longhands, [MEMORY](MEMORY.md#the-css-minifier-breaks-scroll-driven-animations)), a rise only ([MEMORY](MEMORY.md#a-scroll-reveal-must-never-fade)).
 - **IntersectionObserver fallback:** [landing.ts](../src/scripts/landing.ts) presses stamps when half visible (except `data-press="manual"` ones, which their owner presses: the beta form's SEAT SAVED), and starts each receipt printer once it is a third in view. It also drives the "What are we having?" demo (called "What should we eat?" in the app until 2026-12-27). Without JS, stamps, receipt and a sample pick are shown statically.
+- **Meal story (2026-12-29):** `meal.ts`. Wide screens: the frame and three scenes share one grid area and are `position: sticky` (the steps are `display: contents`), so only the text scrolls; an IntersectionObserver with a zero-height band at the middle of the viewport sets `data-step`. Narrower: each scene plays once at 40% visible. Without JS the sticky layout is off (`html.js` gate) and every step shows its own finished scene.
+- **Play in view:** `landing.ts` adds `.is-on` once to `[data-play]` elements at 40% visible (the still cooking steam).
 - **View Transitions:** cross-document `@view-transition { navigation: auto }` in `base.css` fades pages; the header has `view-transition-name: site-header`. No JS.
 - All of it sits behind `prefers-reduced-motion`.
 

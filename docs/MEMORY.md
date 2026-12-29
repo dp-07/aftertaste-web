@@ -201,6 +201,18 @@ The type, inner spacing, radius and control tokens were made compact in `tokens.
 - **What happened:** `Receipt` became an inline-size container (so its wordmark can shrink with `cqw`). Inside a parent sized by its content (a grid item with `justify-items: start`), `inline-size: min(330px, 100%)` resolved against an indefinite width and the receipt collapsed to a sliver.
 - **What to do:** give containers a fixed width with a cap and a zero minimum (`inline-size: 330px; max-inline-size: 100%; min-inline-size: 0`), not a percentage. Its grid parent also needs `grid-template-columns: minmax(0, 1fr)`: an implicit `auto` column grows to the item's 330 px, and the 100% cap then resolves against that, so 320 px screens overflow.
 
+## Home ids must not reuse moved anchors (2026-12-29)
+
+`moved-anchors.ts` sends visitors arriving at `/#receipt`, `/#todays-pick`, `/#want-to-try` and the rest of `movedAnchors` (src/config/features.ts) to the feature pages. A home section with one of those ids would be unreachable by link. The home demos use `#try-today`, `#try-receipt` and `#try-digested`.
+
+## LOGGED ink is made for receipt paper (2026-12-29)
+
+The receipt stamp (`--stamp-logged` at 0.88 opacity) passes on the receipt only because axe cannot measure it over the paper's noise texture. On a plain surface it fails AA (axe flagged the meal story scene in both themes). Where LOGGED sits on an app surface, give it `--ink: var(--primary-ink)` and full opacity, and press it with `stamp-press`, not `stamp-press-logged`.
+
+## Lighthouse LCP on home is the pick photo (2026-12-29)
+
+Since the hero shows the Try out Today card, the home LCP element is its photo (eager, `fetchpriority="high"`); the plates are lazy so they do not compete. Simulated mobile LCP is about 2.1 to 2.3 s (perf 98 to 99) against 1.8 s when the hero had no photo; one combined stylesheet (`cssCodeSplit: false`) did not help, so it was not kept. `content-visibility` on the home sections would break the seal's jumps (estimated heights), so they do not use `.defer-render`.
+
 ## Tab straight after opening the hero seal
 
 - **What happened:** the audit pressed Enter then Tab in the same frame; with reduced motion the tags' `visibility` flips on the next style pass, so Tab skipped them. A person cannot type that fast.

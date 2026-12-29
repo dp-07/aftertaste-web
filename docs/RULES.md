@@ -40,7 +40,7 @@ The page was `/coffee` until 2026-11-28; `/coffee` 301s to `/patron`.
 
 ## JS budget
 
-- Landing page: ≤ 30 KB gzipped JS (module scripts plus the inline theme script). It is ~2.4 KB today.
+- Landing page: ≤ 30 KB gzipped JS (module scripts plus the inline theme script). It is ~5.3 KB today (2026-12-29).
 - `/privacy`, `/terms`, `/content-guidelines`, `/support`, `/404`: no script files at all (only the inline theme script).
 - No UI framework and no animation library. `npm run check:budget` enforces it.
 
