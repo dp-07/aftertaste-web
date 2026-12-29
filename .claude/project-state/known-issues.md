@@ -1,5 +1,9 @@
 # Known issues and open items
 
+- **Home mobile LCP 2.1-2.3 s in Lighthouse** (simulated; perf 98-99, CLS 0.001) since 2026-12-29 on `task/homepage-first`: the LCP is now the hero's pick photo (eager, high priority, about 5 KB AVIF). The audit target is 2.0 s. A single stylesheet did not help (MEMORY). Check on the preview with real HTTP/2 before acting.
+- **Open items from 2026-12-29:** Taste report text and the desktop gaps on feature pages were left out of the homepage round and the 2026-12-30 food moments round.
+- **Home LCP after the food moments (2026-12-30):** unchanged at 2.14-2.27 s, but only because the hidden picks no longer fetch their photo and the plates ask for smaller files; the first build of the round measured 2.6 s. Anything new in the first phone screen that loads an image costs LCP (`docs/MEMORY.md`).
+
 - **Legal:** synced @ `04039aa`, 0 TODOs.
 - **Hero screenshot is a placeholder** rendered from tokens (`src/assets/screenshots/home-placeholder.png`). The phone shows the light-theme screen in dark mode too.
 - **Store badges:** hidden during the beta; each returns in the hero when `site.playStoreUrl` / `site.appStoreUrl` is set, with the store's official artwork.

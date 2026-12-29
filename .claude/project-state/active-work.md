@@ -1,3 +1,40 @@
+# Active work: homepage (`task/homepage-first`, 2026-12-30) — finished on the branch, approved on the preview, ready to publish; not live yet
+
+Final polish (2026-12-30): on phones the READY stamps sit inside their tickets, clear of the names (Taste report's beside its name; page +23 px at 390); the pot ignores taps while its opening sequence or a stir is playing, so no food falls in front of a closed lid (it stays enabled and focusable); the hero lid's steam shows only while the lid is open. Later work, not in this release: Taste report text, desktop gaps on feature pages.
+
+## Food moments (2026-12-30)
+
+On top of the homepage-first commits below (same branch, from `a7cab1f`). Paras asked for production-grade food animations after reviewing the preview; structure, demos, links, lid and dead-button fixes were not reopened. One commit per part:
+
+- **B** `23df401` one shared steam piece (`Steam.astro`): soft tapered wisps that rise, bend and thin out, then rest as a faint wisp. Hot dishes and the pots only.
+- **A** `c456f4a` real plates in the hero: tight crops so only food (or the thukpa's own bowl) fills the dish, thin porcelain rim, contact shadow; served with weight; side dishes nudge on Another pick; thukpa, chai and the jhol momo pick steam.
+- **C** `c00a245` the lid presses, lifts like a cloche, steam escapes, stamps come out of it one by one; closing is faster.
+- **D** `f9c78bc` "Still cooking" is now the kitchen (`Kitchen.astro`, keeps `#features`, just above Save your seat): red enamel pot on a lit stove, the four wordmark foods drop in with splashes, the lid lands and rattles, steam; the five features come out as READY tickets (links), replacing the feature cards; On the stove beside the pot; the pot stirs on tap. Privacy line moved above it.
+- **E** `06f10b8` meal story: "pleat" types in and the result is tapped; dots fill one at a time; the card gives under LOGGED.
+- **F** `beabd9d` the pick card keeps one height for every pick.
+- `2521bdb` LCP back to where it was (hidden picks fetch their photo only when shown, smaller plate files); kitchen never scrolls sideways.
+
+Validation: gates 13/13; axe 0 violations plus keyboard checks; browser checks 65/65 (the one legacy meal-check line is a test-script bug, the fixed check passes); 4× CPU scroll at 390 and 1440: p95 frame 16.8 ms, none over 50 ms; CLS 0.002 (390) / 0.005 (1440); Lighthouse home mobile perf 98-99, LCP 2.14-2.27 s (unchanged; target 2.0), desktop 100; phone page 7.20 screens at 390 × 844; first-load images about 31-45 KB. Leftovers (not in this round): Taste report text, desktop gaps on feature pages.
+
+---
+
+# Active work: homepage first (`task/homepage-first`, 2026-12-29) — on branch, not live; pushed for a preview, awaiting "approved"
+
+Branched from `work-branch` @ `989e391` (origin/main's content plus the 2026-12-29 state commit), no earlier `task/homepage-first` existed. One commit per part, so each can be reverted alone (A's seal stamps point at C's `#try-receipt` / `#try-digested`):
+
+- **F** `6a5f7a1` dead buttons out of the replicas (/today, /digested, /log, home): no ✕, See rating, Take me there, Share; Another pick is the primary button; "See November, digested" links to the story at card 1; "Show N photos" links to the photos; bookmarks are plain status marks.
+- **G** `3cc383c` + `bcfd077` floating seal only from 88.5rem, centred in the right margin; footer "Back to top" below that.
+- **A** `32c9a09` hero: compact working Try out Today card, plates landing (steamer, thukpa, chai print), smaller Lift the lid on the card's corner with stamps to the three home demos and a steam puff; "Private beta" said once.
+- **B** `63d2321` One meal, start to finish (`#how-it-works`, sticky phone on wide screens, a scene per step on phones).
+- **C** `9be88d6` Try it here: receipt with Print again, Digested story.
+- **D** `f961fc1` Still cooking strip; `body.home` section rhythm.
+- **E** `c0c4c7f` compact feature links and page-length trims (about 7.2 phone screens).
+- `04caf14` LOGGED contrast in the meal scene, lazy plates.
+
+Validation: gates 13/13, axe 0 violations (all pages, both themes, 375 and 1440) plus keyboard checks, Lighthouse home mobile perf 98-99 / LCP 2.14-2.27 s (target 2.0, see known issues), desktop 100. Leftovers (not in this round): Taste report text, desktop gaps on feature pages.
+
+---
+
 # Active work: compact type and components (`task/digested-update`, 2026-12-27) — approved; merged into `work-branch` (PR #18) and promoted to `main` (PR #19) by the owner on 2026-12-29
 
 Shared tokens made compact (type, inner spacing, radius, controls, replica widths), `.scale-classic` keeps the header, banner and legal pages exactly as before, a few replica headline and photo sizes follow, 44 px touch rows on `/support` topics and the 404 link, `/patron` linked only from the 404 (gate). Before and after screenshots of all 15 pages × 4 widths × 2 themes in `reports/before` and `reports/after` (git-ignored). Decisions 2026-12-27.

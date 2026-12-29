@@ -44,6 +44,37 @@ function printReceipt() {
   printers.forEach((p) => io.observe(p));
 }
 
+/** Elements marked data-play get .is-on once, when 40% visible; their CSS plays a short animation. */
+function playInView() {
+  const els = document.querySelectorAll<HTMLElement>('[data-play]');
+  if (els.length === 0 || reduced.matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('is-on');
+        io.unobserve(e.target);
+      }
+    },
+    { threshold: 0.4 },
+  );
+  els.forEach((el) => io.observe(el));
+}
+
+/** "Print again": feed the paper back and print once more, even mid-print (reduced motion: a blink). */
+function printAgain() {
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-print-again]')) {
+    const printer = btn.closest<HTMLElement>('[data-printer]');
+    if (!printer) continue;
+    btn.addEventListener('click', () => {
+      const cls = reduced.matches ? 'is-reprint' : 'is-printing';
+      printer.classList.remove(cls);
+      void printer.offsetWidth; // restart the animation
+      printer.classList.add(cls);
+    });
+  }
+}
+
 interface Sample {
   title: string;
   /** The place, when the title is a dish; empty for a Want to try place. */
@@ -192,5 +223,7 @@ function joinBeta() {
 
 pressStamps();
 printReceipt();
+printAgain();
+playInView();
 decisionDemo();
 joinBeta();

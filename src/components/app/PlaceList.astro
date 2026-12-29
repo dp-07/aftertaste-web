@@ -2,7 +2,9 @@
 /**
  * A list of places as the app shows them in search and in Add Place's
  * "Near you": a tonal pin tile, Prata name, mono meta, an optional chip.
- * With `query`, a pill search bar (SPEC rule 9) sits on top.
+ * With `query`, a pill search bar (SPEC rule 9) sits on top. `typed` wraps
+ * each letter of the query in its own span so a host can type it in (the
+ * home meal story); it reads the same.
  */
 import Icon from '../ui/Icon.astro';
 
@@ -16,15 +18,16 @@ interface Props {
   query?: string;
   heading?: string;
   label: string;
+  typed?: boolean;
 }
-const { items, query, heading, label } = Astro.props;
+const { items, query, heading, label, typed = false } = Astro.props;
 ---
 
 <div class="place-list" role="group" aria-label={label}>
   {query && (
     <p class="search">
       <Icon name="search" size={20} />
-      <span>{query}</span>
+      <span class="query">{typed ? [...query].map((c) => <span class="ch">{c}</span>) : query}</span>
       <span class="caret" aria-hidden="true" />
     </p>
   )}

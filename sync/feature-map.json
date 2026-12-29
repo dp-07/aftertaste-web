@@ -52,6 +52,10 @@
         {
           "where": "Home OG card label and web manifest description",
           "file": "scripts/render-og.mjs"
+        },
+        {
+          "where": "Home 'Still cooking' kitchen (#features): the On the stove note beside the pot lists the Android private beta (a few seats at a time) and iOS later; the hero says 'Private beta' once (the notice, or the status line once dismissed)",
+          "file": "src/components/landing/Kitchen.astro"
         }
       ],
       "notes": "The site says both platforms are in private beta and 'still cooking'. The iOS wording is a human decision (decisions.md); do not change it from the app's state alone. Tagline synced 2026-11-26 to 'Taste you don't want to forget.'; changed on the website only, 2026-12-04, to 'The taste you want to remember' (no final full stop) (site.ts, BaseLayout title, OG home render, webmanifest). Human decision: do not revert it from the app's wording. 2026-12-06 (owner, task/web-seo-20261206): wording is now 'Android first, iOS later' everywhere on the site (hero, join form, FAQ, next-up, manifest, OG home card, site description, JSON-LD operatingSystem 'Android'). The synced privacy policy still says 'for iOS and Android' (verbatim; reword in the app repo, then re-sync). Title descriptor 'Aftertaste food diary' added (site.descriptor)."
@@ -69,15 +73,15 @@
       ],
       "website": [
         {
-          "where": "Home step 1 'Log the place'",
-          "file": "src/components/landing/Steps.astro"
+          "where": "Home meal story step 1 'Log the place'",
+          "file": "src/components/landing/MealStory.astro"
         },
         {
           "where": "/log head (search or type in) and #near-you (\"Tap Log a place\")",
           "file": "src/pages/log.astro"
         },
         {
-          "where": "Hero seal tag and teaser 'Log a place'",
+          "where": "Teaser 'Log a place' and the still cooking list",
           "file": "src/config/features.ts"
         }
       ],
@@ -102,8 +106,8 @@
       ],
       "website": [
         {
-          "where": "Home step 2 'Rate what you had'",
-          "file": "src/components/landing/Steps.astro"
+          "where": "Home meal story step 2 'Rate what you had'",
+          "file": "src/components/landing/MealStory.astro"
         },
         {
           "where": "/log #rate",
@@ -134,8 +138,8 @@
       ],
       "website": [
         {
-          "where": "Home step 3 'Know next time'",
-          "file": "src/components/landing/Steps.astro"
+          "where": "Home meal story step 3 'Know next time'",
+          "file": "src/components/landing/MealStory.astro"
         },
         {
           "where": "Stamp component (token-built)",
@@ -235,12 +239,8 @@
           "file": "src/components/app/Polaroid.astro"
         },
         {
-          "where": "Feature list label 'Try out Today' (menu, teaser, footer, next-up) and hero seal tag",
+          "where": "Feature list label 'Try out Today' (menu, home kitchen ticket, footer, next-up) and hero seal tag",
           "file": "src/config/features.ts"
-        },
-        {
-          "where": "Teaser mini pill TRY OUT TODAY",
-          "file": "src/components/landing/Teasers.astro"
         },
         {
           "where": "Stamp variant todaysPick = TRY OUT TODAY",
@@ -249,6 +249,10 @@
         {
           "where": "Guides: Try out Today mentions",
           "file": "src/pages/remember-what-you-ordered.astro, src/pages/restaurant-journal-india.astro"
+        },
+        {
+          "where": "Home hero: compact Try out Today card (Another pick works) and the seal's 'Try out Today' stamp",
+          "file": "src/components/landing/Hero.astro"
         }
       ],
       "claims": [
@@ -430,6 +434,10 @@
         {
           "where": "Receipt component",
           "file": "src/components/brand/Receipt.astro"
+        },
+        {
+          "where": "Home 'Try it here': the meal story's receipt, prints into view, Print again",
+          "file": "src/components/landing/TryItHere.astro"
         }
       ],
       "claims": [
@@ -527,12 +535,16 @@
           "file": "src/components/app/DigestedRow.astro"
         },
         {
-          "where": "Feature list entry and teaser art",
-          "file": "src/config/features.ts, src/components/landing/Teasers.astro"
+          "where": "Feature list entry and the home kitchen ticket",
+          "file": "src/config/features.ts, src/components/landing/Kitchen.astro"
         },
         {
           "where": "Digested lines with the report",
           "file": "src/pages/taste-report.astro"
+        },
+        {
+          "where": "Home 'Try it here': the Digested story replica",
+          "file": "src/components/landing/TryItHere.astro"
         }
       ],
       "claims": [
@@ -566,7 +578,7 @@
           "file": "src/components/app/TasteReportMock.astro"
         },
         {
-          "where": "Home teaser 'Taste report' (not a hero seal tag)",
+          "where": "Home kitchen ticket 'Taste report' (not a hero seal tag)",
           "file": "src/config/features.ts"
         }
       ],

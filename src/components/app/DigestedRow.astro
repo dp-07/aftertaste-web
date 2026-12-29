@@ -2,8 +2,10 @@
 /**
  * Profile's entry to Digested (the app's DigestedProfileRow): a resting card
  * with the seal, "See November, digested", the food personality and dish count
- * under it, a red NEW tag while the month is unopened, and a chevron. Drawn,
- * not a link. Sample data.
+ * under it, a red NEW tag while the month is unopened, and a chevron. As in
+ * the app it opens the story: a link to the story replica on the same page
+ * (`story` is its id); src/scripts/digest.ts also sends it back to its first
+ * card. Sample data.
  */
 import Icon from '../ui/Icon.astro';
 import SealMark from '../brand/SealMark.astro';
@@ -12,25 +14,26 @@ interface Props {
   month: string;
   style: string;
   dishes: number;
+  story: string;
 }
-const { month, style, dishes } = Astro.props;
+const { month, style, dishes, story } = Astro.props;
 ---
 
-<div class="row" role="img" aria-label={`Profile row: See ${month}, digested. ${style}, ${dishes} dishes. New.`}>
+<a class="row" href={`#${story}`} data-digest-open>
   <SealMark class="row-seal" />
-  <span class="text" aria-hidden="true">
+  <span class="text">
     <span class="title">See {month}, digested</span>
     <span class="sub muted">
       {style} · {dishes} dishes
     </span>
-  </span>
-  <span class="new t-label" aria-hidden="true">
-    NEW
+  </span>{' '}
+  <span class="new t-label">
+    NEW<span class="visually-hidden">.</span>
   </span>
   <span class="chev" aria-hidden="true">
     <Icon name="chevron-right" size={20} />
   </span>
-</div>
+</a>
 
 <style>
   .row {
@@ -42,6 +45,15 @@ const { month, style, dishes } = Astro.props;
     border-radius: var(--r-lg);
     background: var(--surface);
     box-shadow: var(--elevation);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .row:hover .chev {
+    color: var(--primary);
+  }
+  .row:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
   }
   .row :global(.row-seal) {
     inline-size: 40px;
@@ -71,5 +83,10 @@ const { month, style, dishes } = Astro.props;
   .chev {
     display: inline-flex;
     color: var(--muted);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .chev {
+      transition: color var(--dur-fast) var(--ease-out);
+    }
   }
 </style>
