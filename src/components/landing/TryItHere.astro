@@ -1,0 +1,113 @@
+---
+/**
+ * Home "Try it here" (home-first pass 2026-12-29): the two demos that lived
+ * only on feature pages, working here too. The receipt of the same visit the
+ * meal story follows prints as it comes into view and can print again; the
+ * Digested story steps with Previous / Next. One heading, one line and one
+ * link to the full page each, and the page's one note that the sample data is
+ * made up. #try-receipt and #try-digested are the hero seal's targets.
+ * Behaviour: src/scripts/landing.ts (printing) and src/scripts/digest.ts.
+ */
+import ReceiptPrinter from '../feature/ReceiptPrinter.astro';
+import DigestStory from '../app/DigestStory.astro';
+import InkLink from '../ui/InkLink.astro';
+import { places, receiptDishes, visitTotal, visits } from '../../config/demo';
+
+const visit = visits.pleatNov;
+---
+
+<section class="try" aria-labelledby="try-title">
+  <div class="wrap">
+    <h2 id="try-title" class="t-display title">
+      Try it here.
+    </h2>
+    <p class="note muted">Go on, press things. The places, dishes and people in these examples are made up.</p>
+    <div class="demos">
+      <div id="try-receipt" class="demo" tabindex="-1">
+        <div class="copy">
+          <h3 class="t-title">The receipt</h3>
+          <p class="muted">Every visit prints like this: the dishes, your ratings, the total, stamped LOGGED.</p>
+          <InkLink href="/receipt">More on the receipt</InkLink>
+        </div>
+        <ReceiptPrinter
+          again
+          placeName={places[visit.place].name}
+          area={places[visit.place].city}
+          date={visit.date}
+          dishes={receiptDishes(visit.dishes)}
+          notes={visit.notes}
+          total={visitTotal(visit.dishes)}
+          overall={visit.overall}
+        />
+      </div>
+      <div id="try-digested" class="demo" tabindex="-1">
+        <div class="copy">
+          <h3 class="t-title">Digested</h3>
+          <p class="muted">Your last month as a short story. Tap through it.</p>
+          <InkLink href="/digested">More on Digested</InkLink>
+        </div>
+        <DigestStory label="Example Digested story (sample month)" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .try {
+    padding-block-start: var(--space-section);
+  }
+
+  .title,
+  .note {
+    margin: 0;
+  }
+
+  .note {
+    margin-block-start: var(--s-12);
+    font-size: var(--fs-body-sm);
+  }
+
+  .demos {
+    display: grid;
+    gap: var(--s-40);
+    margin-block-start: var(--space-block);
+  }
+
+  .demo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-content: start;
+    gap: var(--s-20);
+    scroll-margin-block-start: calc(var(--header-h) + var(--s-16));
+    border-radius: var(--r-lg);
+  }
+
+  .demo:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 8px;
+  }
+
+  .copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-8);
+    justify-self: stretch;
+  }
+
+  .copy h3,
+  .copy p {
+    margin: 0;
+  }
+
+  .copy p {
+    max-inline-size: 26rem;
+  }
+
+  @media (width >= 64rem) {
+    .demos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(2rem, 6vw, 6rem);
+    }
+  }
+</style>

@@ -44,6 +44,20 @@ function printReceipt() {
   printers.forEach((p) => io.observe(p));
 }
 
+/** "Print again": feed the paper back and print once more, even mid-print (reduced motion: a blink). */
+function printAgain() {
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-print-again]')) {
+    const printer = btn.closest<HTMLElement>('[data-printer]');
+    if (!printer) continue;
+    btn.addEventListener('click', () => {
+      const cls = reduced.matches ? 'is-reprint' : 'is-printing';
+      printer.classList.remove(cls);
+      void printer.offsetWidth; // restart the animation
+      printer.classList.add(cls);
+    });
+  }
+}
+
 interface Sample {
   title: string;
   /** The place, when the title is a dish; empty for a Want to try place. */
@@ -192,5 +206,6 @@ function joinBeta() {
 
 pressStamps();
 printReceipt();
+printAgain();
 decisionDemo();
 joinBeta();
