@@ -27,32 +27,30 @@ const wisps: { pts: Pt[]; w: number }[] = [
   {
     pts: [
       [20, 118],
-      [13, 92],
-      [25, 64],
-      [15, 36],
-      [22, 6],
+      [17, 90],
+      [22, 62],
+      [15, 34],
+      [19, 8],
     ],
-    w: 10,
+    w: 22,
   },
   {
     pts: [
       [20, 118],
-      [27, 90],
-      [16, 62],
-      [25, 34],
-      [18, 10],
+      [24, 86],
+      [19, 56],
+      [26, 26],
     ],
-    w: 8,
+    w: 18,
   },
   {
     pts: [
       [20, 118],
-      [16, 96],
-      [24, 72],
-      [14, 46],
-      [21, 16],
+      [18, 94],
+      [23, 70],
+      [17, 44],
     ],
-    w: 7,
+    w: 15,
   },
 ];
 
@@ -86,7 +84,7 @@ const ribbon = (pts: Pt[], w0: number): string => {
     const nx = -(b[1] - a[1]) / len;
     const ny = (b[0] - a[0]) / len;
     const u = k / (line.length - 1);
-    const half = (w0 * Math.pow(1 - u, 0.75) * (0.55 + 0.45 * Math.min(1, u * 4)) + 0.6) / 2;
+    const half = (w0 * Math.pow(1 - u, 0.75) * (0.15 + 0.85 * Math.min(1, u * 3.2)) + 0.6) / 2;
     left.push([p[0] + nx * half, p[1] + ny * half]);
     right.push([p[0] - nx * half, p[1] - ny * half]);
   });
@@ -98,7 +96,7 @@ const paths = wisps.map((w) => ribbon(w.pts, w.w));
 
 <span class:list={['steam', { 'steam--photo': photo }, className]} aria-hidden="true">
   {paths.map((d, i) => (
-    <svg class={`wisp wisp-${i}`} viewBox="0 0 40 120" focusable="false">
+    <svg class={`wisp wisp-${i}`} viewBox="0 0 40 120" preserveAspectRatio="none" focusable="false">
       <path d={d} />
     </svg>
   ))}
@@ -119,12 +117,12 @@ const paths = wisps.map((w) => ribbon(w.pts, w.w));
   .wisp {
     position: absolute;
     inset-block-end: 0;
-    inline-size: 40%;
+    inline-size: 58%;
     block-size: 100%;
     overflow: visible;
     fill: currentColor;
     /* Soft edges: a static blur, never animated. */
-    filter: blur(0.8px);
+    filter: blur(var(--steam-blur, 3px));
     transform-origin: 50% 100%;
     opacity: calc(var(--rest) * var(--steam-strength, 1));
     animation: var(--steam, none) 2400ms linear both;
@@ -132,28 +130,28 @@ const paths = wisps.map((w) => ribbon(w.pts, w.w));
   }
 
   .wisp-0 {
-    --rest: 0.42;
-    --peak: 0.9;
+    --rest: 0.36;
+    --peak: 0.72;
     --bend: -9deg;
     --lag: 0ms;
-    inset-inline-start: 24%;
+    inset-inline-start: 16%;
   }
 
   .wisp-1 {
-    --rest: 0.24;
-    --peak: 0.75;
+    --rest: 0.2;
+    --peak: 0.6;
     --bend: 7deg;
     --lag: 320ms;
-    inset-inline-start: 48%;
+    inset-inline-start: 40%;
     block-size: 84%;
   }
 
   .wisp-2 {
     --rest: 0;
-    --peak: 0.65;
+    --peak: 0.5;
     --bend: -5deg;
     --lag: 640ms;
-    inset-inline-start: 4%;
+    inset-inline-start: 0%;
     block-size: 70%;
   }
 
@@ -178,7 +176,7 @@ const paths = wisps.map((w) => ribbon(w.pts, w.w));
     }
     64% {
       opacity: 0;
-      transform: translateY(-38%) scale(0.55, 1.15) skewX(var(--bend));
+      transform: translateY(-38%) scale(0.7, 1.12) skewX(var(--bend));
       animation-timing-function: step-end;
     }
     65% {
