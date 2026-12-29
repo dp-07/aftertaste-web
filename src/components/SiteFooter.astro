@@ -78,6 +78,11 @@ const guides = [
         </ul>
       </nav>
     </div>
+    <p class="back">
+      <a class="ink-link" href="#top">
+        Back to top <span aria-hidden="true">↑</span>
+      </a>
+    </p>
     <p class="colophon t-mono">
       Made in India · Private beta ·{' '}
       <span class="nowrap">
@@ -130,6 +135,24 @@ const guides = [
     display: inline-block;
     padding-block: var(--s-4);
     overflow-wrap: anywhere;
+  }
+
+  /* Below 88.5rem the floating seal (ToTop) is off, so the way back up lives here. */
+  .back {
+    margin: 0;
+  }
+
+  .back a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-4);
+    min-block-size: var(--touch);
+  }
+
+  @media (width >= 88.5rem) {
+    .back {
+      display: none;
+    }
   }
 
   .nowrap {

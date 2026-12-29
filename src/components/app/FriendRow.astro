@@ -1,7 +1,8 @@
 ---
 /**
  * The app's "From friends" row: avatar initial, "{Name} visited {Place}",
- * rating and relative time, at most one Must-try dish, a save bookmark.
+ * rating and relative time, at most one Must-try dish, and an outline
+ * bookmark as a plain status mark (not on your list yet; not a button on the site).
  */
 import Icon from '../ui/Icon.astro';
 import Rating from '../ui/Rating.astro';
@@ -35,7 +36,7 @@ const { friend, place, rating, when, mustTry, tone = 'green' } = Astro.props;
     )}
   </div>
   <span class="save">
-    <Icon name="bookmark" size={18} label={`Save ${place} to Want to try`} />
+    <Icon name="bookmark" size={18} label="Not on your list yet" />
   </span>
 </li>
 
@@ -91,13 +92,10 @@ const { friend, place, rating, when, mustTry, tone = 'green' } = Astro.props;
     margin-inline-end: 4px;
     color: var(--primary-ink);
   }
+  /* A status mark, not a control: no ring, so it never reads as a button. */
   .save {
-    display: grid;
-    place-items: center;
-    inline-size: 40px;
-    block-size: 40px;
-    border: 1px solid var(--line-strong);
-    border-radius: 50%;
+    display: inline-flex;
+    margin-block-start: 2px;
     color: var(--muted);
     flex: none;
   }

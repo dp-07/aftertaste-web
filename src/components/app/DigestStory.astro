@@ -1,17 +1,20 @@
 ---
 /**
  * The app's Digested story (src/screens/digest in the app), as a small
- * replica: a card with a segmented progress bar, "November, digested" and a
- * drawn close button, then one card at a time with a drawn Share button.
+ * replica: a card with a segmented progress bar and "November, digested",
+ * then one card at a time. The app's close and Share are left out
+ * (2026-12-29): on the site they would be buttons that do nothing.
  * Cards: the food-personality stamp, the headline number, the best bite (the
  * shared Polaroid) and the dare. Lines are the app's own built-in lines (the
  * ones it uses without the taste report). Everything else is the demo diary's
  * November (src/config/demo.ts).
  *
  * Enhanced by src/scripts/digest.ts: Previous / Next step through the cards
- * with a short crossfade (instant under reduced motion) and announce the card.
+ * with a short crossfade (instant under reduced motion) and announce the card;
+ * a "digest:start" event (the Profile row's link) goes back to the first card.
  * Without JavaScript the first card shows and the buttons are hidden. The app
- * moves on by itself; the replica waits for you.
+ * moves on by itself; the replica waits for you. `id` makes the story a
+ * focusable jump target.
  */
 import Icon from '../ui/Icon.astro';
 import SealMark from '../brand/SealMark.astro';
@@ -21,14 +24,15 @@ import { dishes, november as m, places } from '../../config/demo';
 
 interface Props {
   label: string;
+  id?: string;
 }
-const { label } = Astro.props;
+const { label, id } = Astro.props;
 const cards = ['Your food personality', 'Places visited', 'Best bite', 'This week’s dare'];
 const best = dishes[m.bestBite];
 const dare = places[m.dare];
 ---
 
-<figure class="story" aria-label={label} data-digest>
+<figure class="story" aria-label={label} id={id} tabindex={id ? -1 : undefined} data-digest>
   <div class="bars" aria-hidden="true">
     {cards.map((_, i) => (
       <span class:list={['bar', { on: i === 0 }]} data-digest-bar />
@@ -37,9 +41,6 @@ const dare = places[m.dare];
   <div class="top" aria-hidden="true">
     <SealMark class="story-seal" />
     <span class="t-label month">{m.label}, digested</span>
-    <span class="close">
-      <Icon name="x" size={18} />
-    </span>
   </div>
 
   <div class="cards">
@@ -97,8 +98,8 @@ const dare = places[m.dare];
     <button type="button" class="nav" data-digest-prev aria-label="Previous card" disabled>
       <Icon name="chevron-left" size={20} />
     </button>
-    <span class="share" aria-hidden="true">
-      <Icon name="share" size={16} /> Share
+    <span class="count t-mono muted" aria-hidden="true">
+      <span data-digest-at>1</span> / {cards.length}
     </span>
     <button type="button" class="nav" data-digest-next aria-label="Next card">
       <Icon name="chevron-right" size={20} />
@@ -147,16 +148,6 @@ const dare = places[m.dare];
     flex: 1;
     color: var(--muted);
   }
-  .close {
-    display: inline-grid;
-    place-items: center;
-    inline-size: 32px;
-    block-size: 32px;
-    border-radius: 50%;
-    background: var(--bg);
-    color: var(--text);
-  }
-
   /* Every card sits in the same cell, so the story keeps the height of its tallest card. */
   .cards {
     display: grid;
@@ -261,17 +252,6 @@ const dare = places[m.dare];
     justify-content: space-between;
     gap: var(--s-8);
   }
-  .share {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-8);
-    min-block-size: 40px;
-    padding-inline: var(--s-16);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--r-pill);
-    font-size: var(--fs-body-sm);
-    font-weight: 500;
-  }
   .nav {
     display: inline-grid;
     place-items: center;
@@ -292,7 +272,12 @@ const dare = places[m.dare];
     outline: 3px solid var(--primary);
     outline-offset: 2px;
   }
-  :global(html:not(.js)) .nav {
+  .story:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+  }
+  :global(html:not(.js)) .nav,
+  :global(html:not(.js)) .count {
     visibility: hidden;
   }
 

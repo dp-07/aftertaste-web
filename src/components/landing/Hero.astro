@@ -1,21 +1,37 @@
 ---
 /**
- * Home hero (web revamp 2026-11-27): status line, the wordmark and the tagline
- * as the page's one h1, one line on what the app is, the call to action, and
- * the sealed mushroom whose lid opens onto the feature pages.
+ * Home hero (web revamp 2026-11-27; home-first pass 2026-12-29). Left: the
+ * status line, the wordmark and the tagline as the page's one h1, one line on
+ * what the app is, the call to action. Right (below on phones): the table, a
+ * working Try out Today card (compact) with two or three dishes from the demo
+ * diary set down around it as plates and a print, and the sealed mushroom
+ * pressed onto the card's corner, whose lid opens onto the demos further down.
+ *
+ * "Private beta" is said once: the beta notice says it while it shows, and
+ * the status line takes it over once the notice is dismissed (html.banner-off,
+ * set before first paint by the theme script, so nothing shifts).
+ *
+ * Motion: the plates land on load, one after another, and settle (under a
+ * second and a half); the card and every word are there at once. Reduced
+ * motion: the plates are simply there.
  */
 import { site } from '../../config/site';
+import { dishes, todayPicks } from '../../config/demo';
 import Wordmark from '../brand/Wordmark.astro';
 import Button from '../ui/Button.astro';
 import StoreBadge from '../ui/StoreBadge.astro';
+import TodaysPickCard from '../app/TodaysPickCard.astro';
+import Polaroid from '../app/Polaroid.astro';
+import Thumb from '../app/Thumb.astro';
 import HeroSeal from './HeroSeal.astro';
+import Steam from '../brand/Steam.astro';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap grid-12 hero-grid">
     <div class="intro">
       <p class="t-label kicker">
-        <span class="seg">Private beta ·</span>{' '}
+        <span class="seg seg-beta">Private beta ·</span>{' '}
         <span class="seg">
           Android first, <span class="ios">iOS</span> later ·
         </span>{' '}
@@ -38,31 +54,79 @@ import HeroSeal from './HeroSeal.astro';
         </Button>
       </div>
     </div>
-    <div class="visual">
-      <HeroSeal />
+
+    <div class="table" data-table>
+      <span class="plate plate--steamer" aria-hidden="true">
+        <span class="plate-shadow"></span>
+        <span class="plate-body">
+          <span class="dish">
+            <Thumb
+              photo={dishes.steamedMomo.photo}
+              widths={[240, 416]}
+              sizes="(width < 40rem) 13rem, 20rem"
+              decorative
+              class="dish-photo"
+            />
+          </span>
+        </span>
+      </span>
+      <span class="plate plate--thukpa" aria-hidden="true">
+        <span class="plate-shadow"></span>
+        <span class="plate-body">
+          <span class="dish">
+            <Thumb
+              photo={dishes.thukpa.photo}
+              widths={[192, 320]}
+              sizes="(width < 40rem) 12rem, 15rem"
+              decorative
+              class="dish-photo"
+            />
+          </span>
+          <Steam photo class="plate-steam" />
+        </span>
+      </span>
+      <span class="plate plate--chai" aria-hidden="true">
+        <span class="plate-body">
+          <Polaroid caption={dishes.cuttingChai.name}>
+            <Thumb photo={dishes.cuttingChai.photo} widths={[112, 224]} sizes="7rem" decorative />
+          </Polaroid>
+          <Steam photo class="chai-steam" />
+        </span>
+      </span>
+      <div class="served">
+        <TodaysPickCard compact id="try-today" label="Example Try out Today card (sample places)" picks={todayPicks} />
+        <HeroSeal />
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-block: clamp(2rem, 1rem + 4vw, 5rem) clamp(1rem, 0.5rem + 2vw, 2rem);
+    /* Plates may run off the screen edge; the page never scrolls sideways. */
+    overflow-x: clip;
+    padding-block: clamp(1rem, 0.25rem + 3vw, 4rem) clamp(1rem, 0.5rem + 2vw, 2rem);
   }
 
   .hero-grid {
-    row-gap: var(--s-32);
+    row-gap: var(--s-24);
     align-items: center;
   }
 
   .intro {
     display: grid;
     justify-items: start;
-    gap: var(--s-24);
+    gap: var(--s-16);
   }
 
   .kicker {
     margin: 0;
     color: var(--primary-ink);
+  }
+
+  /* "Private beta" is in the beta notice while it shows. */
+  :global(html:not(.banner-off)) .seg-beta {
+    display: none;
   }
 
   /* The label role is upper case; the platform's name keeps its own case. */
@@ -72,8 +136,7 @@ import HeroSeal from './HeroSeal.astro';
 
   /* The eyebrow must not rewrap when DM Sans 500 replaces its fallback (not
      preloaded), or the hero shifts. On narrow screens every segment takes its
-     own line (three lines in either font; "Android first, iOS later" is too
-     long to share a line with "Private beta" at 375 px). */
+     own line, in either font. */
   .seg {
     white-space: nowrap;
   }
@@ -84,7 +147,6 @@ import HeroSeal from './HeroSeal.astro';
     }
   }
 
-  /* From 40rem the whole eyebrow stays on one line in either font. */
   @media (width >= 40rem) {
     .kicker {
       white-space: nowrap;
@@ -93,7 +155,7 @@ import HeroSeal from './HeroSeal.astro';
 
   h1 {
     display: grid;
-    gap: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+    gap: clamp(0.625rem, 0.3rem + 1.4vw, 1.75rem);
     margin: 0;
   }
 
@@ -106,19 +168,6 @@ import HeroSeal from './HeroSeal.astro';
     font-size: var(--fs-title);
     line-height: var(--lh-title);
     color: var(--text);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .tagline {
-      animation: settle var(--dur-slow) var(--ease-enter) 1150ms both;
-    }
-  }
-
-  @keyframes settle {
-    from {
-      opacity: 0;
-      transform: translateY(var(--enter-y));
-    }
   }
 
   .support {
@@ -134,14 +183,280 @@ import HeroSeal from './HeroSeal.astro';
     flex-wrap: wrap;
     align-items: center;
     gap: var(--s-12);
+    margin-block-start: var(--s-4);
+  }
+
+  /* ── The table ─────────────────────────────────────────────────────── */
+
+  .table {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  /* The card, with room below it for the seal's tags (--band). */
+  .served {
+    --seal: clamp(4.75rem, 4.1rem + 1.6vw, 5.75rem);
+    --band: calc(3 * 2.75rem + 2 * var(--s-8) + var(--s-16));
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    inline-size: min(100%, 19rem);
+    padding-block-end: var(--band);
+  }
+
+  /* The seal sits on the card's bottom-right corner: its top half on the card
+     (beside "Another pick", never on it), the rest hanging below. */
+  .served :global(.hero-seal) {
+    position: absolute;
+    inset-inline: 0 calc(var(--seal) * -0.3);
+    inset-block: calc(100% - var(--band) - var(--seal) * 0.5) 0;
+  }
+
+  /* Plates: the food fills a round dish (a tight crop, set per photo below:
+     --zoom and the crop centre --cx/--cy) on a thin porcelain rim, with a
+     soft contact shadow under it. The thukpa's own bowl is its rim. */
+  .plate {
+    --rim: 3.5%;
+    position: absolute;
+    display: block;
+    rotate: var(--rest-r);
+  }
+
+  .plate-body {
+    position: relative;
+    display: block;
+    padding: var(--rim);
+    border-radius: 50%;
+    background: var(--polaroid-paper);
+    box-shadow:
+      0 1px 1px color-mix(in srgb, var(--paper-ink) 22%, transparent),
+      0 6px 12px -6px color-mix(in srgb, var(--paper-ink) 40%, transparent);
+  }
+
+  .plate-shadow {
+    position: absolute;
+    inset: 10% 6% -5%;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--paper-ink) 26%, transparent);
+    filter: blur(12px);
+  }
+
+  .dish {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+
+  /* Where the food meets the rim: a hairline and a little shade. */
+  .dish::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--paper-ink) 14%, transparent),
+      inset 0 -4px 8px color-mix(in srgb, var(--paper-ink) 14%, transparent);
+  }
+
+  .dish :global(.dish-photo) {
+    inline-size: 100%;
+    aspect-ratio: 1;
+    border-radius: 0;
+    transform: scale(var(--zoom)) translate(calc(50% - var(--cx)), calc(50% - var(--cy)));
+  }
+
+  .plate--steamer {
+    --rest-r: -6deg;
+    --land-r: -10deg;
+    --d: 200ms;
+    --zoom: 1.82;
+    --cx: 43.5%;
+    --cy: 53%;
+    inline-size: 9.5rem;
+    inset-block-end: 0;
+    inset-inline-start: calc(50% - 15rem);
+  }
+
+  .plate--thukpa {
+    --rim: 0px;
+    --rest-r: 8deg;
+    --land-r: 14deg;
+    --d: 380ms;
+    --zoom: 1.4;
+    --cx: 50%;
+    --cy: 58.75%;
+    inline-size: 8.5rem;
+    inset-block-start: 26%;
+    inset-inline-start: calc(50% + 7.25rem);
+  }
+
+  /* Steam off the broth, rising past the rim. */
+  .plate--thukpa :global(.plate-steam) {
+    --steam: steam-rise;
+    --steam-delay: 820ms;
+    position: absolute;
+    inset-block-end: 38%;
+    inset-inline-start: 24%;
+    inline-size: 52%;
+    block-size: 80%;
+  }
+
+  /* The chai is a print, not a plate: its photo has the table in it. */
+  .plate--chai {
+    --rest-r: 0deg;
+    --land-r: -10deg;
+    --d: 560ms;
+    display: none;
+  }
+
+  .plate--chai .plate-body {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .plate--chai :global(.polaroid) {
+    --tilt: -9deg;
+  }
+
+  .plate--chai :global(.chai-steam) {
+    --steam: steam-rise;
+    --steam-delay: 1000ms;
+    position: absolute;
+    inset-block-start: 2%;
+    inset-inline-start: 30%;
+    inline-size: 42%;
+    block-size: 46%;
+  }
+
+  @media (width >= 40rem) {
+    .plate--steamer {
+      inline-size: 10.5rem;
+      inset-block-end: auto;
+      inset-block-start: 12%;
+      inset-inline-start: calc(50% - 17rem);
+    }
+
+    .plate--thukpa {
+      inline-size: 9.5rem;
+      inset-block-start: 40%;
+      inset-inline-start: calc(50% + 7.5rem);
+    }
+
+    .plate--chai {
+      display: block;
+      inline-size: 7rem;
+      inset-block-end: 3rem;
+      inset-inline-start: calc(50% - 15.5rem);
+    }
   }
 
   @media (width >= 64rem) {
     .intro {
-      grid-column: 1 / span 7;
+      grid-column: 1 / span 6;
     }
-    .visual {
-      grid-column: 8 / -1;
+
+    .table {
+      grid-column: 7 / -1;
+    }
+
+    .plate--steamer {
+      inline-size: 11.5rem;
+      inset-inline-start: calc(50% - 17.5rem);
+    }
+
+    .plate--thukpa {
+      inline-size: 10.5rem;
+    }
+  }
+
+  /* Served, one after another: a quick drop with a small turn, the shadow
+     tightening as it touches down, one very small settle. No bounce. */
+  @media (prefers-reduced-motion: no-preference) {
+    .plate-body {
+      animation: plate-drop 620ms var(--d) both;
+    }
+
+    .plate-shadow {
+      animation: plate-contact 620ms var(--d) both;
+    }
+
+    /* "Another pick": the side dishes feel the table move. */
+    .table:global(.is-nudged) .plate {
+      animation: plate-nudge 380ms var(--nd, 0ms) both;
+    }
+
+    .plate--steamer {
+      --nx: -4px;
+      --nr: -0.8deg;
+    }
+
+    .plate--thukpa {
+      --nx: 4px;
+      --nr: 0.8deg;
+      --nd: 50ms;
+    }
+
+    .plate--chai {
+      --nx: -3px;
+      --nr: -0.6deg;
+      --nd: 100ms;
+    }
+  }
+
+  @keyframes plate-drop {
+    0% {
+      opacity: 0;
+      transform: translateY(-1.75rem) rotate(var(--land-r)) scale(1.05);
+      animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.36);
+    }
+    12% {
+      opacity: 1;
+    }
+    60% {
+      transform: none;
+      animation-timing-function: var(--ease-out);
+    }
+    78% {
+      transform: translateY(1px) scale(0.985);
+      animation-timing-function: var(--ease-standard);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes plate-contact {
+    0% {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(1.35);
+      animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.36);
+    }
+    60% {
+      opacity: 1;
+      transform: none;
+      animation-timing-function: var(--ease-out);
+    }
+    78% {
+      transform: scale(1.03);
+      animation-timing-function: var(--ease-standard);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes plate-nudge {
+    35% {
+      translate: var(--nx) 0;
+      rotate: calc(var(--rest-r) + var(--nr));
+      animation-timing-function: var(--ease-standard);
     }
   }
 </style>

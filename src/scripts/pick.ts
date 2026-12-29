@@ -4,7 +4,8 @@
 // - Each print's caption is today's date ("Saturday, 26 December"), as in the app.
 // - "Another pick" slides the old print out, drops the next sample in tilted
 //   the other way, and announces the new name politely. Reduced motion: a
-//   crossfade (CSS), no movement.
+//   crossfade (CSS), no movement. On the home hero the plates around the card
+//   give a small nudge (.is-nudged on [data-table]).
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const EXIT_MS = 150;
@@ -18,6 +19,8 @@ for (const card of document.querySelectorAll<HTMLElement>('[data-pick-card]')) {
   for (const c of card.querySelectorAll<HTMLElement>('[data-polaroid-caption]')) c.textContent = today;
   let current = 0;
   let busy = false;
+  // The home hero's table: the side dishes give a small nudge as a new pick is served.
+  const table = card.closest<HTMLElement>('[data-table]');
 
   card.querySelector<HTMLButtonElement>('[data-another]')?.addEventListener('click', () => {
     if (busy || picks.length < 2) return;
@@ -36,6 +39,11 @@ for (const card of document.querySelectorAll<HTMLElement>('[data-pick-card]')) {
       to.classList.add('is-entering');
       const name = to.querySelector('[data-pick-name]')?.textContent?.trim() ?? '';
       if (status) status.textContent = `Another pick: ${name}`;
+      if (table) {
+        table.classList.remove('is-nudged');
+        void table.offsetWidth;
+        table.classList.add('is-nudged');
+      }
       busy = false;
     };
 

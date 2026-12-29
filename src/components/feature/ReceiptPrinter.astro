@@ -8,8 +8,13 @@
  * theme script, so nothing flashes); src/scripts/landing.ts adds .is-printing.
  * Without JavaScript, or with reduced motion, the receipt is simply printed and
  * stamped. Transform and opacity only, inside a clipped box: nothing shifts.
+ *
+ * `again` (home, 2026-12-29) adds a "Print again" button (scripted only):
+ * it feeds the paper back and prints it once more, even mid-print; with
+ * reduced motion the paper just blinks back in.
  */
 import Receipt, { type ReceiptDish } from '../brand/Receipt.astro';
+import Icon from '../ui/Icon.astro';
 
 interface Props {
   placeName: string;
@@ -19,8 +24,9 @@ interface Props {
   notes?: string;
   total?: string;
   overall: number;
+  again?: boolean;
 }
-const props = Astro.props;
+const { again = false, ...props } = Astro.props;
 ---
 
 <div class="printer" data-printer>
@@ -28,6 +34,11 @@ const props = Astro.props;
   <div class="feed">
     <Receipt {...props} class="printed" />
   </div>
+  {again && (
+    <button type="button" class="again" data-print-again>
+      <Icon name="printer" size={18} /> Print again
+    </button>
+  )}
 </div>
 
 <style>
@@ -59,6 +70,50 @@ const props = Astro.props;
     margin-block-start: -9px;
     padding: 0 24px 40px;
     overflow: hidden;
+  }
+
+  .again {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-8);
+    min-block-size: var(--control-h);
+    margin-block-start: calc(var(--s-24) * -1);
+    padding-inline: var(--s-20);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    background: var(--raised);
+    color: var(--text);
+    font: inherit;
+    font-size: var(--fs-button);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .again:hover {
+    border-color: var(--primary);
+    color: var(--primary-ink);
+  }
+
+  .again:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Nothing to print again without the script. */
+  :global(html:not(.js)) .again {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .printer.is-reprint .feed :global(.printed) {
+      animation: reprint-blink 320ms linear;
+    }
+  }
+
+  @keyframes reprint-blink {
+    0% {
+      opacity: 0.15;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

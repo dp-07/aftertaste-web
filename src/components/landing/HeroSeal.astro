@@ -1,27 +1,33 @@
 ---
 /**
- * The hero's sealed mushroom (web revamp 2026-11-27). The diary seal with its
- * cap as a separate lid: hover (mouse) or tap lifts the lid −16° and three
- * stamp-style tags rise out of it, fanned (−2°, +3°, −4°), each a link to a
- * feature page. The construction follows the app's Home seal (App UI v1.12),
- * but this is site navigation, not a replica of the app's menu.
+ * The hero's sealed mushroom (web revamp 2026-11-27; home-first pass
+ * 2026-12-29). The diary seal with its cap as a separate lid, now small and
+ * pressed onto the bottom corner of the Try out Today card (the host places
+ * it, see Hero.astro). Hover (mouse) or tap: the cap presses down, then lifts
+ * and tilts like a cloche, steam (src/components/brand/Steam.astro) escapes
+ * from under it, and three stamp-style tags come out of the steam, fanned (−2°,
+ * +3°, −4°), each a link to a demo on this page: Try out Today, The receipt,
+ * Digested. The construction follows the app's Home seal (App UI v1.12), but
+ * this is site navigation, not a replica of the app's menu.
  *
- * Without JavaScript the lid is lifted and the tags are simply there. With it,
- * src/scripts/seal.ts toggles data-open and aria-expanded; Escape closes.
- * Reduced motion: the lid stays shut and the tags fade.
+ * Without JavaScript the lid is lifted and the tags are plain links (no
+ * steam). With it, src/scripts/seal.ts toggles data-open and aria-expanded,
+ * Escape closes, and a tag scrolls to its demo and focuses it. Reduced
+ * motion: the lid stays shut, the tags fade, no steam.
  */
 import Icon from '../ui/Icon.astro';
+import Steam from '../brand/Steam.astro';
 
 const tags = [
-  { href: '/log', label: 'Log a place', icon: 'plus', rot: -2, inset: 6 },
-  { href: '/today', label: 'Try out Today', icon: 'sunrise', rot: 3, inset: 22 },
-  { href: '/receipt', label: 'The receipt', icon: 'file-text', rot: -4, inset: 10 },
+  { href: '#try-today', label: 'Try out Today', icon: 'sunrise' },
+  { href: '#try-receipt', label: 'The receipt', icon: 'file-text' },
+  { href: '#try-digested', label: 'Digested', icon: 'book-open' },
 ];
 ---
 
 <div class="hero-seal" data-seal>
   <p class="hint t-label" aria-hidden="true">
-    Lift the lid <Icon name="arrow-down" size={14} />
+    Lift the lid <Icon name="arrow-right" size={14} />
   </p>
   <button type="button" class="seal-btn" aria-expanded="false" aria-controls="seal-tags" data-seal-btn>
     <span class="visually-hidden">Lift the lid</span>
@@ -48,11 +54,12 @@ const tags = [
         </g>
       </g>
     </svg>
+    <Steam class="seal-steam" />
   </button>
-  <ul id="seal-tags" class="tags" aria-label="Features">
+  <ul id="seal-tags" class="tags" aria-label="Try it here">
     {tags.map((t, i) => (
       <li class={`tag-slot tag-${i}`}>
-        <a href={t.href} class="tag">
+        <a href={t.href} class="tag" data-seal-tag>
           <Icon name={t.icon} size={16} />
           <span>{t.label}</span>
         </a>
@@ -62,44 +69,46 @@ const tags = [
 </div>
 
 <style>
+  /* The host sets the size (--seal) and places this box: its top-right corner
+     holds the seal, the tags open in the band below and to its left. The box
+     itself takes no clicks, so whatever it overlaps stays usable. */
   .hero-seal {
-    --seal: clamp(10.5rem, 8rem + 10vw, 15rem);
     --tag-h: 2.75rem;
-    position: relative;
     display: grid;
-    justify-items: center;
-    /* The tags' room is reserved up front, so opening never moves anything. */
-    grid-template-rows: calc(3 * var(--tag-h) + 2 * var(--s-12)) auto;
-    row-gap: var(--s-12);
-    inline-size: min(100%, 22rem);
-    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) var(--seal);
+    grid-template-rows: calc(var(--seal) * 0.5) minmax(0, 1fr);
+    column-gap: var(--s-8);
+    pointer-events: none;
   }
 
-  /* In source order after the seal (Tab goes seal → nearest tag), stacked
-     bottom-up: the first tag sits just above the seal. */
+  .seal-btn,
+  .tag {
+    pointer-events: auto;
+  }
+
+  /* Stacked top-down from just under the card's edge, right-aligned to the
+     seal; Tab goes seal → first tag. */
   .tags {
-    grid-row: 1;
+    grid-row: 2;
     grid-column: 1;
-    /* Full width, so the list's box does not resize when the label font swaps in. */
-    justify-self: stretch;
     display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-start;
-    align-items: center;
-    gap: var(--s-12);
-    margin: 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--s-8);
+    margin: var(--s-8) 0 0;
     padding: 0;
     list-style: none;
   }
 
   .hint {
-    grid-row: 1;
+    grid-row: 2;
     grid-column: 1;
-    align-self: end;
+    justify-self: end;
+    align-self: start;
     display: inline-flex;
     align-items: center;
     gap: var(--s-4);
-    margin: 0;
+    margin: var(--s-12) 0 0;
     color: var(--muted);
     transition: opacity var(--dur-base) var(--ease-out);
   }
@@ -139,19 +148,22 @@ const tags = [
   }
   .tag-0 {
     --rot: -2deg;
-    --dx: -0.5rem;
+    --dx: -0.25rem;
   }
   .tag-1 {
     --rot: 3deg;
-    --dx: 1rem;
+    --dx: -1rem;
   }
   .tag-2 {
     --rot: -4deg;
-    --dx: -0.25rem;
+    --dx: -0.5rem;
   }
 
   .seal-btn {
-    grid-row: 2;
+    position: relative;
+    grid-row: 1 / -1;
+    grid-column: 2;
+    align-self: start;
     display: grid;
     place-items: center;
     inline-size: var(--seal);
@@ -161,11 +173,12 @@ const tags = [
     border-radius: 50%;
     background: none;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .seal-btn:focus-visible {
     outline: 3px solid var(--primary);
-    outline-offset: 6px;
+    outline-offset: 4px;
   }
 
   .seal {
@@ -183,16 +196,33 @@ const tags = [
     transform-origin: 71px 53px;
   }
 
-  /* Closed (scripted only): tags tucked into the seal, lid down. */
+  /* Steam (the shared piece) from the gap the lid leaves on its left. None
+     while the lid is closed; it rises when the lid lifts. */
+  .seal-btn :global(.seal-steam) {
+    --steam-strength: 0;
+    --steam-blur: 1.5px;
+    position: absolute;
+    inset-block-end: 40%;
+    inset-inline-start: -6%;
+    inline-size: 42%;
+    block-size: 84%;
+  }
+  .hero-seal[data-open] :global(.seal-steam) {
+    --steam: steam-rise;
+    --steam-delay: 120ms;
+    --steam-strength: 1;
+  }
+
+  /* Closed (scripted only): tags tucked into the steam above the seal, lid down. */
   :global(html.js) .hero-seal:not([data-open]) .tag-slot {
     opacity: 0;
     visibility: hidden;
-    transform: translateY(calc(var(--s-40) * 2)) scale(0.55);
+    transform: translate(2.25rem, -2rem) rotate(calc(var(--rot) - 6deg)) scale(0.5);
   }
 
-  /* Open (and the no-JS default): lid lifted, hint gone. */
+  /* Open (and the no-JS default): lid lifted like a cloche, hint gone. */
   .hero-seal .lid {
-    transform: translateY(-16px) rotate(-16deg);
+    transform: translate(-3px, -21px) rotate(-28deg);
   }
   :global(html.js) .hero-seal:not([data-open]) .lid {
     transform: none;
@@ -204,35 +234,63 @@ const tags = [
     opacity: 1;
   }
 
+  /* Open: the cap presses down a little (90 ms), then lifts and tilts on its
+     right edge (450 ms); steam escapes from the gap at 120 ms and the stamps
+     come out of it one by one from 240 ms. Close plays back in about 260 ms:
+     stamps first, then the lid, with no press. */
   @media (prefers-reduced-motion: no-preference) {
     .lid {
-      transition: transform 420ms cubic-bezier(0.3, 1.45, 0.5, 1);
+      transition: transform 200ms cubic-bezier(0.5, 0, 0.75, 0) 60ms;
+    }
+    .hero-seal[data-open] .lid {
+      transition: none;
+      animation: lid-lift 540ms both;
     }
     .tag-slot {
       transition:
-        transform 380ms cubic-bezier(0.3, 1.3, 0.5, 1),
-        opacity var(--dur-base) var(--ease-out),
+        transform 320ms var(--ease-press),
+        opacity 180ms var(--ease-out),
         visibility 0s linear 0s;
+      transition-delay: var(--out);
     }
-    /* Bottom tag first, then up the fan. */
+    .tag-0 {
+      --out: 240ms;
+    }
     .tag-1 {
-      transition-delay: calc(1.5 * var(--stagger));
+      --out: 350ms;
     }
     .tag-2 {
-      transition-delay: calc(3 * var(--stagger));
+      --out: 460ms;
     }
     :global(html.js) .hero-seal:not([data-open]) .tag-slot {
       transition:
-        transform var(--dur-base) var(--ease-out),
-        opacity var(--dur-fast) var(--ease-out),
-        visibility 0s linear var(--dur-base);
+        transform 140ms cubic-bezier(0.5, 0, 0.75, 0),
+        opacity 120ms linear,
+        visibility 0s linear 140ms;
+    }
+    .hint {
+      transition: opacity 120ms linear;
     }
     .seal-btn:active .seal {
       transform: scale(var(--press-scale));
     }
   }
 
-  /* Reduced motion: the lid stays shut; the tags only fade. */
+  @keyframes lid-lift {
+    0% {
+      transform: none;
+      animation-timing-function: var(--ease-out);
+    }
+    17% {
+      transform: translateY(1.5px) scale(1.04, 0.9);
+      animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.15);
+    }
+    100% {
+      transform: translate(-3px, -21px) rotate(-28deg);
+    }
+  }
+
+  /* Reduced motion: the lid stays shut; the tags only fade; no steam. */
   @media (prefers-reduced-motion: reduce) {
     .hero-seal .lid,
     :global(html.js) .hero-seal:not([data-open]) .lid {

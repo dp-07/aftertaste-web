@@ -222,3 +222,31 @@ Owner feedback: one very long page, crammed, too many words, not intuitive. Bran
 - **Header, banner and legal pages unchanged:** `.scale-classic` re-declares the first scale; on the header and banner, and on `<body>` for `/privacy`, `/terms`, `/content-guidelines`. Proven by pixel diff (privacy and terms identical at 320/375/768/1440 × light/dark; banner and header band identical on all 15 pages, one 2-pixel anti-aliasing speck in the banner text on `/digested` at 768 dark).
 - **Tap targets:** the `/support` topic list and the 404's "Get help" were under 44 px on phones before this change; both get 44 px rows on touch screens.
 - **No `/patron` link on feature pages or guides:** the app's website link reaches them in one tap. Only the 404 keeps "Buy us a coffee"; `check:payments` now fails on any `/patron`, `buymeacoffee.com` or `upi://` link outside `/patron` and the 404.
+
+## 2026-12-29 — Homepage first (`task/homepage-first`, owner brief)
+
+- **Branch base:** `work-branch` @ `989e391` rather than `origin/main`: the same site content plus the latest project-state commit, so the state files do not conflict on merge and RULES ("branched from the latest `work-branch`") holds.
+- **"Private beta" once:** the beta notice says it while shown; the hero status line drops its "Private beta ·" segment then and takes it back once the notice is dismissed (`html.banner-off`, set before paint, so no shift). "Android first, iOS later" always shows.
+- **The seal on the card:** about 5 rem, pressed onto the Try out Today card's bottom-right corner, its stamps opening in a reserved band under the card (never over the photo, text or Another pick). Stamps go to `#try-today` (focus and the print drops in again), `#try-receipt`, `#try-digested`; the `try-` prefix avoids the old anchors that `moved-anchors.ts` sends to feature pages.
+- **Plates:** existing demo photos only (bamboo steamer and thukpa as round plates on a paper rim, cutting chai as a print). No new photos.
+- **One meal:** the three step titles stay; the h2 is now "One meal, start to finish." (was "A food diary in three small habits.", an SEO h2 of 2026-12-06; "food diary" moves to its lede line). Wide screens use CSS sticky only; scrolling is never held.
+- **Home rhythm:** `body.home` sets `--space-section: clamp(3rem, 0.5rem + 9vw, 10rem)` (48 px on phones) so the page stays about 7 phone screens (7.2 at 390 × 844 with the notice open); other pages keep the token.
+- **Feature cards on phones:** names only, two to a row (the lines show from 40 rem).
+- **One "made up" note** in Try it here; the hero card carries a "Sample" label instead of a second note.
+- **LOGGED on an app surface** uses the paprika text role at full opacity (AA); on receipt paper it is unchanged.
+- **Floating back-to-top seal** only from 88.5 rem, centred in the right margin (at 1024 to 1400 px its column crossed FAQ + icons, form fields and footer links); below that the footer has "Back to top ↑".
+- **Replicas:** no buttons that do nothing. Try out Today drops ✕, See rating, Take me there (Another pick is primary); Digested drops ✕ and Share (a "1 / 4" counter instead); "See November, digested" links to the story at card 1; "Show N photos" links to the photos; bookmarks are plain status marks.
+- **Skills:** the requested ponytail, motion and UI/UX skills are not installed in this environment; the work followed the repo's own DESIGN and RULES instead.
+
+## 2026-12-30 — Food moments on the homepage (`task/homepage-first`, owner brief)
+
+- **Few moments, each finished in under five seconds, then at rest:** steam, plates, the lid, the kitchen, two meal-story touches. Timing plan per moment in `docs/DESIGN.md` (motion inventory). Only transform and opacity animate; blur is static.
+- **One steam piece** (`Steam.astro`) for every hot thing: the jhol momo pick, the thukpa, the chai print, the lid, the pot. Not on the masala dosa pick (the brief's hot list), never on cold coffee. Cream over photos, theme ink over the page.
+- **Plates:** the momo and thukpa photos are cropped in CSS (no new image files); the thukpa's own white bowl is its rim, the momos get a thin porcelain rim. The chai photo shows its table, so it stays a print. No new photos.
+- **The kitchen replaces both the still cooking strip and the five feature cards**, keeps `#features` (feature-page breadcrumbs point there) and sits right above Save your seat, so the privacy line moved above it. Its h2 is "Still cooking."; the cards' h2 "Dish ratings, receipts, a daily pick." is gone (the ticket names carry the same words). Lede: "Five things are ready to taste. The rest is still on the stove."
+- **Kitchen colours:** the pot is red enamel (`--g-cap`), the lid cream (`--g-stem`), outlines `--paper-ink`: brand food tokens, no new colours. Tickets use the theme surfaces so their text and the green READY ink keep contrast in both themes.
+- **New `Stamp` variant `ready`** (READY, accent green like TRIED, site only).
+- **Phones:** ticket lines hidden (names only, two to a row, READY over the bottom edge) and the pot at 18 rem, to keep the page at 7.2 screens.
+- **Stir** is a real button ("Stir the pot"), disabled until the script runs, so it is never a dead control without JavaScript.
+- **Pick card height:** home card only (feature pages were out of scope); hidden picks keep their layout but fetch their photo only when shown, to protect LCP.
+- **Skills used:** fluid-ux-motion (synced plugin), frontend-design (official plugin) and ponytail (marketplace plugin), read in place; nothing installed or copied.

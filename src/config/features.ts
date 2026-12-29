@@ -1,6 +1,6 @@
 /**
  * The feature pages (web revamp 2026-11-27). One list drives the header's
- * Features menu, the home teaser row, the hero seal's tags, the footer and the
+ * Features menu, the home kitchen's tickets, the footer and the
  * "next" link at the end of each feature page. Lines are short on purpose;
  * every claim is mapped in sync/feature-map.json.
  */
@@ -8,7 +8,7 @@ export interface Feature {
   href: string;
   /** Menu and tag label. */
   label: string;
-  /** One line for the teaser card. */
+  /** One line for the home kitchen ticket. */
   line: string;
 }
 

@@ -1,5 +1,9 @@
 # Known issues and open items
 
+- **Home mobile LCP 2.1-2.3 s in Lighthouse** (simulated; perf 98-99, CLS 0.001) since 2026-12-29 on `task/homepage-first`: the LCP is now the hero's pick photo (eager, high priority, about 5 KB AVIF). The audit target is 2.0 s. A single stylesheet did not help (MEMORY). Check on the preview with real HTTP/2 before acting.
+- **Open items from 2026-12-29:** Taste report text and the desktop gaps on feature pages were left out of the homepage round and the 2026-12-30 food moments round.
+- **Home LCP after the food moments (2026-12-30):** unchanged at 2.14-2.27 s, but only because the hidden picks no longer fetch their photo and the plates ask for smaller files; the first build of the round measured 2.6 s. Anything new in the first phone screen that loads an image costs LCP (`docs/MEMORY.md`).
+
 - **Legal:** synced @ `04039aa`, 0 TODOs.
 - **Hero screenshot is a placeholder** rendered from tokens (`src/assets/screenshots/home-placeholder.png`). The phone shows the light-theme screen in dark mode too.
 - **Store badges:** hidden during the beta; each returns in the hero when `site.playStoreUrl` / `site.appStoreUrl` is set, with the store's official artwork.
@@ -12,7 +16,7 @@
 - **`.well-known/assetlinks.json`** absent on purpose: needs the release signing certificate SHA-256 fingerprint.
 - **Node 22.23.5** (2026-11-11, security release) can replace 22.23.4 once it is 14 days old (2026-11-25).
 - **Sample content:** place names in the demos (Pleat & Broth, Second Kettle, Peepal Chhaon Dhaba, Butterpaper Bakery, Fernhouse Café, Coconut Tiffin Room; checked against real restaurants on 2026-12-27), the receipts, Digested and taste-report numbers and the friends (Ronnie, Meera) are invented; the pages say so.
-- **Dish type and Gallery filters are on the site before the app merges them (2026-12-27):** both are built on the app's `task/wording-type-gallery`, not on its work-branch or in production. Merge the website to `main` only after the app ships them, or remove the `/log` #filters block, the DishTypeRow and the guide lines first.
+- **Dish type and Gallery filters (resolved 2026-12-29):** the app merged them into its work-branch (`12de49b`) the same day the site went live with them. Whether its production build carries them yet is the app's release status; the app is in private beta.
 - **`docs/DEMO-PHOTOS.md` is public on GitHub** (the repo is public), though never on the site. It holds only photo links, photographers' public names and licences.
 - **`/patron` is reachable only from the 404 and by its URL** (2026-12-27: the feature pages and guides dropped the footer link because the app's website link reaches them in one tap). Promote it again only through a page the app cannot reach in one tap.
 - **Full-page screenshots** must set `content-visibility: visible` on `.defer-render` (the audit script does), or Chrome leaves offscreen sections blank in the capture. Real browsing is unaffected.

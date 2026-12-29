@@ -1,0 +1,825 @@
+---
+/**
+ * Home "Still cooking" kitchen (food moments pass, 2026-12-30; replaces the
+ * still cooking strip and the five feature cards, so each feature is named
+ * once on the page). Keeps #features, which the feature pages' breadcrumbs
+ * and the old home links use. It sits just above "Save your seat".
+ *
+ * A pot on the stove in the doodle's line style (its lid knob is the brand's
+ * mushroom cap), the five finished features as order tickets on the counter,
+ * each stamped READY and each a link to its page, and what is still on the
+ * stove beside the pot: the Android private beta, opening a few seats at a
+ * time, and iOS later. Only true statements: no numbers, dates or counts.
+ *
+ * Motion (src/scripts/landing.ts adds .is-on when 40% is in view, once): the
+ * flame lights; the four brand foods (the wordmark's own glyphs) drop into
+ * the pot one by one, each with a small splash; the lid lands and rattles;
+ * steam rises (src/components/brand/Steam.astro); the tickets come out onto
+ * the counter and are stamped READY. All done in under five seconds, then it
+ * rests: flame lit, a little steam. On phones the tickets play when they come
+ * into view themselves. Tapping the pot (a real button, src/scripts/kitchen.ts)
+ * stirs it: the lid lifts, one of the foods pops up and drops back, a puff of
+ * steam. Reduced motion or no JavaScript: the finished scene, and without
+ * JavaScript the pot is not a button.
+ */
+import { features } from '../../config/features';
+import Glyph from '../brand/Glyph.astro';
+import Steam from '../brand/Steam.astro';
+import Stamp from '../brand/Stamp.astro';
+import Icon from '../ui/Icon.astro';
+
+const foods = ['t', 'r', 's', 'e'] as const;
+---
+
+<section id="features" class="kitchen" aria-labelledby="kitchen-title">
+  <div class="wrap">
+    <div class="scene">
+      <div class="head">
+        <h2 id="kitchen-title" class="t-display title">
+          Still cooking.
+        </h2>
+        <p class="lede muted">Five things are ready to taste. The rest is still on the stove.</p>
+      </div>
+
+      <div class="stove" data-play>
+        <button type="button" class="pot" data-stir data-pop="0" disabled>
+          <span class="visually-hidden">Stir the pot</span>
+          <svg class="layer pot-back" viewBox="0 0 320 260" aria-hidden="true" focusable="false">
+            <ellipse class="inside" cx="160" cy="120" rx="84" ry="13" stroke-width="3"></ellipse>
+            <ellipse class="broth" cx="160" cy="123" rx="70" ry="7"></ellipse>
+          </svg>
+          <svg class="layer flame" viewBox="0 0 320 260" aria-hidden="true" focusable="false">
+            <path class="fire" d="M160 230 c-10 -5 -10 -16 0 -26 c10 10 10 21 0 26 Z"></path>
+            <path class="fire" d="M134 230 c-7 -4 -7 -11 0 -18 c7 7 7 14 0 18 Z"></path>
+            <path class="fire" d="M186 230 c-7 -4 -7 -11 0 -18 c7 7 7 14 0 18 Z"></path>
+            <path class="core" d="M160 230 c-4 -3 -4 -9 0 -13 c4 4 4 10 0 13 Z"></path>
+          </svg>
+          <svg class="layer lid" viewBox="0 0 320 260" aria-hidden="true" focusable="false">
+            <path
+              class="lid-body"
+              d="M73 120 C84 70 236 70 247 120 A87 14 0 0 1 73 120 Z"
+              stroke-width="3"
+              stroke-linejoin="round"
+            ></path>
+            <path class="lid-line" d="M73 120 A87 14 0 0 1 247 120" stroke-width="3" stroke-linecap="round"></path>
+            <path class="lid-line shine" d="M100 102 Q124 89 150 86" stroke-width="2" stroke-linecap="round"></path>
+            <path class="knob-stem" d="M154 74 h12 v9 h-12 Z" stroke-width="2"></path>
+            <g transform="translate(147 65) scale(0.52) translate(-24 -22)">
+              <path class="cap" d="M24 38 C24 18 74 18 74 38 Q74 43 69 43 H29 Q24 43 24 38 Z"></path>
+              <circle class="spot" cx="38" cy="30" r="3.5"></circle>
+              <circle class="spot" cx="56" cy="26" r="3"></circle>
+              <circle class="spot" cx="64" cy="35" r="3"></circle>
+            </g>
+          </svg>
+          {foods.map((l) => (
+            <span class={`food food-${l}`} aria-hidden="true">
+              <Glyph letter={l} />
+            </span>
+          ))}
+          <span class="drops" aria-hidden="true">
+            <span class="drop drop-0"></span>
+            <span class="drop drop-1"></span>
+            <span class="drop drop-2"></span>
+          </span>
+          <svg class="layer pot-front" viewBox="0 0 320 260" aria-hidden="true" focusable="false">
+            <path
+              class="enamel"
+              d="M76 120 A84 13 0 0 0 244 120 V196 Q244 214 226 214 H94 Q76 214 76 196 Z"
+              stroke-width="3"
+              stroke-linejoin="round"
+            ></path>
+            <path
+              class="line"
+              d="M76 138 h-13 a7 7 0 0 0 0 14 h13 M244 138 h13 a7 7 0 0 1 0 14 h-13"
+              stroke-width="3"
+            ></path>
+            <path class="glaze" d="M104 170 h28 M104 182 h46" stroke-width="3" stroke-linecap="round"></path>
+            <path class="line" d="M28 232 H292" stroke-width="3" stroke-linecap="round"></path>
+            <path class="line" d="M122 232 v-7 M198 232 v-7" stroke-width="3" stroke-linecap="round"></path>
+            <path class="line" d="M56 232 V250 H264 V232" stroke-width="3" stroke-linejoin="round"></path>
+            <circle class="dial" cx="92" cy="241" r="4.5" stroke-width="2.5"></circle>
+            <circle class="dial" cx="228" cy="241" r="4.5" stroke-width="2.5"></circle>
+          </svg>
+          <Steam class="pot-steam" />
+          <Steam class="stir-steam" />
+        </button>
+
+        <div class="note">
+          <h3 class="t-label note-head">On the stove</h3>
+          <ul>
+            <li>
+              <Icon name="clock" size={16} />
+              Android private beta, opening a few seats at a time
+            </li>
+            <li>
+              <Icon name="clock" size={16} />
+              iOS, later
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pass" data-play>
+        <h3 class="t-label pass-head">Ready to taste</h3>
+        <ul class="tickets">
+          {features.map((f, i) => (
+            <li class={`slot slot-${i}`}>
+              <a href={f.href} class="ticket">
+                <span class="t-card-title name">{f.label}</span>
+                <span class="line-1">{f.line}</span>
+                <span class="ready" aria-hidden="true">
+                  <Stamp variant="ready" size="sm" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kitchen {
+    /* Tilted tickets and the steam never make the page scroll sideways. */
+    overflow-x: clip;
+    padding-block-start: var(--space-section);
+    scroll-margin-block-start: var(--s-16);
+  }
+
+  /* Phones: heading, the pot (large), what's on the stove, then the tickets.
+     Wide: the pot on the left, the heading and tickets on the right, all on
+     one counter. */
+  .scene {
+    display: grid;
+    grid-template-areas: 'head' 'stove' 'pass';
+    gap: var(--s-16);
+    padding-block-end: var(--s-16);
+    border-block-end: 3px solid var(--line-strong);
+  }
+
+  .head {
+    grid-area: head;
+  }
+
+  .title,
+  .lede {
+    margin: 0;
+  }
+
+  .lede {
+    max-inline-size: 30rem;
+    margin-block-start: var(--s-12);
+    font-size: var(--fs-lede);
+  }
+
+  .stove {
+    grid-area: stove;
+    display: grid;
+    justify-items: center;
+    gap: var(--s-16);
+  }
+
+  /* ── The pot: layers in one 320 × 260 drawing ─────────────────────── */
+
+  .pot {
+    position: relative;
+    display: block;
+    inline-size: min(100%, 18rem);
+    aspect-ratio: 320 / 260;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-xl);
+    background: none;
+    color: inherit;
+    container-type: inline-size;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pot:disabled {
+    cursor: default;
+  }
+
+  .pot:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+  }
+
+  .layer {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  /* A red enamel pot (the mushroom cap's red) with a cream lid: brand food
+     colours, the same physical object in both themes. */
+  .enamel {
+    fill: var(--g-cap);
+    stroke: var(--paper-ink);
+  }
+
+  .glaze {
+    fill: none;
+    stroke: var(--g-spot);
+    opacity: 0.75;
+  }
+
+  .lid-body {
+    fill: var(--g-stem);
+    stroke: var(--paper-ink);
+  }
+
+  .lid-line {
+    fill: none;
+    stroke: var(--paper-ink);
+  }
+
+  .line,
+  .dial {
+    fill: none;
+    stroke: var(--muted);
+  }
+
+  .shine {
+    opacity: 0.35;
+  }
+
+  .inside {
+    fill: var(--g-dough);
+    stroke: var(--muted);
+  }
+
+  .broth {
+    fill: var(--g-noodle);
+    opacity: 0.6;
+  }
+
+  .knob-stem {
+    fill: var(--g-stem);
+    stroke: var(--muted);
+  }
+
+  .cap {
+    fill: var(--g-cap);
+  }
+
+  .spot {
+    fill: var(--g-spot);
+  }
+
+  .fire {
+    fill: var(--primary);
+  }
+
+  .core {
+    fill: var(--g-noodle);
+  }
+
+  .flame {
+    transform-origin: 50% 88.5%;
+  }
+
+  .lid {
+    transform-origin: 50% 45%;
+  }
+
+  /* The foods, the wordmark's own glyphs, wait inside the pot (hidden behind
+     its front) once they are in. */
+  .food {
+    position: absolute;
+    inset-block-end: 54.6%;
+    font-size: 24cqi;
+    line-height: 0;
+    opacity: 0;
+    transform: translateY(130%);
+  }
+
+  .food :global(.glyph) {
+    block-size: 0.865em;
+    inline-size: auto;
+  }
+
+  .food-t {
+    inset-inline-start: 31%;
+  }
+  .food-r {
+    inset-inline-start: 48%;
+  }
+  .food-s {
+    inset-inline-start: 40%;
+  }
+  .food-e {
+    inset-inline-start: 47%;
+  }
+
+  .drops {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-start: 44%;
+  }
+
+  .drop {
+    position: absolute;
+    inline-size: 2.4cqi;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--g-noodle);
+    opacity: 0;
+  }
+
+  .drop-0 {
+    --sx: -7cqi;
+    --sy: -8cqi;
+  }
+  .drop-1 {
+    --sx: 1cqi;
+    --sy: -11cqi;
+  }
+  .drop-2 {
+    --sx: 8cqi;
+    --sy: -7cqi;
+  }
+
+  .pot :global(.pot-steam) {
+    --steam-strength: 1.5;
+    position: absolute;
+    inset-block-end: 69%;
+    inset-inline-start: 35%;
+    inline-size: 30%;
+    block-size: 34%;
+  }
+
+  .pot :global(.stir-steam) {
+    --steam-strength: 0;
+    position: absolute;
+    inset-block-end: 52%;
+    inset-inline-start: 16%;
+    inline-size: 24%;
+    block-size: 30%;
+  }
+
+  /* ── What's on the stove ──────────────────────────────────────────── */
+
+  .note {
+    justify-self: stretch;
+    padding: var(--s-8) var(--s-16);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--r-md);
+  }
+
+  .note-head,
+  .pass-head {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .note ul {
+    display: grid;
+    gap: var(--s-4);
+    margin: var(--s-8) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-body-sm);
+    line-height: var(--lh-body-sm);
+  }
+
+  .note li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-8);
+  }
+
+  .note li :global(svg) {
+    flex: none;
+    color: var(--primary);
+    transform: translateY(3px);
+  }
+
+  /* ── The pass: five order tickets ─────────────────────────────────── */
+
+  .pass {
+    grid-area: pass;
+    display: grid;
+    align-content: end;
+    gap: var(--s-12);
+  }
+
+  .tickets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .slot {
+    display: grid;
+    rotate: var(--tilt);
+  }
+
+  .slot-0 {
+    --tilt: -1.2deg;
+  }
+  .slot-1 {
+    --tilt: 1deg;
+  }
+  .slot-2 {
+    --tilt: -0.6deg;
+  }
+  .slot-3 {
+    --tilt: 1.4deg;
+  }
+  .slot-4 {
+    --tilt: -1deg;
+  }
+
+  /* Phones: names only; the odd ticket out spans the row. */
+  .slot-4 {
+    grid-column: 1 / -1;
+  }
+
+  .ticket {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--s-4);
+    padding: var(--s-12) var(--s-16) var(--s-16);
+    border-block-start: 2px dashed var(--line-strong);
+    border-radius: 0 0 var(--r-sm) var(--r-sm);
+    background: var(--raised);
+    box-shadow: var(--elevation);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .ticket:hover .name {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .ticket:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  .name {
+    font-size: 1rem;
+  }
+
+  .line-1 {
+    display: none;
+    color: var(--muted);
+    font-size: var(--fs-body-sm);
+    line-height: var(--lh-body-sm);
+  }
+
+  /* Phones: READY sits inside the ticket, under the name, at its foot. */
+  .ready {
+    justify-self: end;
+    margin-block-start: -0.25rem;
+    line-height: 0;
+    scale: 0.85;
+    transform-origin: 100% 100%;
+  }
+
+  .tickets {
+    row-gap: var(--s-8);
+  }
+
+  @media (width < 40rem) {
+    .ticket {
+      gap: 0;
+      padding-block: var(--s-8);
+    }
+
+    /* The wide ticket has room for READY beside its name. */
+    .slot-4 .ticket {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding-block: var(--s-12);
+    }
+
+    .slot-4 .ready {
+      margin-block-start: 0;
+    }
+  }
+
+  @media (width >= 40rem) {
+    .line-1 {
+      display: block;
+    }
+
+    .ticket {
+      min-block-size: 4.25rem;
+      padding: var(--s-16) var(--s-16) var(--s-12);
+    }
+
+    .name {
+      padding-inline-end: 3.5rem;
+      font-size: var(--fs-card-title);
+    }
+
+    .ready {
+      position: absolute;
+      inset-block: var(--s-8) auto;
+      inset-inline-end: var(--s-8);
+    }
+
+    .pot {
+      inline-size: min(100%, 24rem);
+    }
+
+    .scene {
+      gap: var(--s-24);
+      padding-block-end: var(--s-24);
+    }
+
+    .slot-4 {
+      grid-column: auto;
+    }
+
+    .tickets {
+      gap: var(--s-16);
+    }
+  }
+
+  @media (width >= 64rem) {
+    .scene {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: 'stove head' 'stove pass';
+      grid-template-rows: auto 1fr;
+      column-gap: var(--s-40);
+      row-gap: var(--s-32);
+    }
+
+    .stove {
+      align-content: end;
+    }
+
+    .pot {
+      inline-size: 100%;
+    }
+  }
+
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ticket {
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .ticket:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* ── Motion ───────────────────────────────────────────────────────── */
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Before the scene plays (script only): the lid waits above the pot,
+       the tickets in the kitchen, their stamps unpressed. */
+    :global(html.js) .stove:not(.is-on) .lid {
+      opacity: 0;
+    }
+    :global(html.js) .pass:not(.is-on) .slot:not(:focus-within) {
+      opacity: 0;
+    }
+    :global(html.js) .pass:not(.is-on) .slot:not(:focus-within) :global(.stamp) {
+      opacity: 0;
+    }
+
+    .stove:global(.is-on) .flame {
+      animation: kitchen-ignite 240ms var(--ease-out) both;
+    }
+
+    /* Four foods, 300 ms apart: a fall (ease-in) to the rim, then they sink. */
+    .stove:global(.is-on) .food {
+      animation: kitchen-drop 620ms var(--fd) both;
+    }
+    .food-t {
+      --fd: 150ms;
+      --turn: -24deg;
+    }
+    .food-r {
+      --fd: 450ms;
+      --turn: 18deg;
+    }
+    .food-s {
+      --fd: 750ms;
+      --turn: -14deg;
+    }
+    .food-e {
+      --fd: 1050ms;
+      --turn: 22deg;
+    }
+
+    /* A splash at each landing (contact is 65% into each drop). */
+    .stove:global(.is-on) .drop {
+      animation: kitchen-splash 300ms var(--ease-out) 553ms 4;
+    }
+
+    /* The lid lands, rattles, settles; the steam rises. */
+    .stove:global(.is-on) .lid {
+      animation:
+        kitchen-lid 260ms cubic-bezier(0.55, 0, 0.85, 0.36) 1680ms both,
+        kitchen-rattle 480ms linear 1940ms;
+    }
+    .stove:global(.is-on) :global(.pot-steam) {
+      --steam: steam-rise;
+      --steam-delay: 1880ms;
+    }
+
+    /* The tickets come out from the pot side onto the counter, then READY. */
+    .pass:global(.is-on) .slot {
+      animation: kitchen-ticket 420ms var(--ease-enter) calc(var(--t0) + var(--i) * 100ms) both;
+    }
+    .pass:global(.is-on) .slot :global(.stamp) {
+      animation: stamp-press 700ms linear calc(var(--t0) + var(--i) * 100ms + 380ms) both;
+    }
+    .pass {
+      --t0: 100ms;
+    }
+    .slot-0 {
+      --i: 0;
+    }
+    .slot-1 {
+      --i: 1;
+    }
+    .slot-2 {
+      --i: 2;
+    }
+    .slot-3 {
+      --i: 3;
+    }
+    .slot-4 {
+      --i: 4;
+    }
+    .slot:focus-within {
+      animation: none;
+    }
+
+    /* Stir (a tap on the pot): the lid lifts, one food pops up, a puff. */
+    .pot:global(.is-stirring) .lid {
+      animation: kitchen-stir-lid 900ms var(--ease-standard);
+    }
+    .pot:global(.is-stirring)[data-pop='0'] .food-t,
+    .pot:global(.is-stirring)[data-pop='1'] .food-r,
+    .pot:global(.is-stirring)[data-pop='2'] .food-s,
+    .pot:global(.is-stirring)[data-pop='3'] .food-e {
+      animation: kitchen-pop 760ms 60ms both;
+    }
+    .pot:global(.is-stirring) .drop {
+      animation: kitchen-splash 300ms var(--ease-out) 640ms;
+    }
+    .pot:global(.is-stirring) :global(.stir-steam) {
+      --steam: steam-rise;
+      --steam-strength: 1.2;
+    }
+  }
+
+  /* Wide: the tickets follow the pot in one moment. */
+  @media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+    .pass {
+      --t0: 2000ms;
+    }
+  }
+
+  @keyframes kitchen-ignite {
+    from {
+      opacity: 0.4;
+      transform: scaleY(0.4);
+    }
+  }
+
+  @keyframes kitchen-drop {
+    0% {
+      opacity: 0;
+      transform: translateY(-120%) rotate(var(--turn));
+      animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.36);
+    }
+    10% {
+      opacity: 1;
+    }
+    65% {
+      opacity: 1;
+      transform: translateY(0) rotate(calc(var(--turn) * 0.3));
+      animation-timing-function: var(--ease-out);
+    }
+    96% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(130%) rotate(0deg);
+    }
+  }
+
+  @keyframes kitchen-splash {
+    0% {
+      opacity: 1;
+      transform: scale(0.4);
+    }
+    55% {
+      opacity: 1;
+      transform: translate(var(--sx), var(--sy)) scale(1);
+      animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.36);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(var(--sx) * 1.4), 2cqi) scale(0.7);
+    }
+  }
+
+  @keyframes kitchen-lid {
+    0% {
+      opacity: 0;
+      transform: translateY(-28%) rotate(-6deg);
+    }
+    30% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes kitchen-rattle {
+    0% {
+      transform: none;
+      animation-timing-function: var(--ease-out);
+    }
+    18% {
+      transform: translateY(-1.5%) rotate(3deg);
+      animation-timing-function: var(--ease-standard);
+    }
+    40% {
+      transform: rotate(-2.2deg);
+      animation-timing-function: var(--ease-standard);
+    }
+    62% {
+      transform: translateY(-0.6%) rotate(1.4deg);
+      animation-timing-function: var(--ease-standard);
+    }
+    82% {
+      transform: rotate(-0.6deg);
+      animation-timing-function: var(--ease-standard);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes kitchen-ticket {
+    from {
+      opacity: 0;
+      transform: translate(-1rem, 0.5rem) rotate(-4deg);
+    }
+  }
+
+  @keyframes kitchen-stir-lid {
+    0%,
+    100% {
+      transform: none;
+    }
+    14% {
+      transform: translate(2%, -9%) rotate(8deg);
+    }
+    62% {
+      transform: translate(2%, -9%) rotate(8deg);
+      animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.36);
+    }
+    74% {
+      transform: none;
+    }
+    84% {
+      transform: rotate(-1.5deg);
+    }
+  }
+
+  @keyframes kitchen-pop {
+    0% {
+      opacity: 0;
+      transform: translate(-30%, 60%);
+      animation-timing-function: var(--ease-out);
+    }
+    12% {
+      opacity: 1;
+    }
+    45% {
+      opacity: 1;
+      transform: translate(-60%, -95%) rotate(-14deg);
+      animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.36);
+    }
+    62% {
+      opacity: 1;
+      transform: translate(-45%, -10%) rotate(-6deg);
+    }
+    70%,
+    100% {
+      opacity: 0;
+      transform: translateY(130%);
+    }
+  }
+</style>

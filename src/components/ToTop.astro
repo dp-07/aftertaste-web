@@ -5,6 +5,11 @@
  * 60% of a screen. A small "Back to top" label slides out on hover and keyboard focus.
  * Logic: src/scripts/to-top.js (inline, hashed in public/_headers). Without JS the
  * button stays hidden and the page works as before.
+ *
+ * Only where it can float clear of every control (2026-12-29): from 88.5rem
+ * the page's right margin is wide enough, and the seal sits centred in it.
+ * Narrower, it covered buttons, the FAQ's + icons and form fields, so there
+ * the footer carries a plain "Back to top" link instead.
  */
 import toTopScript from '../scripts/to-top.js?raw';
 import SealMark from './brand/SealMark.astro';
@@ -20,7 +25,8 @@ import SealMark from './brand/SealMark.astro';
 <style>
   .to-top {
     position: fixed;
-    inset-inline-end: max(var(--gutter), env(safe-area-inset-right));
+    /* Centred in the margin beside the content column (.wrap). */
+    inset-inline-end: calc(((100vw - var(--page-max)) / 2 + var(--gutter) - 3.75rem) / 2);
     inset-block-end: max(2.5rem, calc(env(safe-area-inset-bottom) + 1.5rem));
     z-index: 40;
     display: grid;
@@ -41,6 +47,12 @@ import SealMark from './brand/SealMark.astro';
       opacity var(--dur-base) var(--ease-out),
       transform var(--dur-slow) var(--ease-press),
       visibility 0s linear var(--dur-base);
+  }
+
+  @media (width < 88.5rem) {
+    .to-top {
+      display: none;
+    }
   }
 
   .to-top[data-show] {
