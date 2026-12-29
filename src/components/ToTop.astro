@@ -6,8 +6,10 @@
  * Logic: src/scripts/to-top.js (inline, hashed in public/_headers). Without JS the
  * button stays hidden and the page works as before.
  *
- * Wide screens only (2026-12-29): below 64rem a floating seal covered buttons
- * and form fields, so there the footer carries a plain "Back to top" link.
+ * Only where it can float clear of every control (2026-12-29): from 88.5rem
+ * the page's right margin is wide enough, and the seal sits centred in it.
+ * Narrower, it covered buttons, the FAQ's + icons and form fields, so there
+ * the footer carries a plain "Back to top" link instead.
  */
 import toTopScript from '../scripts/to-top.js?raw';
 import SealMark from './brand/SealMark.astro';
@@ -23,7 +25,8 @@ import SealMark from './brand/SealMark.astro';
 <style>
   .to-top {
     position: fixed;
-    inset-inline-end: max(var(--gutter), env(safe-area-inset-right));
+    /* Centred in the margin beside the content column (.wrap). */
+    inset-inline-end: calc(((100vw - var(--page-max)) / 2 + var(--gutter) - 3.75rem) / 2);
     inset-block-end: max(2.5rem, calc(env(safe-area-inset-bottom) + 1.5rem));
     z-index: 40;
     display: grid;
@@ -46,7 +49,7 @@ import SealMark from './brand/SealMark.astro';
       visibility 0s linear var(--dur-base);
   }
 
-  @media (width < 64rem) {
+  @media (width < 88.5rem) {
     .to-top {
       display: none;
     }
