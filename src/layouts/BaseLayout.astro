@@ -33,6 +33,8 @@ interface Props {
   coffeeLink?: boolean;
   /** Keep the whole page on the first type and spacing scale (.scale-classic in tokens.css): the legal pages. */
   classicScale?: boolean;
+  /** A page-level class on <body> (the home page's tighter section rhythm). */
+  bodyClass?: string;
 }
 
 const {
@@ -44,6 +46,7 @@ const {
   jsonLd = [],
   coffeeLink = false,
   classicScale = false,
+  bodyClass,
 } = Astro.props;
 const fullTitle = title ? `${title} · ${titleSuffix}` : `${site.descriptor}: ${site.tagline.toLowerCase()}`;
 const pathname = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
@@ -99,7 +102,7 @@ const ogAlt = `${site.name}: ${site.tagline}`;
     ))}
     <slot name="head" />
   </head>
-  <body id="top" class:list={[{ 'scale-classic': classicScale }]}>
+  <body id="top" class:list={[bodyClass, { 'scale-classic': classicScale }]}>
     <a class="skip-link" href="#main">
       Skip to content
     </a>

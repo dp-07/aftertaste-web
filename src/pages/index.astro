@@ -4,6 +4,7 @@ import Hero from '../components/landing/Hero.astro';
 import MealStory from '../components/landing/MealStory.astro';
 import TryItHere from '../components/landing/TryItHere.astro';
 import Teasers from '../components/landing/Teasers.astro';
+import StillCooking from '../components/landing/StillCooking.astro';
 import PrivacyLine from '../components/landing/PrivacyLine.astro';
 import JoinBeta from '../components/landing/JoinBeta.astro';
 import { site } from '../config/site';
@@ -12,12 +13,13 @@ import { organizationLd, softwareApplicationLd } from '../lib/schema';
 const jsonLd = [organizationLd(), softwareApplicationLd()];
 ---
 
-<BaseLayout description={site.description} og="home" jsonLd={jsonLd}>
+<BaseLayout description={site.description} og="home" jsonLd={jsonLd} bodyClass="home">
   <Hero />
   <MealStory />
   <TryItHere />
   <Teasers />
   <PrivacyLine />
+  <StillCooking />
   <JoinBeta />
 </BaseLayout>
 
@@ -29,3 +31,11 @@ const jsonLd = [organizationLd(), softwareApplicationLd()];
   import '../scripts/digest';
   import '../scripts/moved-anchors';
 </script>
+
+<style>
+  /* Home (2026-12-29): more sections now, so a tighter rhythm between them,
+     most of all on phones (48 px there, about 140 px at 1440). */
+  :global(body.home) {
+    --space-section: clamp(3rem, 0.5rem + 9vw, 10rem);
+  }
+</style>
