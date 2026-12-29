@@ -1,7 +1,8 @@
 ---
 /**
- * Home teaser row (web revamp 2026-11-27): one card per feature page, each a
- * single link with a tiny illustration built from tokens and demo-diary photos
+ * Home teaser row (web revamp 2026-11-27; compact since 2026-12-29, the demos
+ * above now do the showing): one card per feature page, each a single link
+ * with a tiny illustration built from tokens and demo-diary photos
  * (src/config/demo.ts; invented places). Hover lifts the card and tilts its
  * illustration.
  */
@@ -104,19 +105,19 @@ import Icon from '../ui/Icon.astro';
 
   .cards {
     display: grid;
-    gap: var(--s-12);
-    margin: var(--space-block) 0 0;
+    gap: var(--s-8);
+    margin: var(--s-24) 0 0;
     padding: 0;
     list-style: none;
   }
 
   .card {
     display: grid;
-    grid-template-columns: 6rem 1fr;
+    grid-template-columns: 3.75rem 1fr;
     align-items: center;
-    gap: var(--s-16);
+    gap: var(--s-12);
     block-size: 100%;
-    padding: var(--s-12);
+    padding: var(--s-8) var(--s-12) var(--s-8) var(--s-8);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
     background: var(--surface);
@@ -164,6 +165,29 @@ import Icon from '../ui/Icon.astro';
     color: var(--muted);
     font-size: var(--fs-body-sm);
     line-height: var(--lh-body-sm);
+  }
+
+  /* Phones: the names alone, two to a row; the demos above already showed
+     what they do. */
+  @media (width < 40rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cards > li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+    .card {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: var(--s-8);
+      min-block-size: var(--touch);
+    }
+    .name {
+      gap: var(--s-4);
+      font-size: 1rem;
+    }
+    .line {
+      display: none;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -376,10 +400,10 @@ import Icon from '../ui/Icon.astro';
     .card {
       grid-template-columns: 1fr;
       align-content: start;
-      padding: var(--s-16);
+      padding: var(--s-12);
     }
     .art {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 2 / 1;
     }
   }
 </style>

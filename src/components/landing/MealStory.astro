@@ -120,8 +120,8 @@ const scenes = [
                   {place.name} · {place.visits} visits
                 </p>
                 <DishCard dish={dish} nameTag="p" />
-                <p class="t-mono muted last">Last had {visit.date}</p>
                 <div class="extra">
+                  <p class="t-mono muted last">Last had {visit.date}</p>
                   <p class="bar t-label">Also had here</p>
                   <DishCard dish={dishes.thukpa} nameTag="p" />
                 </div>
@@ -212,6 +212,13 @@ const scenes = [
     padding-inline: var(--s-4);
     color: var(--muted);
     text-align: center;
+  }
+
+  /* Phones: the step title above already names the screen. */
+  @media (width < 64rem) {
+    .scene > .bar {
+      display: none;
+    }
   }
 
   /* 2: rate */

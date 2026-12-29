@@ -26,8 +26,9 @@ const visit = visits.pleatNov;
       <div id="try-receipt" class="demo" tabindex="-1">
         <div class="copy">
           <h3 class="t-title">The receipt</h3>
-          <p class="muted">Every visit prints like this: the dishes, your ratings, the total, stamped LOGGED.</p>
-          <InkLink href="/receipt">More on the receipt</InkLink>
+          <p class="muted">
+            Every visit, printed and stamped LOGGED. <InkLink href="/receipt">More on the receipt</InkLink>
+          </p>
         </div>
         <ReceiptPrinter
           again
@@ -43,8 +44,9 @@ const visit = visits.pleatNov;
       <div id="try-digested" class="demo" tabindex="-1">
         <div class="copy">
           <h3 class="t-title">Digested</h3>
-          <p class="muted">Your last month as a short story. Tap through it.</p>
-          <InkLink href="/digested">More on Digested</InkLink>
+          <p class="muted">
+            Your last month as a short story. Tap through it. <InkLink href="/digested">More on Digested</InkLink>
+          </p>
         </div>
         <DigestStory label="Example Digested story (sample month)" />
       </div>
@@ -102,6 +104,11 @@ const visit = visits.pleatNov;
 
   .copy p {
     max-inline-size: 26rem;
+  }
+
+  /* The story's tallest card (best bite) needs about 19.5rem here. */
+  .demo :global(.card) {
+    min-block-size: 19.5rem;
   }
 
   @media (width >= 64rem) {
