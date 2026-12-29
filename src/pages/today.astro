@@ -19,7 +19,7 @@ import TodaysPickCard from '../components/app/TodaysPickCard.astro';
 import DecisionDemo from '../components/landing/DecisionDemo.astro';
 import WishlistRow from '../components/app/WishlistRow.astro';
 import FriendRow from '../components/app/FriendRow.astro';
-import { dishes, friends, placeMeta, places } from '../config/demo';
+import { dishes, friends, placeMeta, places, todayPicks } from '../config/demo';
 
 const faq: FaqItem[] = [
   {
@@ -51,40 +51,7 @@ const faq: FaqItem[] = [
     title="One place a day, picked for you."
     line="Open Try out Today in the app: one place from your list, a spot you’d go back to, or a friend’s fave."
   >
-    <TodaysPickCard
-      slot="visual"
-      label="Example Try out Today card (sample places)"
-      picks={[
-        {
-          name: places.pleat.name,
-          area: `${places.pleat.area}, ${places.pleat.city}`,
-          category: places.pleat.category,
-          mustTry: 'Your must-try',
-          dish: { name: dishes.jholMomo.name, rating: dishes.jholMomo.taste },
-          distance: places.pleat.distance,
-          hours: places.pleat.hours,
-          photo: places.pleat.photo,
-        },
-        {
-          name: places.coconut.name,
-          area: `${places.coconut.area}, ${places.coconut.city}`,
-          category: places.coconut.category,
-          distance: places.coconut.distance,
-          hours: places.coconut.hours,
-          photo: places.coconut.photo,
-        },
-        {
-          name: places.fernhouse.name,
-          area: `${places.fernhouse.area}, ${places.fernhouse.city}`,
-          category: places.fernhouse.category,
-          mustTry: `${friends.meera.name}’s must-try`,
-          dish: { name: 'Cold coffee', rating: 5 },
-          distance: places.fernhouse.distance,
-          hours: places.fernhouse.hours,
-          photo: places.fernhouse.photo,
-        },
-      ]}
-    />
+    <TodaysPickCard slot="visual" label="Example Try out Today card (sample places)" picks={todayPicks} />
   </FeatureHead>
 
   <Block

@@ -293,6 +293,38 @@ export const friends = {
   meera: { name: 'Meera', tone: 'mustard' as const },
 };
 
+/** The Try out Today picks, in order (/today and the home hero). */
+export const todayPicks = [
+  {
+    name: places.pleat.name,
+    area: `${places.pleat.area}, ${places.pleat.city}`,
+    category: places.pleat.category,
+    mustTry: 'Your must-try',
+    dish: { name: dishes.jholMomo.name, rating: dishes.jholMomo.taste },
+    distance: places.pleat.distance,
+    hours: places.pleat.hours,
+    photo: places.pleat.photo,
+  },
+  {
+    name: places.coconut.name,
+    area: `${places.coconut.area}, ${places.coconut.city}`,
+    category: places.coconut.category,
+    distance: places.coconut.distance,
+    hours: places.coconut.hours,
+    photo: places.coconut.photo,
+  },
+  {
+    name: places.fernhouse.name,
+    area: `${places.fernhouse.area}, ${places.fernhouse.city}`,
+    category: places.fernhouse.category,
+    mustTry: `${friends.meera.name}’s must-try`,
+    dish: { name: 'Cold coffee', rating: 5 },
+    distance: places.fernhouse.distance,
+    hours: places.fernhouse.hours,
+    photo: places.fernhouse.photo,
+  },
+];
+
 /** The owner's first name on the Digested receipt (the app's own sample uses it). */
 export const owner = 'Alex';
 
