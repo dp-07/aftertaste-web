@@ -1,4 +1,8 @@
-# Active work: food moments on the homepage (`task/homepage-first`, 2026-12-30) — on branch, not live; pushed for a preview, awaiting "approved"
+# Active work: homepage (`task/homepage-first`, 2026-12-30) — finished on the branch, approved on the preview, ready to publish; not live yet
+
+Final polish (2026-12-30): on phones the READY stamps sit inside their tickets, clear of the names (Taste report's beside its name; page +23 px at 390); the pot ignores taps while its opening sequence or a stir is playing, so no food falls in front of a closed lid (it stays enabled and focusable); the hero lid's steam shows only while the lid is open. Later work, not in this release: Taste report text, desktop gaps on feature pages.
+
+## Food moments (2026-12-30)
 
 On top of the homepage-first commits below (same branch, from `a7cab1f`). Paras asked for production-grade food animations after reviewing the preview; structure, demos, links, lid and dead-button fixes were not reopened. One commit per part:
 

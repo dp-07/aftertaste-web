@@ -196,10 +196,10 @@ const tags = [
     transform-origin: 71px 53px;
   }
 
-  /* Steam (the shared piece) from the gap the lid leaves on its left. A faint
-     wisp shows at rest; it rises when the lid lifts. */
+  /* Steam (the shared piece) from the gap the lid leaves on its left. None
+     while the lid is closed; it rises when the lid lifts. */
   .seal-btn :global(.seal-steam) {
-    --steam-strength: 0.7;
+    --steam-strength: 0;
     --steam-blur: 1.5px;
     position: absolute;
     inset-block-end: 40%;

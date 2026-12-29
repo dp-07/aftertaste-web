@@ -477,16 +477,35 @@ const foods = ['t', 'r', 's', 'e'] as const;
     line-height: var(--lh-body-sm);
   }
 
-  /* Phones: READY is pressed over the ticket's bottom edge. */
+  /* Phones: READY sits inside the ticket, under the name, at its foot. */
   .ready {
-    position: absolute;
-    inset-block-end: -0.75rem;
-    inset-inline-end: var(--s-8);
+    justify-self: end;
+    margin-block-start: -0.25rem;
     line-height: 0;
+    scale: 0.85;
+    transform-origin: 100% 100%;
   }
 
   .tickets {
-    row-gap: var(--s-16);
+    row-gap: var(--s-8);
+  }
+
+  @media (width < 40rem) {
+    .ticket {
+      gap: 0;
+      padding-block: var(--s-8);
+    }
+
+    /* The wide ticket has room for READY beside its name. */
+    .slot-4 .ticket {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding-block: var(--s-12);
+    }
+
+    .slot-4 .ready {
+      margin-block-start: 0;
+    }
   }
 
   @media (width >= 40rem) {
@@ -505,7 +524,9 @@ const foods = ['t', 'r', 's', 'e'] as const;
     }
 
     .ready {
+      position: absolute;
       inset-block: var(--s-8) auto;
+      inset-inline-end: var(--s-8);
     }
 
     .pot {
