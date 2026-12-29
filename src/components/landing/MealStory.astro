@@ -5,8 +5,9 @@
  * Rate what you had, Know next time) and so does #how-it-works, which the app
  * and old links use. Each step has a small app scene built from the replicas
  * and the demo diary (one visit to Pleat & Broth, 12 Nov 2026):
- *   1. the place is found in search (PlaceList);
- *   2. the dish photo drops in, taste and value dots fill, LOGGED presses;
+ *   1. "pleat" is typed into search, the place comes up and is tapped;
+ *   2. the dish photo drops in, the dots fill one at a time, LOGGED presses
+ *      and the card gives a little under it;
  *   3. the dish comes back with its price and MUST-TRY (DishCard).
  *
  * Wide screens with JavaScript: one phone stays in view (CSS sticky, scrolling
@@ -67,6 +68,7 @@ const scenes = [
                 <PlaceList
                   label="Search results"
                   query="pleat"
+                  typed
                   items={[{ name: place.name, meta: placeMeta('pleat') }]}
                 />
                 <div class="extra">
@@ -271,11 +273,23 @@ const scenes = [
     background: var(--line-strong);
   }
 
-  .meter--taste .dot.on {
+  /* A filled dot is its colour laid over the empty one, so each can fill in. */
+  .dot.on {
+    position: relative;
+  }
+
+  .dot.on::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .meter--taste .dot.on::after {
     background: var(--rating);
   }
 
-  .meter--value .dot.on {
+  .meter--value .dot.on::after {
     background: var(--accent-green);
   }
 
@@ -306,7 +320,8 @@ const scenes = [
     display: none;
   }
 
-  /* The search caret blinks a few times, then rests. */
+  /* The search caret blinks a few times, then rests (reduced motion or no
+     script: the PlaceList caret; with the typing, a caret on each letter). */
   .scene :global(.caret) {
     animation-iteration-count: 3;
   }
@@ -452,58 +467,124 @@ const scenes = [
      allowed, the moving parts wait at their start. Opacity and transform only. */
   @media (prefers-reduced-motion: no-preference) {
     :global(html.js) .scene:not(.is-on) > :global(.place-list li),
+    :global(html.js) .scene-1:not(.is-on) :global(.ch),
     :global(html.js) .scene:not(.is-on) .rate-photo,
-    :global(html.js) .scene:not(.is-on) .dot.on,
     :global(html.js) .scene:not(.is-on) .price :global(.stamp),
     :global(html.js) .scene:not(.is-on) > :global(.dish-card .stamp),
     :global(html.js) .scene:not(.is-on) > :global(.dish-card) {
       opacity: 0;
     }
+    :global(html.js) .scene:not(.is-on) .dot.on::after {
+      opacity: 0;
+      transform: scale(0);
+    }
 
-    /* 1: the result arrives under the query, its pin pops. */
+    /* 1: "pleat" is typed in, a caret riding on the latest letter; the
+       result arrives under it, its pin pops, and it is tapped. */
+    :global(html.js) .scene-1 :global(.caret) {
+      display: none;
+    }
+    .scene-1 :global(.ch) {
+      position: relative;
+    }
+    .scene-1 :global(.ch)::after {
+      content: '';
+      position: absolute;
+      inset-block: 0.05em;
+      inset-inline-end: -2px;
+      inline-size: 1.5px;
+      background: var(--primary);
+      opacity: 0;
+    }
+    .scene-1.is-on :global(.ch) {
+      animation: meal-key 90ms var(--ease-out) var(--kd) both;
+    }
+    .scene-1.is-on :global(.ch)::after {
+      animation: meal-caret 110ms steps(1) var(--kd);
+    }
+    .scene-1.is-on :global(.ch:last-child)::after {
+      animation: meal-caret-rest 1500ms steps(1) var(--kd);
+    }
+    .scene-1 :global(.ch:nth-child(1)) {
+      --kd: 200ms;
+    }
+    .scene-1 :global(.ch:nth-child(2)) {
+      --kd: 310ms;
+    }
+    .scene-1 :global(.ch:nth-child(3)) {
+      --kd: 420ms;
+    }
+    .scene-1 :global(.ch:nth-child(4)) {
+      --kd: 530ms;
+    }
+    .scene-1 :global(.ch:nth-child(5)) {
+      --kd: 640ms;
+    }
+    .scene-1 > :global(.place-list li) {
+      position: relative;
+    }
+    .scene-1 > :global(.place-list li)::before {
+      content: '';
+      position: absolute;
+      inset: 0 calc(-1 * var(--s-8));
+      border-radius: var(--r-md);
+      background: var(--primary-soft);
+      opacity: 0;
+      z-index: -1;
+    }
     .scene-1.is-on > :global(.place-list li) {
-      animation: meal-rise 360ms var(--ease-out) 450ms both;
+      animation:
+        meal-rise 360ms var(--ease-out) 850ms both,
+        meal-tap 420ms var(--ease-standard) 1350ms;
+    }
+    .scene-1.is-on > :global(.place-list li)::before {
+      animation: meal-tap-glow 520ms var(--ease-out) 1350ms;
     }
     .scene-1.is-on > :global(.place-list li .pin) {
-      animation: meal-pop 420ms var(--ease-press) 700ms both;
+      animation: meal-pop 420ms var(--ease-press) 1050ms both;
     }
 
-    /* 2: the photo drops in, the dots fill one by one, LOGGED lands. */
+    /* 2: the photo drops in, the dots fill one at a time, LOGGED lands and
+       the card gives a little under it. */
     .scene-2.is-on .rate-photo {
       animation: meal-drop 420ms var(--ease-out) 150ms both;
     }
-    .scene-2.is-on .dot.on {
-      animation: meal-pop 260ms var(--ease-press) both;
+    .scene-2.is-on .dot.on::after {
+      animation: meal-fill 240ms var(--ease-press) var(--dd) both;
     }
-    .scene-2.is-on .meter--taste .dot:nth-child(1) {
-      animation-delay: 550ms;
+    .scene-2 .meter--taste .dot:nth-child(1) {
+      --dd: 550ms;
     }
-    .scene-2.is-on .meter--taste .dot:nth-child(2) {
-      animation-delay: 610ms;
+    .scene-2 .meter--taste .dot:nth-child(2) {
+      --dd: 670ms;
     }
-    .scene-2.is-on .meter--taste .dot:nth-child(3) {
-      animation-delay: 670ms;
+    .scene-2 .meter--taste .dot:nth-child(3) {
+      --dd: 790ms;
     }
-    .scene-2.is-on .meter--taste .dot:nth-child(4) {
-      animation-delay: 730ms;
+    .scene-2 .meter--taste .dot:nth-child(4) {
+      --dd: 910ms;
     }
-    .scene-2.is-on .meter--taste .dot:nth-child(5) {
-      animation-delay: 790ms;
+    .scene-2 .meter--taste .dot:nth-child(5) {
+      --dd: 1030ms;
     }
-    .scene-2.is-on .meter--value .dot:nth-child(1) {
-      animation-delay: 870ms;
+    .scene-2 .meter--value .dot:nth-child(1) {
+      --dd: 1150ms;
     }
-    .scene-2.is-on .meter--value .dot:nth-child(2) {
-      animation-delay: 930ms;
+    .scene-2 .meter--value .dot:nth-child(2) {
+      --dd: 1270ms;
     }
-    .scene-2.is-on .meter--value .dot:nth-child(3) {
-      animation-delay: 990ms;
+    .scene-2 .meter--value .dot:nth-child(3) {
+      --dd: 1390ms;
     }
-    .scene-2.is-on .meter--value .dot:nth-child(4) {
-      animation-delay: 1050ms;
+    .scene-2 .meter--value .dot:nth-child(4) {
+      --dd: 1510ms;
     }
     .scene-2.is-on .price :global(.stamp) {
-      animation: stamp-press 700ms linear 1250ms both;
+      animation: stamp-press 700ms linear 1650ms both;
+    }
+    /* The stamp's impact is 60% into its press (420 ms). */
+    .scene-2.is-on .rate {
+      animation: meal-give 300ms var(--ease-out) 2070ms;
     }
 
     /* 3: the dish comes back, then MUST-TRY is pressed. */
@@ -512,6 +593,63 @@ const scenes = [
     }
     .scene-3.is-on > :global(.dish-card .stamp) {
       animation: stamp-press 700ms linear 750ms both;
+    }
+  }
+
+  @keyframes meal-key {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+  }
+
+  @keyframes meal-caret {
+    0%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes meal-caret-rest {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    30%,
+    55% {
+      opacity: 0;
+    }
+    40%,
+    85% {
+      opacity: 1;
+    }
+    95% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes meal-tap {
+    35% {
+      transform: scale(0.98);
+    }
+  }
+
+  @keyframes meal-tap-glow {
+    25% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes meal-fill {
+    from {
+      opacity: 0;
+      transform: scale(0);
+    }
+  }
+
+  @keyframes meal-give {
+    40% {
+      transform: translateY(2px) scale(0.985);
     }
   }
 
