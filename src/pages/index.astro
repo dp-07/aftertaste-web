@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/landing/Hero.astro';
-import Steps from '../components/landing/Steps.astro';
+import MealStory from '../components/landing/MealStory.astro';
 import Teasers from '../components/landing/Teasers.astro';
 import PrivacyLine from '../components/landing/PrivacyLine.astro';
 import JoinBeta from '../components/landing/JoinBeta.astro';
@@ -13,7 +13,7 @@ const jsonLd = [organizationLd(), softwareApplicationLd()];
 
 <BaseLayout description={site.description} og="home" jsonLd={jsonLd}>
   <Hero />
-  <Steps />
+  <MealStory />
   <Teasers />
   <PrivacyLine />
   <JoinBeta />
@@ -23,5 +23,6 @@ const jsonLd = [organizationLd(), softwareApplicationLd()];
   import '../scripts/landing';
   import '../scripts/seal';
   import '../scripts/pick';
+  import '../scripts/meal';
   import '../scripts/moved-anchors';
 </script>
