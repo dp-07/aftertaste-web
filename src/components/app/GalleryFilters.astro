@@ -5,8 +5,9 @@
  * Dessert) and Diet (Veg, Non-veg, Vegan) as multi-select chips (any choice in
  * a group matches), Taste 4+ ("Rated 4 or 5 for taste") and Must-try as
  * switches; groups combine. The grid under the sheet shows the photos that
- * pass, the sheet's "Show N photos" count follows, and with nothing left the
- * app's "Nothing matches" state offers Clear filters.
+ * pass, the sheet's "Show N photos" count follows (a link down to the grid,
+ * as the app's button closes the sheet onto the photos), and with nothing left
+ * the app's "Nothing matches" state offers Clear filters.
  *
  * Enhanced by src/scripts/gallery-filters.ts. Without JavaScript the replica
  * shows one preset (Food, Taste 4+) with its five photos, and the controls stay
@@ -110,13 +111,13 @@ const groups = [
       <button type="button" class="clear" data-clear disabled>
         Clear all
       </button>
-      <span class="show" aria-hidden="true" data-show>
+      <a class="show" href="#gf-photos" data-show>
         {showLabel(count)}
-      </span>
+      </a>
     </div>
   </div>
 
-  <ul class="grid" aria-label="Matching photos">
+  <ul id="gf-photos" class="grid" aria-label="Matching photos">
     {all.map((d) => (
       <li
         class="tile"
@@ -283,10 +284,15 @@ const groups = [
   .show {
     background: var(--btn-bg);
     color: var(--on-primary);
+    text-decoration: none;
+  }
+  .show:hover {
+    background: var(--btn-bg-hover);
   }
   .chip:focus-visible,
   .row:focus-visible,
-  .clear:focus-visible {
+  .clear:focus-visible,
+  .show:focus-visible {
     outline: 3px solid var(--primary);
     outline-offset: 2px;
   }
@@ -295,6 +301,7 @@ const groups = [
     cursor: default;
   }
   .grid {
+    scroll-margin-block: var(--s-16);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;

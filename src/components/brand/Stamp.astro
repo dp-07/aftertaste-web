@@ -8,6 +8,7 @@
  *   logged       LOGGED + date (the receipt stamp, −12°, 0.88 opacity)
  *   seat         SEAT SAVED (the beta form's confirmation; site only)
  *   later        COMING LATER (features that are not built yet; site only)
+ *   ready        READY (home kitchen tickets, accent green like TRIED; site only)
  *   thanks       THANK YOU (/patron, after a support option is tapped; site only)
  *
  * Construction per SPEC: outer rule, inner rule, uppercase tracked DM Sans
@@ -21,7 +22,7 @@
  * (the beta form presses SEAT SAVED when the server confirms).
  */
 interface Props {
-  variant: 'placeStrong' | 'mustTry' | 'tried' | 'todaysPick' | 'logged' | 'seat' | 'later' | 'thanks';
+  variant: 'placeStrong' | 'mustTry' | 'tried' | 'todaysPick' | 'logged' | 'seat' | 'later' | 'thanks' | 'ready';
   size?: 'sm' | 'md' | 'lg';
   /** LOGGED stamp date, e.g. "12 Nov 2026". */
   date?: string;
@@ -40,6 +41,7 @@ const copy = {
   seat: { lines: ['SEAT SAVED'], label: 'Seat saved' },
   later: { lines: ['COMING LATER'], label: 'Coming later' },
   thanks: { lines: ['THANK YOU'], label: 'Thank you' },
+  ready: { lines: ['READY'], label: 'Ready' },
 }[variant];
 const lines = variant === 'placeStrong' && size !== 'sm' ? [copy.lines.join(' · ')] : copy.lines;
 ---
@@ -90,7 +92,8 @@ const lines = variant === 'placeStrong' && size !== 'sm' ? [copy.lines.join(' ·
     font-size: clamp(0.9375rem, 0.8rem + 0.6vw, 1.25rem);
   }
 
-  .stamp--tried {
+  .stamp--tried,
+  .stamp--ready {
     --ink: var(--accent-green);
   }
 

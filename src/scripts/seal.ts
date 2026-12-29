@@ -3,7 +3,10 @@
 // Tap or click toggles; a mouse hovering the seal opens it and leaving the
 // whole seal-and-tags area closes it (unless focus is inside); Escape
 // closes and returns focus to the seal. State lives in data-open and
-// aria-expanded; CSS does all the motion.
+// aria-expanded; CSS does all the motion (lid, tags, steam).
+// A tag closes the lid and moves focus to its demo, scrolling only when the
+// demo is not already in view; the Try out Today card, which is usually
+// right there, drops its print in again so the jump is visible.
 
 const root = document.querySelector<HTMLElement>('[data-seal]');
 const btn = root?.querySelector<HTMLButtonElement>('[data-seal-btn]');
@@ -46,6 +49,26 @@ if (root && btn) {
       btn.focus();
     }
   });
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  for (const tag of root.querySelectorAll<HTMLAnchorElement>('[data-seal-tag]')) {
+    tag.addEventListener('click', (e) => {
+      const target = document.getElementById(tag.hash.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      set(false);
+      const r = target.getBoundingClientRect();
+      const inView = r.top >= 0 && r.top < window.innerHeight * 0.6 && r.bottom > 0;
+      if (!inView) target.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+      target.focus({ preventScroll: true });
+      const print = target.querySelector<HTMLElement>('[data-pick-panel]:not([hidden])');
+      if (print) {
+        print.classList.remove('is-entering');
+        void print.offsetWidth; // restart the drop-in
+        print.classList.add('is-entering');
+      }
+    });
+  }
 
   root.addEventListener('focusout', (e) => {
     const next = e.relatedTarget as Node | null;

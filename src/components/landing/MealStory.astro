@@ -1,0 +1,676 @@
+---
+/**
+ * Home "How it works" (home-first pass 2026-12-29; replaces the three-habits
+ * list): one meal, start to finish. The three step titles stay (Log the place,
+ * Rate what you had, Know next time) and so does #how-it-works, which the app
+ * and old links use. Each step has a small app scene built from the replicas
+ * and the demo diary (one visit to Pleat & Broth, 12 Nov 2026):
+ *   1. "pleat" is typed into search, the place comes up and is tapped;
+ *   2. the dish photo drops in, the dots fill one at a time, LOGGED presses
+ *      and the card gives a little under it;
+ *   3. the dish comes back with its price and MUST-TRY (DishCard).
+ *
+ * Wide screens with JavaScript: one phone stays in view (CSS sticky, scrolling
+ * is never held) while the step text scrolls past; src/scripts/meal.ts shows
+ * the scene of the step at the middle of the screen, up or down. Phones, or no
+ * JavaScript: each step is a short block with its own small scene, played once
+ * as it comes into view. Every scene plays in under two seconds, then rests.
+ * Reduced motion or no JavaScript: every scene is in its finished state.
+ */
+import PlaceList from '../app/PlaceList.astro';
+import DishCard from '../app/DishCard.astro';
+import Polaroid from '../app/Polaroid.astro';
+import Thumb from '../app/Thumb.astro';
+import Stamp from '../brand/Stamp.astro';
+import { dishes, placeMeta, places, rupees, visits } from '../../config/demo';
+
+const place = places.pleat;
+const dish = dishes.jholMomo;
+const visit = visits.pleatNov;
+const meters = [
+  { label: 'Taste', n: dish.taste },
+  { label: 'Value', n: dish.value },
+];
+const steps = [
+  { title: 'Log the place', body: 'Search it, pick one near you, or type it in.' },
+  { title: 'Rate what you had', body: 'A photo, taste and value out of 5, the price. Then it’s logged.' },
+  { title: 'Know next time', body: 'The dish you loved comes back with its price and a must-try mark.' },
+];
+const scenes = [
+  `Search for "pleat" finds ${place.name}, ${placeMeta('pleat')}`,
+  `${dish.name} rated ${dish.taste} for taste and ${dish.value} for value, ${rupees(dish.price)}, stamped Logged`,
+  `${place.name}, ${place.visits} visits: ${dish.name}, ${rupees(dish.price)}, must-try`,
+];
+---
+
+<section id="how-it-works" class="meal" aria-labelledby="meal-title">
+  <div class="wrap">
+    <h2 id="meal-title" class="t-display title">
+      One meal, start to finish.
+    </h2>
+    <p class="lede muted">A food diary at work: one visit, from finding the place to knowing what to go back for.</p>
+
+    <div class="story" data-meal data-step="1">
+      <span class="frame" aria-hidden="true"></span>
+      {steps.map((s, i) => (
+        <div class={`step step-${i + 1}`} data-meal-step={i + 1}>
+          <div class="text">
+            <span class="num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3 class="t-title">{s.title}</h3>
+            <p class="muted">{s.body}</p>
+          </div>
+          <div class={`scene scene-${i + 1}`} role="img" aria-label={scenes[i]}>
+            {i === 0 && (
+              <>
+                <p class="bar t-label">Log a place</p>
+                <PlaceList
+                  label="Search results"
+                  query="pleat"
+                  typed
+                  items={[{ name: place.name, meta: placeMeta('pleat') }]}
+                />
+                <div class="extra">
+                  <PlaceList
+                    label="Near you"
+                    heading="Near you"
+                    items={[
+                      { name: places.kettle.name, meta: placeMeta('kettle') },
+                      { name: places.butterpaper.name, meta: placeMeta('butterpaper') },
+                    ]}
+                  />
+                </div>
+              </>
+            )}
+            {i === 1 && (
+              <>
+                <p class="bar t-label">{place.name} · Add dish</p>
+                <div class="rate">
+                  <span class="rate-photo">
+                    <Polaroid>
+                      <Thumb photo={dish.photo} widths={[112, 224]} sizes="7rem" decorative />
+                    </Polaroid>
+                  </span>
+                  <div class="rate-body">
+                    <p class="t-card-title">{dish.name}</p>
+                    {meters.map((m) => (
+                      <p class:list={['meter', `meter--${m.label.toLowerCase()}`]}>
+                        <span class="t-label">{m.label}</span>
+                        <span class="dots">
+                          {[1, 2, 3, 4, 5].map((n) => (
+                            <span class:list={['dot', { on: n <= m.n }]} />
+                          ))}
+                        </span>
+                      </p>
+                    ))}
+                    <p class="price">
+                      <span class="t-mono">{rupees(dish.price)}</span>
+                      <Stamp variant="logged" date={visit.date} />
+                    </p>
+                  </div>
+                </div>
+                <div class="extra note">
+                  <p class="t-label muted">Note for next time</p>
+                  <p>{visit.notes}</p>
+                </div>
+              </>
+            )}
+            {i === 2 && (
+              <>
+                <p class="bar t-label">
+                  {place.name} · {place.visits} visits
+                </p>
+                <DishCard dish={dish} nameTag="p" />
+                <div class="extra">
+                  <p class="t-mono muted last">Last had {visit.date}</p>
+                  <p class="bar t-label">Also had here</p>
+                  <DishCard dish={dishes.thukpa} nameTag="p" />
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .meal {
+    --bezel: 0.375rem;
+    padding-block: var(--space-section) 0;
+    scroll-margin-block-start: var(--s-16);
+  }
+
+  .title,
+  .lede {
+    margin: 0;
+  }
+
+  .lede {
+    max-inline-size: 32rem;
+    margin-block-start: var(--s-12);
+    font-size: var(--fs-lede);
+  }
+
+  .story {
+    display: grid;
+    gap: var(--s-40);
+    margin-block-start: var(--space-block);
+  }
+
+  .frame {
+    display: none;
+  }
+
+  .step {
+    display: grid;
+    gap: var(--s-16);
+  }
+
+  .text {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--s-16);
+    row-gap: var(--s-4);
+    align-items: baseline;
+    align-content: center;
+  }
+
+  .num {
+    grid-row: span 2;
+    min-inline-size: 1.4ch;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+    line-height: 1;
+    color: var(--primary);
+  }
+
+  .text h3,
+  .text p {
+    margin: 0;
+  }
+
+  /* A scene is a small app screen: the bezel is the scene's own border here,
+     and the shared frame's on wide screens. */
+  .scene {
+    display: grid;
+    align-content: start;
+    gap: var(--s-12);
+    inline-size: min(100%, 21rem);
+    padding: var(--s-12) var(--s-12) var(--s-16);
+    border: var(--bezel) solid var(--paper-ink);
+    border-radius: 1.75rem;
+    background: var(--bg);
+    box-shadow: 0 0 0 1px light-dark(transparent, var(--line-strong));
+  }
+
+  .scene p {
+    margin: 0;
+  }
+
+  .bar {
+    padding-inline: var(--s-4);
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Phones: the step title above already names the screen. */
+  @media (width < 64rem) {
+    .scene > .bar {
+      display: none;
+    }
+  }
+
+  /* 2: rate */
+  .rate {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: var(--s-16);
+    align-items: center;
+    padding: var(--s-16) var(--s-12);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    box-shadow: var(--elevation);
+  }
+
+  .rate-photo :global(.polaroid) {
+    --tilt: -4deg;
+  }
+
+  .rate-photo :global(.caption) {
+    min-block-size: 0.5rem;
+    padding-block: 0.25rem;
+  }
+
+  .rate-body {
+    display: grid;
+    gap: var(--s-8);
+  }
+
+  .meter {
+    display: flex;
+    align-items: center;
+    gap: var(--s-8);
+  }
+
+  .meter .t-label {
+    inline-size: 3.25rem;
+    color: var(--muted);
+  }
+
+  .dots {
+    display: inline-flex;
+    gap: 5px;
+  }
+
+  .dot {
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  /* A filled dot is its colour laid over the empty one, so each can fill in. */
+  .dot.on {
+    position: relative;
+  }
+
+  .dot.on::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .meter--taste .dot.on::after {
+    background: var(--rating);
+  }
+
+  .meter--value .dot.on::after {
+    background: var(--accent-green);
+  }
+
+  /* LOGGED sits on the app surface here, not on receipt paper: the paprika
+     text role at full strength keeps it AA in both themes. */
+  .price :global(.stamp--logged) {
+    --ink: var(--primary-ink);
+    opacity: 1;
+  }
+
+  .price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-8);
+  }
+
+  .note {
+    padding: var(--s-12) var(--s-16);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--r-md);
+    font-size: var(--fs-body-sm);
+  }
+
+  /* Extra rows only fill the tall phone on wide screens. */
+  .extra {
+    display: none;
+  }
+
+  /* The search caret blinks a few times, then rests (reduced motion or no
+     script: the PlaceList caret; with the typing, a caret on each letter). */
+  .scene :global(.caret) {
+    animation-iteration-count: 3;
+  }
+
+  /* 3: next time */
+  .last {
+    padding-inline: var(--s-4);
+  }
+
+  /* Wide screens with JavaScript: one phone, three screens in it. Every
+     scene and the frame share one grid area and stick at the same height, so
+     only the step text moves. */
+  @media (width >= 64rem) {
+    .step {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: var(--s-40);
+      align-items: center;
+    }
+
+    .step .scene {
+      justify-self: center;
+    }
+
+    .extra {
+      display: grid;
+      gap: var(--s-12);
+    }
+
+    .note {
+      gap: var(--s-4);
+    }
+
+    .text {
+      max-inline-size: 28rem;
+    }
+
+    .text h3 {
+      font-size: clamp(1.5rem, 1rem + 1vw, 2.125rem);
+    }
+
+    .text p {
+      font-size: var(--fs-lede);
+    }
+
+    /* The tall screen: the photo on top, the words under it. */
+    .rate {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      padding-block-start: var(--s-24);
+    }
+
+    .rate-photo {
+      inline-size: 10rem;
+    }
+
+    .rate-body {
+      justify-self: stretch;
+    }
+
+    :global(html.js) .story {
+      --phone-w: 19rem;
+      --phone-h: 34rem;
+      --stick: max(calc(var(--header-h) + var(--s-24)), calc(50vh - var(--phone-h) / 2));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: var(--s-40);
+      row-gap: 0;
+    }
+
+    :global(html.js) .step {
+      display: contents;
+    }
+
+    :global(html.js) .text {
+      grid-column: 1;
+      min-block-size: min(70vh, 34rem);
+    }
+
+    :global(html.js) .step-1 .text {
+      grid-row: 1;
+    }
+    :global(html.js) .step-2 .text {
+      grid-row: 2;
+    }
+    :global(html.js) .step-3 .text {
+      grid-row: 3;
+    }
+
+    :global(html.js) .frame,
+    :global(html.js) .scene {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      position: sticky;
+      inset-block-start: var(--stick);
+      align-self: start;
+      justify-self: center;
+    }
+
+    :global(html.js) .story {
+      --bezel: 0.5rem;
+    }
+
+    :global(html.js) .frame {
+      display: block;
+      inline-size: var(--phone-w);
+      block-size: var(--phone-h);
+      border: var(--bezel) solid var(--paper-ink);
+      border-radius: 2.5rem;
+      background: var(--bg);
+      box-shadow:
+        0 0 0 1px light-dark(transparent, var(--line-strong)),
+        0 30px 60px -28px light-dark(rgb(31 27 22 / 0.45), rgb(0 0 0 / 0.6));
+    }
+
+    :global(html.js) .scene {
+      z-index: 1;
+      inset-block-start: calc(var(--stick) + var(--bezel));
+      inline-size: calc(var(--phone-w) - 2 * var(--bezel));
+      block-size: calc(var(--phone-h) - 2 * var(--bezel));
+      margin-block: var(--bezel);
+      padding: var(--s-32) var(--s-16) var(--s-16);
+      border: 0;
+      border-radius: 2rem;
+      background: transparent;
+      box-shadow: none;
+      align-content: start;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity var(--dur-base) var(--ease-out),
+        visibility 0s linear var(--dur-base);
+    }
+
+    :global(html.js) .story[data-step='1'] .scene-1,
+    :global(html.js) .story[data-step='2'] .scene-2,
+    :global(html.js) .story[data-step='3'] .scene-3 {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+  }
+
+  /* The scenes play when meal.ts marks them .is-on; until then, with motion
+     allowed, the moving parts wait at their start. Opacity and transform only. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) .scene:not(.is-on) > :global(.place-list li),
+    :global(html.js) .scene-1:not(.is-on) :global(.ch),
+    :global(html.js) .scene:not(.is-on) .rate-photo,
+    :global(html.js) .scene:not(.is-on) .price :global(.stamp),
+    :global(html.js) .scene:not(.is-on) > :global(.dish-card .stamp),
+    :global(html.js) .scene:not(.is-on) > :global(.dish-card) {
+      opacity: 0;
+    }
+    :global(html.js) .scene:not(.is-on) .dot.on::after {
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    /* 1: "pleat" is typed in, a caret riding on the latest letter; the
+       result arrives under it, its pin pops, and it is tapped. */
+    :global(html.js) .scene-1 :global(.caret) {
+      display: none;
+    }
+    .scene-1 :global(.ch) {
+      position: relative;
+    }
+    .scene-1 :global(.ch)::after {
+      content: '';
+      position: absolute;
+      inset-block: 0.05em;
+      inset-inline-end: -2px;
+      inline-size: 1.5px;
+      background: var(--primary);
+      opacity: 0;
+    }
+    .scene-1.is-on :global(.ch) {
+      animation: meal-key 90ms var(--ease-out) var(--kd) both;
+    }
+    .scene-1.is-on :global(.ch)::after {
+      animation: meal-caret 110ms steps(1) var(--kd);
+    }
+    .scene-1.is-on :global(.ch:last-child)::after {
+      animation: meal-caret-rest 1500ms steps(1) var(--kd);
+    }
+    .scene-1 :global(.ch:nth-child(1)) {
+      --kd: 200ms;
+    }
+    .scene-1 :global(.ch:nth-child(2)) {
+      --kd: 310ms;
+    }
+    .scene-1 :global(.ch:nth-child(3)) {
+      --kd: 420ms;
+    }
+    .scene-1 :global(.ch:nth-child(4)) {
+      --kd: 530ms;
+    }
+    .scene-1 :global(.ch:nth-child(5)) {
+      --kd: 640ms;
+    }
+    .scene-1 > :global(.place-list li) {
+      position: relative;
+    }
+    .scene-1 > :global(.place-list li)::before {
+      content: '';
+      position: absolute;
+      inset: 0 calc(-1 * var(--s-8));
+      border-radius: var(--r-md);
+      background: var(--primary-soft);
+      opacity: 0;
+      z-index: -1;
+    }
+    .scene-1.is-on > :global(.place-list li) {
+      animation:
+        meal-rise 360ms var(--ease-out) 850ms both,
+        meal-tap 420ms var(--ease-standard) 1350ms;
+    }
+    .scene-1.is-on > :global(.place-list li)::before {
+      animation: meal-tap-glow 520ms var(--ease-out) 1350ms;
+    }
+    .scene-1.is-on > :global(.place-list li .pin) {
+      animation: meal-pop 420ms var(--ease-press) 1050ms both;
+    }
+
+    /* 2: the photo drops in, the dots fill one at a time, LOGGED lands and
+       the card gives a little under it. */
+    .scene-2.is-on .rate-photo {
+      animation: meal-drop 420ms var(--ease-out) 150ms both;
+    }
+    .scene-2.is-on .dot.on::after {
+      animation: meal-fill 240ms var(--ease-press) var(--dd) both;
+    }
+    .scene-2 .meter--taste .dot:nth-child(1) {
+      --dd: 550ms;
+    }
+    .scene-2 .meter--taste .dot:nth-child(2) {
+      --dd: 670ms;
+    }
+    .scene-2 .meter--taste .dot:nth-child(3) {
+      --dd: 790ms;
+    }
+    .scene-2 .meter--taste .dot:nth-child(4) {
+      --dd: 910ms;
+    }
+    .scene-2 .meter--taste .dot:nth-child(5) {
+      --dd: 1030ms;
+    }
+    .scene-2 .meter--value .dot:nth-child(1) {
+      --dd: 1150ms;
+    }
+    .scene-2 .meter--value .dot:nth-child(2) {
+      --dd: 1270ms;
+    }
+    .scene-2 .meter--value .dot:nth-child(3) {
+      --dd: 1390ms;
+    }
+    .scene-2 .meter--value .dot:nth-child(4) {
+      --dd: 1510ms;
+    }
+    .scene-2.is-on .price :global(.stamp) {
+      animation: stamp-press 700ms linear 1650ms both;
+    }
+    /* The stamp's impact is 60% into its press (420 ms). */
+    .scene-2.is-on .rate {
+      animation: meal-give 300ms var(--ease-out) 2070ms;
+    }
+
+    /* 3: the dish comes back, then MUST-TRY is pressed. */
+    .scene-3.is-on > :global(.dish-card) {
+      animation: meal-rise 420ms var(--ease-out) 150ms both;
+    }
+    .scene-3.is-on > :global(.dish-card .stamp) {
+      animation: stamp-press 700ms linear 750ms both;
+    }
+  }
+
+  @keyframes meal-key {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+  }
+
+  @keyframes meal-caret {
+    0%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes meal-caret-rest {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    30%,
+    55% {
+      opacity: 0;
+    }
+    40%,
+    85% {
+      opacity: 1;
+    }
+    95% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes meal-tap {
+    35% {
+      transform: scale(0.98);
+    }
+  }
+
+  @keyframes meal-tap-glow {
+    25% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes meal-fill {
+    from {
+      opacity: 0;
+      transform: scale(0);
+    }
+  }
+
+  @keyframes meal-give {
+    40% {
+      transform: translateY(2px) scale(0.985);
+    }
+  }
+
+  @keyframes meal-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  @keyframes meal-pop {
+    from {
+      opacity: 0.2;
+      transform: scale(0.4);
+    }
+  }
+
+  @keyframes meal-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-1.5rem) rotate(-8deg) scale(1.06);
+    }
+  }
+</style>

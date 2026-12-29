@@ -201,7 +201,29 @@ The type, inner spacing, radius and control tokens were made compact in `tokens.
 - **What happened:** `Receipt` became an inline-size container (so its wordmark can shrink with `cqw`). Inside a parent sized by its content (a grid item with `justify-items: start`), `inline-size: min(330px, 100%)` resolved against an indefinite width and the receipt collapsed to a sliver.
 - **What to do:** give containers a fixed width with a cap and a zero minimum (`inline-size: 330px; max-inline-size: 100%; min-inline-size: 0`), not a percentage. Its grid parent also needs `grid-template-columns: minmax(0, 1fr)`: an implicit `auto` column grows to the item's 330 px, and the 100% cap then resolves against that, so 320 px screens overflow.
 
+## Home ids must not reuse moved anchors (2026-12-29)
+
+`moved-anchors.ts` sends visitors arriving at `/#receipt`, `/#todays-pick`, `/#want-to-try` and the rest of `movedAnchors` (src/config/features.ts) to the feature pages. A home section with one of those ids would be unreachable by link. The home demos use `#try-today`, `#try-receipt` and `#try-digested`.
+
+## LOGGED ink is made for receipt paper (2026-12-29)
+
+The receipt stamp (`--stamp-logged` at 0.88 opacity) passes on the receipt only because axe cannot measure it over the paper's noise texture. On a plain surface it fails AA (axe flagged the meal story scene in both themes). Where LOGGED sits on an app surface, give it `--ink: var(--primary-ink)` and full opacity, and press it with `stamp-press`, not `stamp-press-logged`.
+
+## Lighthouse LCP on home is the pick photo (2026-12-29)
+
+Since the hero shows the Try out Today card, the home LCP element is its photo (eager, `fetchpriority="high"`); the plates are lazy so they do not compete. Lazy does not mean late when the image is on screen: anything laid out in the first viewport is fetched at once and Lighthouse's simulation charges its bytes to LCP. On 2026-12-30 keeping the hidden picks laid out (for a steady card height) and larger plate crops pushed LCP to 2.6 s; hiding the hidden picks' `<picture>` (`display: none`, the square stays) and asking for smaller plate files brought it back. Simulated mobile LCP is about 2.1 to 2.3 s (perf 98 to 99) against 1.8 s when the hero had no photo; one combined stylesheet (`cssCodeSplit: false`) did not help, so it was not kept. `content-visibility` on the home sections would break the seal's jumps (estimated heights), so they do not use `.defer-render`.
+
 ## Tab straight after opening the hero seal
 
 - **What happened:** the audit pressed Enter then Tab in the same frame; with reduced motion the tags' `visibility` flips on the next style pass, so Tab skipped them. A person cannot type that fast.
 - **What to do:** the audit waits 150 ms before Tab. Keep the tags after the seal button in source order (they stack bottom-up with `column-reverse`) so Tab goes seal → nearest tag.
+
+## Steam replays by switching its animation name (2026-12-30)
+
+- **What happened:** `Steam.astro` reads its animation name from `--steam`. Changing a custom property to the same value does nothing, so a host that sets `steam-rise` once cannot replay it by re-adding a class.
+- **What to do:** put the playing value on a state that comes and goes (`[data-open]`, `.pick:not([hidden])`, `.is-stirring`, `.is-on`) so `--steam` goes `none` → `steam-rise` each time. For a second puff on the same object (the kitchen's stir), use a second `Steam`.
+
+## A transition outranks an animation on the same property (2026-12-30)
+
+- **What happened:** CSS transitions sit above animations in the cascade, so a `transition: transform` on the lid would override the open keyframes (press, then lift) while it runs.
+- **What to do:** declare the transition only on the closing state and set `transition: none` where the opening animation runs (`HeroSeal.astro`).

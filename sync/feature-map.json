@@ -52,6 +52,10 @@
         {
           "where": "Home OG card label and web manifest description",
           "file": "scripts/render-og.mjs"
+        },
+        {
+          "where": "Home 'Still cooking' kitchen (#features): the On the stove note beside the pot lists the Android private beta (a few seats at a time) and iOS later; the hero says 'Private beta' once (the notice, or the status line once dismissed)",
+          "file": "src/components/landing/Kitchen.astro"
         }
       ],
       "notes": "The site says both platforms are in private beta and 'still cooking'. The iOS wording is a human decision (decisions.md); do not change it from the app's state alone. Tagline synced 2026-11-26 to 'Taste you don't want to forget.'; changed on the website only, 2026-12-04, to 'The taste you want to remember' (no final full stop) (site.ts, BaseLayout title, OG home render, webmanifest). Human decision: do not revert it from the app's wording. 2026-12-06 (owner, task/web-seo-20261206): wording is now 'Android first, iOS later' everywhere on the site (hero, join form, FAQ, next-up, manifest, OG home card, site description, JSON-LD operatingSystem 'Android'). The synced privacy policy still says 'for iOS and Android' (verbatim; reword in the app repo, then re-sync). Title descriptor 'Aftertaste food diary' added (site.descriptor)."
@@ -69,15 +73,15 @@
       ],
       "website": [
         {
-          "where": "Home step 1 'Log the place'",
-          "file": "src/components/landing/Steps.astro"
+          "where": "Home meal story step 1 'Log the place'",
+          "file": "src/components/landing/MealStory.astro"
         },
         {
           "where": "/log head (search or type in) and #near-you (\"Tap Log a place\")",
           "file": "src/pages/log.astro"
         },
         {
-          "where": "Hero seal tag and teaser 'Log a place'",
+          "where": "Teaser 'Log a place' and the still cooking list",
           "file": "src/config/features.ts"
         }
       ],
@@ -102,8 +106,8 @@
       ],
       "website": [
         {
-          "where": "Home step 2 'Rate what you had'",
-          "file": "src/components/landing/Steps.astro"
+          "where": "Home meal story step 2 'Rate what you had'",
+          "file": "src/components/landing/MealStory.astro"
         },
         {
           "where": "/log #rate",
@@ -134,8 +138,8 @@
       ],
       "website": [
         {
-          "where": "Home step 3 'Know next time'",
-          "file": "src/components/landing/Steps.astro"
+          "where": "Home meal story step 3 'Know next time'",
+          "file": "src/components/landing/MealStory.astro"
         },
         {
           "where": "Stamp component (token-built)",
@@ -235,12 +239,8 @@
           "file": "src/components/app/Polaroid.astro"
         },
         {
-          "where": "Feature list label 'Try out Today' (menu, teaser, footer, next-up) and hero seal tag",
+          "where": "Feature list label 'Try out Today' (menu, home kitchen ticket, footer, next-up) and hero seal tag",
           "file": "src/config/features.ts"
-        },
-        {
-          "where": "Teaser mini pill TRY OUT TODAY",
-          "file": "src/components/landing/Teasers.astro"
         },
         {
           "where": "Stamp variant todaysPick = TRY OUT TODAY",
@@ -249,6 +249,10 @@
         {
           "where": "Guides: Try out Today mentions",
           "file": "src/pages/remember-what-you-ordered.astro, src/pages/restaurant-journal-india.astro"
+        },
+        {
+          "where": "Home hero: compact Try out Today card (Another pick works) and the seal's 'Try out Today' stamp",
+          "file": "src/components/landing/Hero.astro"
         }
       ],
       "claims": [
@@ -351,7 +355,7 @@
     {
       "id": "dish-type",
       "app_feature": "Dish type on Add dish: a 'Type' row (Food, Drink, Dessert; Food by default) just above Diet; Drink with no diet preselects Veg; edit shows the stored type; the export carries type and diet; never sent to any AI",
-      "status": "built-unmerged",
+      "status": "merged",
       "app_sources": [
         "src/constants/dishKinds.ts",
         "src/screens/addDish/AddDishScreen.tsx",
@@ -374,13 +378,13 @@
         }
       ],
       "claims": ["each dish is food, drink or dessert", "veg, non-veg or vegan stays a separate mark"],
-      "evidence": "App task/wording-type-gallery a267d3e (head ff03643), read with git show on 2026-12-27; pushed, not merged into the app's work-branch, migration not yet on prod.",
-      "notes": "Added at the owner's request (2026-12-27) ahead of the app merge. Do not promote the website to main before the app ships this (risk recorded in decisions 2026-12-27). The site does not claim the Veg preselect for drinks."
+      "evidence": "App task/wording-type-gallery a267d3e (head ff03643), read with git show on 2026-12-27; pushed, not merged into the app's work-branch, migration not yet on prod. 2026-12-29: a267d3e, 3353a17 and b2779fc are on the app's origin/work-branch (head 12de49b).",
+      "notes": "Merged in the app on or before 2026-12-29; the website shipped it to main the same day (PR #19)."
     },
     {
       "id": "gallery-filters",
       "app_feature": "Gallery filters: a Filters chip opens a sheet with Type (Food, Drink, Dessert) and Diet (Veg, Non-veg, Vegan) as multi-select chips (OR within a group), Taste 4+ ('Rated 4 or 5 for taste') and Must-try switches; groups combine (AND); live 'Show N photos', Clear all, removable chips, 'Nothing matches' with Clear filters; one filtered list feeds the grid, month counts, On this day and the viewer; filters are not saved",
-      "status": "built-unmerged",
+      "status": "merged",
       "app_sources": [
         "src/utils/galleryFilters.ts",
         "src/screens/gallery/GalleryFilterSheet.tsx",
@@ -405,8 +409,8 @@
         "filter the Gallery by type, diet, Taste 4+ or Must-try",
         "mix filters; Clear all shows every photo again"
       ],
-      "evidence": "App task/wording-type-gallery 3353a17 (head ff03643), read with git show on 2026-12-27; pushed, not merged.",
-      "notes": "Replica omits the removable chips row and the scope chips; the sheet and its result grid are shown together. Same merge caveat as dish-type."
+      "evidence": "App task/wording-type-gallery 3353a17 (head ff03643), read with git show on 2026-12-27; pushed, not merged. 2026-12-29: a267d3e, 3353a17 and b2779fc are on the app's origin/work-branch (head 12de49b).",
+      "notes": "Merged in the app on or before 2026-12-29; the website shipped it to main the same day (PR #19)."
     },
     {
       "id": "receipt",
@@ -430,6 +434,10 @@
         {
           "where": "Receipt component",
           "file": "src/components/brand/Receipt.astro"
+        },
+        {
+          "where": "Home 'Try it here': the meal story's receipt, prints into view, Print again",
+          "file": "src/components/landing/TryItHere.astro"
         }
       ],
       "claims": [
@@ -527,12 +535,16 @@
           "file": "src/components/app/DigestedRow.astro"
         },
         {
-          "where": "Feature list entry and teaser art",
-          "file": "src/config/features.ts, src/components/landing/Teasers.astro"
+          "where": "Feature list entry and the home kitchen ticket",
+          "file": "src/config/features.ts, src/components/landing/Kitchen.astro"
         },
         {
           "where": "Digested lines with the report",
           "file": "src/pages/taste-report.astro"
+        },
+        {
+          "where": "Home 'Try it here': the Digested story replica",
+          "file": "src/components/landing/TryItHere.astro"
         }
       ],
       "claims": [
@@ -566,7 +578,7 @@
           "file": "src/components/app/TasteReportMock.astro"
         },
         {
-          "where": "Home teaser 'Taste report' (not a hero seal tag)",
+          "where": "Home kitchen ticket 'Taste report' (not a hero seal tag)",
           "file": "src/config/features.ts"
         }
       ],
@@ -847,5 +859,5 @@
     "branch": "task/web-seo-20261206",
     "note": "Website-only change (no app sync): platform wording, descriptor titles, JSON-LD, three guides, FAQ blocks, founder block. See seo-report-20261206.md."
   },
-  "updated": "2026-12-27"
+  "updated": "2026-12-29"
 }

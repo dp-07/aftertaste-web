@@ -1,7 +1,8 @@
 ---
 /**
  * The app's WishlistRow (SPEC v1.6): 64 px photo, name, mono meta, a faint
- * source line, a tonal bookmark; tried rows dim and carry the TRIED stamp.
+ * source line, a filled bookmark as a plain status mark (saved; not a button
+ * on the site); tried rows dim and carry the TRIED stamp.
  */
 import Stamp from '../brand/Stamp.astro';
 import Icon from '../ui/Icon.astro';
@@ -57,15 +58,15 @@ const { name, meta, source, photo, tried } = Astro.props;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
+  /* A status mark, not a control: no disc or ring, so it never reads as a button. */
   .bookmark {
-    display: grid;
-    place-items: center;
-    inline-size: 40px;
-    block-size: 40px;
-    border-radius: 50%;
-    background: var(--primary-soft);
+    display: inline-flex;
+    margin-inline-end: var(--s-4);
     color: var(--primary);
     flex: none;
+  }
+  .bookmark :global(svg) {
+    fill: currentColor;
   }
   /* Tried: the photo dims; the name goes quiet in a colour that keeps AA contrast. */
   .wish--tried :global(.wish-photo) {
