@@ -157,6 +157,10 @@ const sizes = compact ? '(width >= 64rem) 14rem, 13rem' : '(width >= 30rem) 17re
     display: block;
     visibility: hidden;
   }
+  /* Its photo keeps its square but is not fetched until the pick is shown. */
+  .sheet--compact .pick[hidden] :global(picture) {
+    display: none;
+  }
   /* Lean: the front print and the back print tilt against each other; "Another pick" flips them. */
   .sheet[data-lean='left'] {
     --front: -3deg;

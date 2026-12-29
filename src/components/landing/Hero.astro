@@ -60,7 +60,13 @@ import Steam from '../brand/Steam.astro';
         <span class="plate-shadow"></span>
         <span class="plate-body">
           <span class="dish">
-            <Thumb photo={dishes.steamedMomo.photo} widths={[320, 640]} sizes="20rem" decorative class="dish-photo" />
+            <Thumb
+              photo={dishes.steamedMomo.photo}
+              widths={[240, 416]}
+              sizes="(width < 40rem) 13rem, 20rem"
+              decorative
+              class="dish-photo"
+            />
           </span>
         </span>
       </span>
@@ -68,7 +74,13 @@ import Steam from '../brand/Steam.astro';
         <span class="plate-shadow"></span>
         <span class="plate-body">
           <span class="dish">
-            <Thumb photo={dishes.thukpa.photo} widths={[224, 448]} sizes="14rem" decorative class="dish-photo" />
+            <Thumb
+              photo={dishes.thukpa.photo}
+              widths={[192, 320]}
+              sizes="(width < 40rem) 12rem, 15rem"
+              decorative
+              class="dish-photo"
+            />
           </span>
           <Steam photo class="plate-steam" />
         </span>

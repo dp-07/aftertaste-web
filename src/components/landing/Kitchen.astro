@@ -141,6 +141,8 @@ const foods = ['t', 'r', 's', 'e'] as const;
 
 <style>
   .kitchen {
+    /* Tilted tickets and the steam never make the page scroll sideways. */
+    overflow-x: clip;
     padding-block-start: var(--space-section);
     scroll-margin-block-start: var(--s-16);
   }
@@ -751,7 +753,7 @@ const foods = ['t', 'r', 's', 'e'] as const;
   @keyframes kitchen-ticket {
     from {
       opacity: 0;
-      transform: translate(-1.5rem, 0.5rem) rotate(-5deg);
+      transform: translate(-1rem, 0.5rem) rotate(-4deg);
     }
   }
 
