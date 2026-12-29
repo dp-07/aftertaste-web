@@ -5,6 +5,9 @@
  * 60% of a screen. A small "Back to top" label slides out on hover and keyboard focus.
  * Logic: src/scripts/to-top.js (inline, hashed in public/_headers). Without JS the
  * button stays hidden and the page works as before.
+ *
+ * Wide screens only (2026-12-29): below 64rem a floating seal covered buttons
+ * and form fields, so there the footer carries a plain "Back to top" link.
  */
 import toTopScript from '../scripts/to-top.js?raw';
 import SealMark from './brand/SealMark.astro';
@@ -41,6 +44,12 @@ import SealMark from './brand/SealMark.astro';
       opacity var(--dur-base) var(--ease-out),
       transform var(--dur-slow) var(--ease-press),
       visibility 0s linear var(--dur-base);
+  }
+
+  @media (width < 64rem) {
+    .to-top {
+      display: none;
+    }
   }
 
   .to-top[data-show] {
