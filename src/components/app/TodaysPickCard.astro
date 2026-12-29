@@ -150,6 +150,13 @@ const sizes = compact ? '(width >= 64rem) 14rem, 13rem' : '(width >= 30rem) 17re
   .pick[hidden] {
     display: none;
   }
+  /* Home card: every pick keeps its place in the one grid cell, hidden, so
+     the sheet is always as tall as the tallest pick and "Another pick" moves
+     nothing below it. */
+  .sheet--compact .pick[hidden] {
+    display: block;
+    visibility: hidden;
+  }
   /* Lean: the front print and the back print tilt against each other; "Another pick" flips them. */
   .sheet[data-lean='left'] {
     --front: -3deg;
