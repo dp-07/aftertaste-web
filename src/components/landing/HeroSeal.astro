@@ -3,8 +3,9 @@
  * The hero's sealed mushroom (web revamp 2026-11-27; home-first pass
  * 2026-12-29). The diary seal with its cap as a separate lid, now small and
  * pressed onto the bottom corner of the Try out Today card (the host places
- * it, see Hero.astro). Hover (mouse) or tap lifts the lid −16°, a short puff
- * of steam escapes, and three stamp-style tags rise beside it, fanned (−2°,
+ * it, see Hero.astro). Hover (mouse) or tap: the cap presses down, then lifts
+ * and tilts like a cloche, steam (src/components/brand/Steam.astro) escapes
+ * from under it, and three stamp-style tags come out of the steam, fanned (−2°,
  * +3°, −4°), each a link to a demo on this page: Try out Today, The receipt,
  * Digested. The construction follows the app's Home seal (App UI v1.12), but
  * this is site navigation, not a replica of the app's menu.
@@ -199,11 +200,12 @@ const tags = [
      wisp shows at rest; it rises when the lid lifts. */
   .seal-btn :global(.seal-steam) {
     --steam-strength: 0.7;
+    --steam-blur: 1.5px;
     position: absolute;
-    inset-block-end: 46%;
-    inset-inline-start: 8%;
-    inline-size: 52%;
-    block-size: 72%;
+    inset-block-end: 40%;
+    inset-inline-start: -6%;
+    inline-size: 42%;
+    block-size: 84%;
   }
   .hero-seal[data-open] :global(.seal-steam) {
     --steam: steam-rise;
@@ -211,16 +213,16 @@ const tags = [
     --steam-strength: 1;
   }
 
-  /* Closed (scripted only): tags tucked behind the seal, lid down. */
+  /* Closed (scripted only): tags tucked into the steam above the seal, lid down. */
   :global(html.js) .hero-seal:not([data-open]) .tag-slot {
     opacity: 0;
     visibility: hidden;
-    transform: translate(2rem, -1.5rem) scale(0.55);
+    transform: translate(2.25rem, -2rem) rotate(calc(var(--rot) - 6deg)) scale(0.5);
   }
 
-  /* Open (and the no-JS default): lid lifted, hint gone. */
+  /* Open (and the no-JS default): lid lifted like a cloche, hint gone. */
   .hero-seal .lid {
-    transform: translateY(-16px) rotate(-16deg);
+    transform: translate(-3px, -21px) rotate(-28deg);
   }
   :global(html.js) .hero-seal:not([data-open]) .lid {
     transform: none;
@@ -232,31 +234,59 @@ const tags = [
     opacity: 1;
   }
 
+  /* Open: the cap presses down a little (90 ms), then lifts and tilts on its
+     right edge (450 ms); steam escapes from the gap at 120 ms and the stamps
+     come out of it one by one from 240 ms. Close plays back in about 260 ms:
+     stamps first, then the lid, with no press. */
   @media (prefers-reduced-motion: no-preference) {
     .lid {
-      transition: transform 420ms cubic-bezier(0.3, 1.45, 0.5, 1);
+      transition: transform 200ms cubic-bezier(0.5, 0, 0.75, 0) 60ms;
+    }
+    .hero-seal[data-open] .lid {
+      transition: none;
+      animation: lid-lift 540ms both;
     }
     .tag-slot {
       transition:
-        transform 380ms cubic-bezier(0.3, 1.3, 0.5, 1),
-        opacity var(--dur-base) var(--ease-out),
+        transform 320ms var(--ease-press),
+        opacity 180ms var(--ease-out),
         visibility 0s linear 0s;
+      transition-delay: var(--out);
     }
-    /* Nearest tag first, then down the fan. */
+    .tag-0 {
+      --out: 240ms;
+    }
     .tag-1 {
-      transition-delay: calc(1.5 * var(--stagger));
+      --out: 350ms;
     }
     .tag-2 {
-      transition-delay: calc(3 * var(--stagger));
+      --out: 460ms;
     }
     :global(html.js) .hero-seal:not([data-open]) .tag-slot {
       transition:
-        transform var(--dur-base) var(--ease-out),
-        opacity var(--dur-fast) var(--ease-out),
-        visibility 0s linear var(--dur-base);
+        transform 140ms cubic-bezier(0.5, 0, 0.75, 0),
+        opacity 120ms linear,
+        visibility 0s linear 140ms;
+    }
+    .hint {
+      transition: opacity 120ms linear;
     }
     .seal-btn:active .seal {
       transform: scale(var(--press-scale));
+    }
+  }
+
+  @keyframes lid-lift {
+    0% {
+      transform: none;
+      animation-timing-function: var(--ease-out);
+    }
+    17% {
+      transform: translateY(1.5px) scale(1.04, 0.9);
+      animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.15);
+    }
+    100% {
+      transform: translate(-3px, -21px) rotate(-28deg);
     }
   }
 
