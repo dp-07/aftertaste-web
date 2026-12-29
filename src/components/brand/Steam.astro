@@ -1,0 +1,194 @@
+---
+/**
+ * Steam (food moments pass, 2026-12-30): the one steam piece for hot dishes
+ * and the pots. Three soft wisps, each a tapered ribbon with its own bend
+ * (wide at the foot, thin at the tip), built once here at build time.
+ *
+ * At rest it is a faint, still wisp. A host plays it by setting
+ * `--steam: steam-rise` on the `.steam` element (and `--steam-delay`): the
+ * wisps rise, bend and thin out one after another, then settle back to the
+ * faint wisp (about 3 s). Switching `--steam` from `none` to `steam-rise`
+ * plays it again. `--steam-strength` scales how much stays visible.
+ *
+ * The host sizes and places `.steam`. `photo` uses cream ink for steam over a
+ * food photo; otherwise the ink follows the theme. Only transform and opacity
+ * move; the blur is static. Reduced motion: the still wisp, nothing moves.
+ * Hot dishes only (jhol momo, thukpa, chai, the pots), never cold food.
+ */
+interface Props {
+  photo?: boolean;
+  class?: string;
+}
+const { photo = false, class: className } = Astro.props;
+
+type Pt = [number, number];
+// Centre lines in a 40 × 120 box, foot (bottom) to tip, and the widest width.
+const wisps: { pts: Pt[]; w: number }[] = [
+  {
+    pts: [
+      [20, 118],
+      [13, 92],
+      [25, 64],
+      [15, 36],
+      [22, 6],
+    ],
+    w: 10,
+  },
+  {
+    pts: [
+      [20, 118],
+      [27, 90],
+      [16, 62],
+      [25, 34],
+      [18, 10],
+    ],
+    w: 8,
+  },
+  {
+    pts: [
+      [20, 118],
+      [16, 96],
+      [24, 72],
+      [14, 46],
+      [21, 16],
+    ],
+    w: 7,
+  },
+];
+
+/** A closed ribbon around a Catmull-Rom centre line, swelling then tapering. */
+const ribbon = (pts: Pt[], w0: number): string => {
+  const at = (i: number) => pts[Math.max(0, Math.min(pts.length - 1, i))]!;
+  const line: Pt[] = [];
+  const steps = 8;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    for (let s = 0; s < steps; s++) {
+      const t = s / steps;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const c = (k: 0 | 1) =>
+        0.5 *
+        (2 * p1[k] +
+          (-p0[k] + p2[k]) * t +
+          (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 +
+          (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3);
+      line.push([c(0), c(1)]);
+    }
+  }
+  line.push(at(pts.length - 1));
+  const left: Pt[] = [];
+  const right: Pt[] = [];
+  line.forEach((p, k) => {
+    const a = line[Math.max(0, k - 1)]!;
+    const b = line[Math.min(line.length - 1, k + 1)]!;
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const nx = -(b[1] - a[1]) / len;
+    const ny = (b[0] - a[0]) / len;
+    const u = k / (line.length - 1);
+    const half = (w0 * Math.pow(1 - u, 0.75) * (0.55 + 0.45 * Math.min(1, u * 4)) + 0.6) / 2;
+    left.push([p[0] + nx * half, p[1] + ny * half]);
+    right.push([p[0] - nx * half, p[1] - ny * half]);
+  });
+  const fmt = (p: Pt) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+  return `M${[...left, ...right.reverse()].map(fmt).join('L')}Z`;
+};
+const paths = wisps.map((w) => ribbon(w.pts, w.w));
+---
+
+<span class:list={['steam', { 'steam--photo': photo }, className]} aria-hidden="true">
+  {paths.map((d, i) => (
+    <svg class={`wisp wisp-${i}`} viewBox="0 0 40 120" focusable="false">
+      <path d={d} />
+    </svg>
+  ))}
+</span>
+
+<style>
+  .steam {
+    position: relative;
+    display: block;
+    color: var(--steam-ink, light-dark(var(--paper-rule), var(--muted)));
+    pointer-events: none;
+  }
+
+  .steam--photo {
+    --steam-ink: var(--paper);
+  }
+
+  .wisp {
+    position: absolute;
+    inset-block-end: 0;
+    inline-size: 40%;
+    block-size: 100%;
+    overflow: visible;
+    fill: currentColor;
+    /* Soft edges: a static blur, never animated. */
+    filter: blur(0.8px);
+    transform-origin: 50% 100%;
+    opacity: calc(var(--rest) * var(--steam-strength, 1));
+    animation: var(--steam, none) 2400ms linear both;
+    animation-delay: calc(var(--steam-delay, 0s) + var(--lag));
+  }
+
+  .wisp-0 {
+    --rest: 0.42;
+    --peak: 0.9;
+    --bend: -9deg;
+    --lag: 0ms;
+    inset-inline-start: 24%;
+  }
+
+  .wisp-1 {
+    --rest: 0.24;
+    --peak: 0.75;
+    --bend: 7deg;
+    --lag: 320ms;
+    inset-inline-start: 48%;
+    block-size: 84%;
+  }
+
+  .wisp-2 {
+    --rest: 0;
+    --peak: 0.65;
+    --bend: -5deg;
+    --lag: 640ms;
+    inset-inline-start: 4%;
+    block-size: 70%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wisp {
+      animation: none;
+    }
+  }
+
+  /* Rise (ease-out), drift up, bend and thin out to nothing, then a fresh faint
+     wisp settles at the foot: it never just switches off. */
+  @keyframes steam-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(30%) scale(0.75, 0.6);
+      animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+    }
+    18% {
+      opacity: min(1, calc(var(--peak) * var(--steam-strength, 1)));
+      transform: translateY(6%) scale(0.92, 0.9);
+      animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+    64% {
+      opacity: 0;
+      transform: translateY(-38%) scale(0.55, 1.15) skewX(var(--bend));
+      animation-timing-function: step-end;
+    }
+    65% {
+      opacity: 0;
+      transform: translateY(8%) scale(0.85, 0.8);
+      animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+    }
+    100% {
+      opacity: calc(var(--rest) * var(--steam-strength, 1));
+      transform: none;
+    }
+  }
+</style>

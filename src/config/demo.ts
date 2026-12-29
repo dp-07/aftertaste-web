@@ -304,6 +304,7 @@ export const todayPicks = [
     distance: places.pleat.distance,
     hours: places.pleat.hours,
     photo: places.pleat.photo,
+    hot: true,
   },
   {
     name: places.coconut.name,

@@ -19,11 +19,13 @@
  *
  * `compact` (the home hero, 2026-12-29): narrower, no facts row, a "Sample"
  * label in the heading row, and the button sized to its text so the hero's
- * seal can sit at the corner. `id` makes the sheet a focusable jump target.
+ * seal can sit at the corner. A pick marked `hot` steams as it is served
+ * there (src/components/brand/Steam.astro). `id` makes the sheet a focusable jump target.
  */
 import Icon from '../ui/Icon.astro';
 import Polaroid from './Polaroid.astro';
 import Thumb from './Thumb.astro';
+import Steam from '../brand/Steam.astro';
 import type { DemoPhoto } from '../../config/demo';
 
 export interface Pick {
@@ -37,6 +39,8 @@ export interface Pick {
   distance: string;
   hours?: string;
   photo: DemoPhoto;
+  /** A hot dish: steam rises off the print in the compact (home) card. */
+  hot?: boolean;
 }
 
 interface Props {
@@ -69,6 +73,7 @@ const sizes = compact ? '(width >= 64rem) 14rem, 13rem' : '(width >= 30rem) 17re
           <Polaroid class="print" rating={p.dish?.rating ?? null}>
             <Thumb photo={p.photo} widths={compact ? [240, 416] : [320, 480, 640]} sizes={sizes} priority={n === 0} />
           </Polaroid>
+          {compact && p.hot && <Steam photo class="pick-steam" />}
         </span>
         <div class="body">
           <p class="name" data-pick-name>
@@ -155,12 +160,25 @@ const sizes = compact ? '(width >= 64rem) 14rem, 13rem' : '(width >= 30rem) 17re
     --back: -5deg;
   }
   .print-wrap {
+    position: relative;
     display: block;
     inline-size: min(74%, 320px);
     margin: var(--s-16) auto 0;
   }
   .print-wrap :global(.print) {
     --tilt: var(--front);
+  }
+  /* A hot dish steams off the photo when it is served (home card only). */
+  .print-wrap :global(.pick-steam) {
+    position: absolute;
+    inset-block-start: 4%;
+    inset-inline-start: 26%;
+    inline-size: 48%;
+    block-size: 50%;
+  }
+  .pick:not([hidden]) :global(.pick-steam) {
+    --steam: steam-rise;
+    --steam-delay: 300ms;
   }
   .back-print {
     align-self: start;

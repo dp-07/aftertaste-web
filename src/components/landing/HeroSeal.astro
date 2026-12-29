@@ -15,6 +15,7 @@
  * motion: the lid stays shut, the tags fade, no steam.
  */
 import Icon from '../ui/Icon.astro';
+import Steam from '../brand/Steam.astro';
 
 const tags = [
   { href: '#try-today', label: 'Try out Today', icon: 'sunrise' },
@@ -50,13 +51,9 @@ const tags = [
           <circle class="seal-spot" cx="53" cy="38" r="2.6"></circle>
           <circle class="seal-spot" cx="62" cy="46" r="2.6"></circle>
         </g>
-        <g class="steam" fill="none" stroke-width="3" stroke-linecap="round">
-          <path class="puff puff-0" d="M27 47 q-5 -6 -1 -12 t-1 -12"></path>
-          <path class="puff puff-1" d="M36 44 q-5 -6 -1 -12 t-1 -13"></path>
-          <path class="puff puff-2" d="M45 46 q-5 -6 -1 -12 t-1 -11"></path>
-        </g>
       </g>
     </svg>
+    <Steam class="seal-steam" />
   </button>
   <ul id="seal-tags" class="tags" aria-label="Try it here">
     {tags.map((t, i) => (
@@ -162,6 +159,7 @@ const tags = [
   }
 
   .seal-btn {
+    position: relative;
     grid-row: 1 / -1;
     grid-column: 2;
     align-self: start;
@@ -197,15 +195,20 @@ const tags = [
     transform-origin: 71px 53px;
   }
 
-  /* Steam: only a script opens the lid, so only then does it puff. */
-  .steam {
-    stroke: var(--muted);
+  /* Steam (the shared piece) from the gap the lid leaves on its left. A faint
+     wisp shows at rest; it rises when the lid lifts. */
+  .seal-btn :global(.seal-steam) {
+    --steam-strength: 0.7;
+    position: absolute;
+    inset-block-end: 46%;
+    inset-inline-start: 8%;
+    inline-size: 52%;
+    block-size: 72%;
   }
-  .puff {
-    transform-box: view-box;
-  }
-  .puff {
-    opacity: 0;
+  .hero-seal[data-open] :global(.seal-steam) {
+    --steam: steam-rise;
+    --steam-delay: 120ms;
+    --steam-strength: 1;
   }
 
   /* Closed (scripted only): tags tucked behind the seal, lid down. */
@@ -254,30 +257,6 @@ const tags = [
     }
     .seal-btn:active .seal {
       transform: scale(var(--press-scale));
-    }
-    /* One puff as the lid lifts (about 1.3 s), then nothing. */
-    .hero-seal[data-open] .puff {
-      animation: steam-puff 1100ms var(--ease-out) both;
-    }
-    .hero-seal[data-open] .puff-1 {
-      animation-delay: 90ms;
-    }
-    .hero-seal[data-open] .puff-2 {
-      animation-delay: 180ms;
-    }
-  }
-
-  @keyframes steam-puff {
-    0% {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-    30% {
-      opacity: 0.75;
-    }
-    100% {
-      opacity: 0;
-      transform: translate(-4px, -26px);
     }
   }
 
